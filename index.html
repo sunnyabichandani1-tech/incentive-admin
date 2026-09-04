@@ -1274,7 +1274,7 @@ a {
    Login view styles
    ========================================================================== */
 #view-login.active {
-    background: linear-gradient(135deg, #eff6ff 0%, #f9fafb 45%, #faf5ff 100%);
+    background: #ffffff;
     min-height: 100vh;
     display: flex;
   }
@@ -1296,12 +1296,12 @@ a {
 
   .login-card {
     width: 100%;
-    max-width: 400px;
-    background: white;
+    max-width: 380px;
+    background: #fff;
     border: 1px solid var(--color-mystic);
     border-radius: var(--radius-lg);
-    box-shadow: 0 20px 40px -12px rgba(19, 91, 236, 0.12);
-    padding: 40px 36px;
+    box-shadow: var(--shadow-card);
+    padding: 34px 32px;
   }
 
   .login-brand {
@@ -1610,6 +1610,14 @@ a {
   }
   @media (max-width: 900px) { .quick-actions-grid { grid-template-columns: 1fr; } }
 
+  .seg-lite{display:inline-flex;background:#f1f5f9;padding:3px;border-radius:8px}
+  .seg-lite button{border:none;background:transparent;padding:5px 13px;border-radius:6px;font-size:12px;font-weight:600;color:var(--color-slate)}
+  .seg-lite button.active{background:#fff;border:1px solid #e2e8f0;color:var(--color-ebony)}
+  .row-menu{position:relative}
+  .row-menu-pop{position:absolute;right:0;top:26px;background:#fff;border:1px solid var(--color-mystic);border-radius:8px;box-shadow:0 8px 20px rgba(15,23,42,.12);z-index:40;min-width:190px;overflow:hidden;display:none}
+  .row-menu.open .row-menu-pop{display:block}
+  .row-menu-pop button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 13px;font-size:13px;color:var(--color-slate-dark)}
+  .row-menu-pop button:hover{background:var(--color-catskill-50)}
   .qa-card {
     background: white;
     border: 1px solid var(--color-mystic);
@@ -1903,9 +1911,25 @@ a {
 .psx .chip{position:relative;padding:7px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;font-size:13px;font-weight:600;color:var(--slate-d);white-space:nowrap;transition:all .12s}
 .psx .chip:hover{border-color:var(--denim)}
 .psx .chip.on{border-color:var(--green);background:var(--green-bg);color:var(--green-dk);padding-right:27px}
+.psx .chip.open{border-color:var(--denim);box-shadow:0 0 0 1px var(--denim)}
 .psx .chip-tick{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:var(--green);display:none;align-items:center;justify-content:center}
 .psx .chip.on .chip-tick{display:flex}
 .psx .chip-tick svg{width:9px;height:9px;color:#fff}
+.psx .sublist{border:1px solid var(--denim);border-radius:var(--r-md);margin-top:9px;overflow:hidden;box-shadow:var(--sh-c)}
+.psx .subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:var(--catskill);border-bottom:1px solid var(--mystic)}
+.psx .subhead .nm{font-size:13px;font-weight:700}
+.psx .subacts{font-size:11px;font-weight:600;color:var(--denim);display:flex;gap:10px}
+.psx .subacts button{background:none;border:none;color:var(--denim);font-size:11px;font-weight:600;padding:0}
+.psx .subgrid{display:flex;flex-direction:column;gap:1px;padding:6px}
+.psx .subitem{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;cursor:pointer;background:none;border:none;text-align:left;width:100%}
+.psx .subitem:hover{background:var(--catskill50)}
+.psx .sbox{width:17px;height:17px;border-radius:4px;border:1px solid var(--geyser);background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.psx .sbox svg{width:11px;height:11px;color:#fff;opacity:0}
+.psx .subitem.on .sbox{background:var(--green);border-color:var(--green)}
+.psx .subitem.on .sbox svg{opacity:1}
+.psx .subitem .lb{font-size:13px;font-weight:500;color:var(--slate-d)}
+.psx .subitem.on .lb{color:var(--ebony)}
+.psx .grouprow td{background:var(--catskill);font-weight:700;font-size:12px;color:var(--slate-d)}
 .psx .chip-more{padding:7px 12px;border:1px dashed var(--geyser);border-radius:8px;background:transparent;font-size:12px;font-weight:600;color:var(--denim);white-space:nowrap}
 .psx .chip-more:hover{background:var(--zumthor)}
 
@@ -2040,6 +2064,31 @@ a {
 .psx .toast svg{width:16px;height:16px;color:var(--green)}
 @media(max-width:1100px){.psx .layout{flex-direction:column-reverse}.psx .col-side{width:100%;position:static;max-height:none}}
 
+.mdl-back{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
+.mdl-back.open{display:flex}
+.mdl{background:#fff;border-radius:14px;width:100%;max-width:460px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden}
+.mdl-h{padding:16px 20px 13px;border-bottom:1px solid var(--color-mystic)}
+.mdl-t{font-size:16px;font-weight:700;color:var(--color-ebony)}
+.mdl-s{font-size:12px;color:var(--color-slate);margin-top:2px}
+.mdl-b{padding:18px 20px}
+.mdl-l{display:block;font-size:13px;font-weight:700;color:var(--color-slate-dark);margin-bottom:6px}
+.mdl-i{width:100%;border:1px solid var(--color-geyser);background:var(--color-catskill);border-radius:8px;padding:9px 11px;font-size:14px;font-family:inherit;outline:none}
+.mdl-i:focus{border-color:var(--color-denim);background:#fff}
+.mdl-ta{min-height:74px;resize:vertical}
+.mdl-err{display:none;color:#b91c1c;font-size:12px;margin-top:6px}
+.mdl-err.show{display:block}
+.mdl-f{display:flex;justify-content:flex-end;gap:10px;padding:13px 20px;border-top:1px solid var(--color-mystic);background:var(--color-catskill-50)}
+.ov-sec{background:#fff;border:1px solid var(--color-mystic);border-radius:12px;box-shadow:var(--shadow-card);margin-bottom:12px;overflow:hidden}
+.ov-h{display:flex;align-items:center;gap:11px;padding:12px 16px;background:#fafbfc;border-bottom:1px solid var(--color-mystic)}
+.ov-n{width:22px;height:22px;border-radius:50%;background:var(--color-denim);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ov-t{font-size:14px;font-weight:700;flex:1}
+.ov-r{display:flex;align-items:flex-start;gap:14px;padding:11px 16px;border-bottom:1px solid #eef1f4}
+.ov-r:last-child{border-bottom:none}
+.ov-r:hover{background:var(--color-catskill-50)}
+.ov-l{width:150px;flex-shrink:0;font-size:12px;font-weight:600;color:var(--color-slate);padding-top:1px}
+.ov-v{flex:1;font-size:13px;color:var(--color-ebony);line-height:19px}
+.ov-e{background:none;border:none;color:var(--color-denim);font-size:12px;font-weight:600;padding:0;flex-shrink:0}
+.ov-e:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -2052,12 +2101,12 @@ a {
       <div class="login-brand">
         <div class="login-mark">IO</div>
         <h1>IncentiveOS Admin Console</h1>
-        <p>Sign in to manage incentive schemes</p>
+        <p>Log in to manage incentive schemes</p>
       </div>
 
       <div class="login-prototype-note">
         <span id="proto-note-icon"></span>
-        <span id="proto-note-text">Prototype mode: enter any mobile number. Password can be left blank.</span>
+        <span id="proto-note-text">Prototype mode: mobile number and password are both optional.</span>
       </div>
 
       <div class="login-error" id="login-error">
@@ -2082,33 +2131,13 @@ a {
           </div>
         </div>
 
-        <button type="submit" class="btn btn-primary login-submit">Sign in</button>
+        <button type="submit" class="btn btn-primary login-submit">Login</button>
       </form>
 
       <div class="login-footnote">© 2026 Bharti Airtel Ltd. Internal use only.</div>
     </div>
   </div>
 
-  <div class="login-right">
-    <div class="login-right-content">
-      <h2>Real-time incentives.<br/>Real-time motivation.</h2>
-      <p>Design flexible incentive schemes across D2C, Broadband, Postpaid, Store, MR, HDO, Recovery and Call Center fleets — and give every field agent live visibility into what they're earning.</p>
-      <div class="login-stat-row">
-        <div class="login-stat">
-          <div class="num">8</div>
-          <div class="label">Fleet verticals</div>
-        </div>
-        <div class="login-stat">
-          <div class="num">12</div>
-          <div class="label">Active schemes</div>
-        </div>
-        <div class="login-stat">
-          <div class="num">₹45.2K+</div>
-          <div class="label">Payouts tracked</div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 </div>
 
@@ -2165,39 +2194,25 @@ a {
           </div>
         </section>
 
-        <section style="display:flex; flex-direction:column; gap:24px;">
+        <section style="display:flex; flex-direction:column; gap:16px;">
           <div class="section-head">
             <div>
-              <h2 style="margin-bottom:8px;">Quick Actions</h2>
-              <p style="color:var(--color-slate); font-size:14px;">Manage your incentive programs efficiently. Create new schemes or check performance reports.</p>
+              <h2 style="margin-bottom:8px;">Incentive Schemes</h2>
+              <p style="color:var(--color-slate); font-size:14px;">Build a new scheme, or pick up a draft you already started.</p>
             </div>
-            <button class="btn btn-primary" onclick="showView('wizard','audience')">
-              View All Actions
-            </button>
-          </div>
-
-          <div class="quick-actions-grid">
-            <button class="qa-card clickable" onclick="startNewScheme()">
-              <div class="qa-icon blue"></div>
-              <div class="qa-title">Create New Scheme</div>
-              <div class="qa-desc">Launch a new incentive program from scratch using the wizard.</div>
-            </button>
-            <div class="qa-card">
-              <div class="qa-icon green"></div>
-              <div class="qa-title">View Active Campaigns</div>
-              <div class="qa-desc">Monitor ongoing performance of your live schemes in real-time.</div>
-            </div>
-            <div class="qa-card">
-              <div class="qa-icon grey"></div>
-              <div class="qa-title">Scheme Templates</div>
-              <div class="qa-desc">Use pre-built industry standard templates for faster setup.</div>
-            </div>
+            <button class="btn btn-primary" onclick="startNewScheme()" id="create-cta">Create new Scheme</button>
           </div>
         </section>
 
         <section style="display:flex; flex-direction:column; gap:16px;">
           <div class="section-head">
-            <h2>Existing Schemes</h2>
+            <div style="display:flex;align-items:center;gap:14px">
+              <h2 id="scheme-list-title">Draft Scheme</h2>
+              <div class="seg-lite" id="scheme-tabs">
+                <button data-tab="draft" class="active">Draft</button>
+                <button data-tab="live">Live</button>
+              </div>
+            </div>
             <div class="actions">
               <button class="table-btn"></button>
               <button class="table-btn"></button>
@@ -2405,6 +2420,34 @@ a {
 </div>
 
 
+<!-- ========================= VIEW: SCHEME OVERVIEW ========================= -->
+<div class="app-view" id="view-overview">
+<div class="app-shell">
+  <aside class="sidebar" id="ov-sidebar"></aside>
+  <main class="main-area">
+    <header class="topbar" id="ov-topbar"></header>
+    <div class="main-scroll">
+      <div class="main-container" style="max-width:960px">
+        <div class="page-header">
+          <div>
+            <h1 id="ov-name">Scheme</h1>
+            <p id="ov-sub"></p>
+          </div>
+          <div class="page-header-actions">
+            <button class="btn btn-secondary" onclick="showView('dashboard')">Back</button>
+            <button class="btn btn-primary" onclick="ovOpenScheme()">Edit scheme rules</button>
+          </div>
+        </div>
+        <div id="ov-body"></div>
+        <div class="footer-actions">
+          <button class="btn btn-ghost" onclick="showView('dashboard')">Back to Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+
 <!-- ========================= VIEW: POINT BASED SCHEME ========================= -->
 <div class="app-view" id="view-scheme"><div class="psx">
 <div class="shell">
@@ -2432,7 +2475,7 @@ a {
             <div class="phead">
               <div><h1>Create Scheme</h1><p>Point based</p></div>
               <div class="phead-act">
-                <button class="btn b-sec b-sm" onclick="toast('Draft saved')">Save draft</button>
+                <button class="btn b-sec b-sm" onclick="clearAll()">Start blank</button>
                 <button class="btn b-pri b-sm" onclick="publish()">Publish</button>
               </div>
             </div>
@@ -2449,6 +2492,7 @@ a {
               <div class="acc-body">
                 <div class="note">Pick every product this scheme pays on.</div>
                 <div class="chips" id="prod-chips"></div>
+                <div id="prod-subs"></div>
               </div>
             </section>
 
@@ -2488,6 +2532,8 @@ a {
                   <div class="seg" id="grid-mode">
                     <button data-m="per" class="active">Per sale</button>
                     <button data-m="lump">Lump sum</button>
+                    <button data-m="mult">Multiplier on base</button>
+                    <button data-m="matrix">Rate per product</button>
                   </div>
                 </div>
                 <div class="tw"><table class="tbl">
@@ -2503,13 +2549,27 @@ a {
                   <div class="note" id="grid-hint"></div>
                 </div>
                 <div id="grid-alerts"></div>
+                <div id="base-preview"></div>
                 <div id="amount-grids"></div>
+              </div>
+            </section>
+
+            <section class="acc" id="sec-caps">
+              <div class="acc-head" data-tog="caps">
+                <div class="snum">4</div>
+                <div class="acc-t"><div class="sh">Caps</div><div class="sstat" id="st-caps"></div></div>
+                <span class="sstate" id="ss-caps"></span>
+                <span class="chev"></span>
+              </div>
+              <div class="acc-body">
+                <div class="note">A cap is the most a person can be paid, whatever they actually earn. All three are per person.</div>
+                <div id="caps-body"></div>
               </div>
             </section>
 
             <section class="acc" id="sec-decay">
               <div class="acc-head" data-tog="decay">
-                <div class="snum">4</div>
+                <div class="snum">5</div>
                 <div class="acc-t"><div class="sh">Decay</div><div class="sstat" id="st-decay"></div></div>
                 <span class="sstate" id="ss-decay"></span>
                 <span class="chev"></span>
@@ -2536,7 +2596,7 @@ a {
 
             <section class="acc" id="sec-conditions">
               <div class="acc-head" data-tog="conditions">
-                <div class="snum">5</div>
+                <div class="snum">6</div>
                 <div class="acc-t"><div class="sh">Conditions &amp; Eligibility</div><div class="sstat" id="st-conditions"></div></div>
                 <span class="sstate" id="ss-conditions"></span>
                 <span class="chev"></span>
@@ -2644,6 +2704,26 @@ a {
   </main>
 </div>
 </div></div>
+
+<div class="mdl-back" id="clone-modal">
+  <div class="mdl">
+    <div class="mdl-h">
+      <div class="mdl-t">Clone Scheme</div>
+      <div class="mdl-s" id="clone-from"></div>
+    </div>
+    <div class="mdl-b">
+      <label class="mdl-l" for="clone-name">Scheme name</label>
+      <input class="mdl-i" id="clone-name" placeholder="For example Airtel Friends - D2C South">
+      <div class="mdl-err" id="clone-err">Give the scheme a name to continue.</div>
+      <label class="mdl-l" style="margin-top:14px" for="clone-desc">Description</label>
+      <textarea class="mdl-i mdl-ta" id="clone-desc" placeholder="What is different about this copy"></textarea>
+    </div>
+    <div class="mdl-f">
+      <button class="btn btn-secondary" onclick="closeClone()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitClone()">Submit</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ============================================================================
@@ -2766,9 +2846,7 @@ function logout() {
 
 const NAV_ITEMS = [
   { key: "dashboard", label: "Dashboard", icon: "grid", href: "dashboard.html" },
-  { key: "schemes", label: "Incentive & Gamification", icon: "gift", href: "dashboard.html" },
-  { key: "reports", label: "Reports", icon: "chart", href: "#" },
-  { key: "users", label: "User Management", icon: "users", href: "#" },
+  { key: "schemetypes", label: "Scheme Types", icon: "layers", href: "#schemetypes" },
   { key: "settings", label: "Settings", icon: "settings", href: "#" },
 ];
 
@@ -2776,7 +2854,9 @@ function renderSidebar(activeKey) {
   const links = NAV_ITEMS.map((item) => {
     const isActive = item.key === activeKey;
     const isDashboardLink = item.href === "dashboard.html";
-    const clickAttr = isDashboardLink ? ` onclick="showView('dashboard'); return false;"` : "";
+    const isSchemeTypes = item.href === "#schemetypes";
+    const clickAttr = isDashboardLink ? ` onclick="showView('dashboard'); return false;"`
+                    : isSchemeTypes  ? ` onclick="openSchemeTypes(); return false;"` : "";
     return `
       <a class="sidebar-link ${isActive ? "active" : ""}" href="${item.href}"${clickAttr}>
         ${icon(item.icon)}
@@ -2907,7 +2987,7 @@ function showToast(message) {
 // separate-page navigation (login.html / dashboard.html / scheme-wizard.html)
 // from the multi-file version of this prototype.
 // ============================================================================
-const VIEWS = ["login", "dashboard", "wizard", "scheme"];
+const VIEWS = ["login", "dashboard", "wizard", "scheme", "overview"];
 let dashboardInitialized = false;
 
 function showView(name, wizardStartStep) {
@@ -2924,6 +3004,7 @@ function showView(name, wizardStartStep) {
   if (name === "wizard") {
     initWizardView(wizardStartStep);
   }
+
 }
 
 // ============================================================================
@@ -2954,12 +3035,8 @@ function initLoginView() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    // prototype: the number is optional, an empty form still logs in
     const phone = phoneInput.value.trim();
-    if (phone.length !== 10) {
-      errorBox.classList.add("show");
-      phoneInput.focus();
-      return;
-    }
     errorBox.classList.remove("show");
     try {
       sessionStorage.setItem("incentiveos_auth", "true");
@@ -2984,7 +3061,7 @@ function initLoginView() {
 function initDashboardView() {
 
   requireAuth();
-  mountShell({ sidebarId: "dash-sidebar", topbarId: "dash-topbar", activeKey: "schemes", title: "Scheme Configuration" });
+  mountShell({ sidebarId: "dash-sidebar", topbarId: "dash-topbar", activeKey: "dashboard", title: "Scheme Configuration" });
 
   document.querySelectorAll(".stat-icon").forEach((el, i) => {
     el.innerHTML = icon(["trendUp", "clock", "wallet"][i]);
@@ -2999,54 +3076,249 @@ function initDashboardView() {
     else chip.innerHTML = `<span>0%</span>`;
   });
 
-  document.querySelector(".qa-icon.blue").innerHTML = icon("plus");
-  document.querySelector(".qa-icon.green").innerHTML = icon("trendUp");
-  document.querySelector(".qa-icon.grey").innerHTML = icon("template");
-
   const buttons = document.querySelectorAll(".table-btn");
   buttons[0].innerHTML = icon("filter") + "<span>Filter</span>";
   buttons[1].innerHTML = icon("download") + "<span>Export</span>";
 
-  document.querySelector("#view-dashboard .btn.btn-primary").innerHTML = "View All Actions " + icon("arrowRight");
+  const cta = document.getElementById("create-cta");
+  if (cta) cta.innerHTML = "Create new Scheme " + icon("arrowRight");
+  document.querySelectorAll("#scheme-tabs button").forEach(b => b.onclick = () => { schemeTab = b.dataset.tab; renderSchemeRows(); });
 
-  const SCHEMES = [
-    { name: "DIWALI JACKPOT", id: "SCH-2023-001", type: "Leaderboard", status: "active", duration: "Oct 1 – Dec 31, 2023", participants: "avatars", avatars: ["#e5e7eb", "#d1d5db", "#94a3b8"], more: "+42" },
-    { name: "JULY BONANZA", id: "SCH-2023-045", type: "Milestone", status: "pending", duration: "Jan 1 – Mar 31, 2024", participants: "text", text: "15 Regions" },
-    { name: "M4 DECAY", id: "SCH-2023-009", type: "Volume", status: "ended", duration: "Jun 1 – Aug 31, 2023", participants: "text", text: "1,204 Users" },
-    { name: "AUGUST GAC", id: "SCH-2023-088", type: "Leaderboard", status: "active", duration: "Nov 15, 2023 – Jan 15, 2024", participants: "avatars", avatars: ["#e5e7eb", "#d1d5db"], more: "+8" },
-  ];
+  renderSchemeRows();
+}
 
-  const typeIcons = { Leaderboard: "chart", Milestone: "target", Volume: "layers" };
+/* One store for every scheme. Published schemes land here as drafts. */
+let SCHEMES = [
+  { name: "Airtel Friends - D2C", desc: "Uniform ladder, 1X then 2X then 3X on each product base", id: "SCH-2026-001", type: "Point based", state: "draft", status: "pending",
+    duration: "1 Aug to 31 Aug 2026", participants: "text", text: "13 products",
+    base: { duration: "1 Aug to 31 Aug 2026", audience: "D2C, Airtel Friends", geography: "Delhi NCR, Mumbai, Bengaluru" },
+    configBuilder: "example" },
+  { name: "Airtel Friends - D2C (Matrix)", desc: "Every product carries its own rate in every slab", id: "SCH-2026-002", type: "Point based", state: "draft", status: "pending",
+    duration: "1 Aug to 31 Aug 2026", participants: "text", text: "13 products",
+    base: { duration: "1 Aug to 31 Aug 2026", audience: "D2C, Airtel Friends", geography: "Delhi NCR, Mumbai, Bengaluru" },
+    configBuilder: "matrix" },
+  { name: "M4 DECAY", id: "SCH-2023-009", type: "Volume", state: "live", status: "active", duration: "Jun 1 to Aug 31, 2023", participants: "text", text: "1,204 Users" },
+  { name: "AUGUST GAC", id: "SCH-2023-088", type: "Leaderboard", state: "live", status: "active", duration: "Nov 15, 2023 to Jan 15, 2024", participants: "avatars", avatars: ["#e5e7eb", "#d1d5db"], more: "+8" },
+];
+let schemeTab = "draft";
+
+function renderSchemeRows() {
+  const rowsEl = document.getElementById("scheme-rows");
+  if (!rowsEl) return;
+  const typeIcons = { Leaderboard: "chart", Milestone: "target", Volume: "layers", "Point based": "target" };
   const statusBadge = {
     active: `<span class="badge badge-active"><span class="dot"></span>Active</span>`,
     pending: `<span class="badge badge-pending"><span class="dot"></span>Pending</span>`,
     ended: `<span class="badge badge-ended"><span class="dot"></span>Ended</span>`,
   };
+  const list = SCHEMES.filter(s => s.state === schemeTab);
 
-  const rowsEl = document.getElementById("scheme-rows");
-  rowsEl.innerHTML = SCHEMES.map((s) => `
+  const title = document.getElementById("scheme-list-title");
+  if (title) title.textContent = schemeTab === "draft" ? "Draft Scheme" : "Live Scheme";
+  document.querySelectorAll("#scheme-tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === schemeTab));
+
+  rowsEl.innerHTML = list.length ? list.map((s, i) => `
     <tr>
       <td>
         <div class="scheme-name">${s.name}</div>
+        ${s.desc ? `<div class="scheme-id" style="color:var(--color-slate)">${s.desc}</div>` : ""}
         <div class="scheme-id">ID: #${s.id}</div>
       </td>
-      <td><div class="type-cell">${icon(typeIcons[s.type])}<span>${s.type}</span></div></td>
-      <td>${statusBadge[s.status]}</td>
+      <td><div class="type-cell">${icon(typeIcons[s.type] || "layers")}<span>${s.type}</span></div></td>
+      <td>${statusBadge[s.status] || ""}</td>
       <td>${s.duration}</td>
       <td>
         ${s.participants === "avatars"
           ? `<div class="avatars">${s.avatars.map(c => `<div class="av" style="background:${c}"></div>`).join("")}<div class="av more">${s.more}</div></div>`
           : s.text}
       </td>
-      <td style="text-align:right;"><button class="icon-btn">${icon("dots")}</button></td>
+      <td style="text-align:right;">
+        <div class="row-menu" id="rm-${i}">
+          <button class="icon-btn" data-menu="${i}">${icon("dots")}</button>
+          <div class="row-menu-pop">
+            <button data-edit="${s.id}">Edit Scheme</button>
+            <button data-clone="${s.id}">Clone Scheme</button>
+            <button data-approve="${s.id}">Push for Approval</button>
+          </div>
+        </div>
+      </td>
     </tr>
-  `).join("");
+  `).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--color-slate);padding:26px">
+      ${schemeTab === "draft" ? "No draft scheme yet. Use Create new Scheme to build one." : "No live scheme yet. Push a draft for approval first."}</td></tr>`;
 
+  rowsEl.querySelectorAll("[data-menu]").forEach(b => b.onclick = (ev) => {
+    ev.stopPropagation();
+    const el = document.getElementById("rm-" + b.dataset.menu);
+    const wasOpen = el.classList.contains("open");
+    document.querySelectorAll(".row-menu").forEach(m => m.classList.remove("open"));
+    if (!wasOpen) el.classList.add("open");
+  });
+  rowsEl.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".row-menu").forEach(m => m.classList.remove("open"));
+    openOverview(b.dataset.edit);
+  });
+  rowsEl.querySelectorAll("[data-clone]").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".row-menu").forEach(m => m.classList.remove("open"));
+    openClone(b.dataset.clone);
+  });
+  rowsEl.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".row-menu").forEach(m => m.classList.remove("open"));
+    showToast("Sent for approval");
+  });
+}
+document.addEventListener("click", () => document.querySelectorAll(".row-menu").forEach(m => m.classList.remove("open")));
+
+let cloneSourceId = null;
+
+function openClone(id){
+  cloneSourceId = id;
+  const sc = SCHEMES.find(x => x.id === id);
+  document.getElementById("clone-from").textContent = sc ? "Copying from " + sc.name : "";
+  document.getElementById("clone-name").value = sc ? sc.name + " (Copy)" : "";
+  document.getElementById("clone-desc").value = sc && sc.desc ? sc.desc : "";
+  document.getElementById("clone-err").classList.remove("show");
+  document.getElementById("clone-modal").classList.add("open");
+  setTimeout(() => document.getElementById("clone-name").focus(), 40);
+}
+function closeClone(){
+  document.getElementById("clone-modal").classList.remove("open");
+  cloneSourceId = null;
+}
+function submitClone(){
+  const name = document.getElementById("clone-name").value.trim();
+  if(!name){ document.getElementById("clone-err").classList.add("show"); return; }
+  const src = SCHEMES.find(x => x.id === cloneSourceId);
+  SCHEMES.unshift({
+    name: name,
+    desc: document.getElementById("clone-desc").value.trim(),
+    id: "SCH-" + new Date().getFullYear() + "-" + String(SCHEMES.length + 1).padStart(3, "0"),
+    type: src ? src.type : "Point based",
+    state: "draft",                       // a clone always starts as a draft
+    status: "pending",
+    duration: src ? src.duration : "As per base configuration",
+    participants: src ? src.participants : "text",
+    text: src ? src.text : "",
+    avatars: src ? src.avatars : undefined,
+    more: src ? src.more : undefined,
+    config: src && src.config ? JSON.parse(JSON.stringify(src.config)) : null
+  });
+  closeClone();
+  schemeTab = "draft";
+  renderSchemeRows();
+  showToast(name + " created in Draft");
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeClone(); });
+
+/* Plain language summary of a saved scheme, with a jump into any part of it */
+let ovSchemeId = null;
+
+function baseSummary(sc){
+  const d = getDraft() || {};
+  if (sc && sc.base) return sc.base;
+  const out = { duration: "Not set", audience: "Not set", geography: "Not set" };
+  if (d.duration) {
+    const f = d.duration.fields || {};
+    out.duration = d.duration.type === "monthly" ? (f.startMonth || "") + " " + (f.startYear || "") + (f.infinite ? ", no end date" : "")
+      : d.duration.type === "daily" ? "Daily, " + (f.startDate || "") + " to " + (f.endDate || "")
+      : d.duration.type === "intraday" ? (f.startDate || "") + " to " + (f.endDate || "") + ", " + (f.startTime || "") + " to " + (f.endTime || "")
+      : (f.startDate || "") + " to " + (f.endDate || "");
+  }
+  if (d.audience) out.audience = (d.audience.lob || "") + (d.audience.fleets && d.audience.fleets.length ? ", " + d.audience.fleets.join(", ") : "");
+  if (d.locations) {
+    const f = d.locations.fields || {};
+    out.geography = d.locations.type === "geography" ? (f.geoLevel === "all_india" ? "All India" : (f.geoSelections || []).join(", "))
+      : d.locations.type === "network" ? "By " + (f.neMode || "network element")
+      : d.locations.type === "managerial" ? "By managerial hierarchy" : "By territory tier";
+  }
+  return out;
+}
+function schemeSummary(sc){
+  const c = sc && sc.config;
+  if (!c) return [{ l: "Scheme type", v: sc ? sc.type : "Point based" }];
+  const on = c.products.filter(p => p.on);
+  const counts = on.filter(p => p.counts);
+  const modeName = { per: "Rate per sale", lump: "Lump sum", mult: "Multiplier on base", matrix: "Rate per product" }[c.gridMode] || c.gridMode;
+  const paying = (c.slabs || []).filter(s => s.val > 0 || c.gridMode === "matrix");
+  const rows = [
+    { l: "Scheme type", v: sc.type },
+    { l: "Products", v: on.length + " selected, " + counts.length + " count towards the points total" },
+    { l: "Earning grid", v: modeName + ", " + (c.slabs || []).length + " slabs" + (paying.length ? ", pays from " + paying[0].from + " points" : "") },
+    { l: "Decay", v: (c.decayReasons && c.decayReasons.length)
+        ? (c.decayProducts || []).length + " products, " + c.decayReasons.map(id => {
+            const r = (typeof REASONS !== "undefined") ? REASONS.find(x => x.id === id) : null;
+            return r ? r.name : id;
+          }).join(", ")
+        : "None" },
+    { l: "Caps", v: (c.caps && (c.caps.scheme.on || c.caps.monthly.on || c.caps.product.on)) ? "Set" : "None" },
+    { l: "Conditions", v: (c.applied && c.applied.length) ? c.applied.filter(a => a.on).length + " of " + c.applied.length + " active" : "None" }
+  ];
+  return rows;
+}
+function openOverview(id){
+  ovSchemeId = id;
+  const sc = SCHEMES.find(x => x.id === id);
+  if (sc && !sc.config && sc.configBuilder) {
+    sc.config = sc.configBuilder === "matrix" ? buildMatrixConfig() : buildExampleConfig();
+  }
+  showView("overview");
+  mountShell({ sidebarId: "ov-sidebar", topbarId: "ov-topbar", activeKey: "dashboard", title: "Scheme Configuration" });
+  document.getElementById("ov-name").textContent = sc ? sc.name : "Scheme";
+  document.getElementById("ov-sub").textContent = sc ? (sc.desc || "Review what is configured, then edit any part of it") : "";
+
+  const base = baseSummary(sc);
+  const rowsBase = [
+    { l: "Duration", v: base.duration, go: "duration" },
+    { l: "Audience", v: base.audience, go: "audience" },
+    { l: "Geography", v: base.geography, go: "locations" }
+  ];
+  const rowsScheme = schemeSummary(sc);
+
+  document.getElementById("ov-body").innerHTML =
+    `<div class="ov-sec">
+      <div class="ov-h"><div class="ov-n">1</div><div class="ov-t">Base Configuration</div></div>
+      ${rowsBase.map(r => `<div class="ov-r"><div class="ov-l">${r.l}</div><div class="ov-v">${r.v || "Not set"}</div>
+        <button class="ov-e" data-go="${r.go}">Edit</button></div>`).join("")}
+     </div>
+     <div class="ov-sec">
+      <div class="ov-h"><div class="ov-n">2</div><div class="ov-t">Scheme Configuration</div></div>
+      ${rowsScheme.map(r => `<div class="ov-r"><div class="ov-l">${r.l}</div><div class="ov-v">${r.v}</div>
+        <button class="ov-e" data-scheme="1">Edit</button></div>`).join("")}
+     </div>`;
+
+  document.querySelectorAll("#ov-body [data-go]").forEach(b => b.onclick = () => showView("wizard", b.dataset.go));
+  document.querySelectorAll("#ov-body [data-scheme]").forEach(b => b.onclick = () => ovOpenScheme());
+}
+function ovOpenScheme(){
+  const sc = SCHEMES.find(x => x.id === ovSchemeId);
+  showView("scheme");
+  setTimeout(() => {
+    if (sc && sc.config && typeof restoreScheme === "function") restoreScheme(sc.config);
+    window._editingId = ovSchemeId;
+  }, 60);
+}
+
+/* Reopens the creation journey with this scheme's values already in place */
+function editScheme(id) {
+  const sc = SCHEMES.find(x => x.id === id);
+  showView("scheme");
+  setTimeout(() => {
+    if (sc && !sc.config && sc.configBuilder) {
+      sc.config = sc.configBuilder === "matrix" ? buildMatrixConfig() : buildExampleConfig();
+    }
+    if (sc && sc.config && typeof restoreScheme === "function") { restoreScheme(sc.config); showToast("Editing " + sc.name); }
+    else if (typeof clearAll === "function") { clearAll(); showToast("Editing " + (sc ? sc.name : "scheme")); }
+    window._editingId = id;
+  }, 60);
 }
 
 // Global (not nested in initDashboardView) because the "Create New Scheme"
 // button's inline onclick resolves this name at window/global scope, not
 // inside whatever function happened to render the button.
+// Straight to the scheme type cards from the left menu
+function openSchemeTypes() {
+  showView("wizard", "construct");
+}
+
 function startNewScheme() {
   clearDraft();
   if (typeof resetWizardState === "function") resetWizardState();
@@ -3067,7 +3339,7 @@ function startNewScheme() {
   function initWizardView(startStep) {
     if (!wizardInitialized) {
       requireAuth();
-      mountShell({ sidebarId: "wiz-sidebar", topbarId: "wiz-topbar", activeKey: "schemes", title: "Incentive Platform" });
+      mountShell({ sidebarId: "wiz-sidebar", topbarId: "wiz-topbar", activeKey: "schemetypes", title: "Incentive Platform" });
       wizardInitialized = true;
     }
     goToStep(STEP_ORDER.includes(startStep) ? startStep : "audience");
@@ -3833,6 +4105,7 @@ const I={
  left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
 };
@@ -3844,17 +4117,56 @@ const RULES={
  fixed:   {label:"Same amount every time"}
 };
 
-let products=[
- {id:"pp",      name:"Postpaid",           pts:1, counts:true,  rule:"slab",     val:0,   on:false},
- {id:"bb",      name:"Broadband",          pts:1, counts:true,  rule:"slab"    ,   val:0,   on:false},
- {id:"dth",     name:"DTH",                pts:1, counts:true,  rule:"slab",     val:0,   on:false},
- {id:"fs",      name:"Fixed Line",         pts:1, counts:true,  rule:"slab"    , val:3,   on:false},
- {id:"mnp",     name:"Postpaid Port In",   pts:1, counts:false, rule:"slab"    , val:2,   on:false},
- {id:"family",  name:"Family Plan Parent", pts:1, counts:false, rule:"slab"    , val:3,   on:false},
- {id:"cocp_nc", name:"COCP New",           pts:0, counts:false, rule:"slab"    ,    val:10,  on:false},
- {id:"cocp_mnp",name:"COCP Port In",       pts:0, counts:false, rule:"slab"    ,    val:20,  on:false},
- {id:"other",   name:"Other LOB",          pts:0, counts:false, rule:"slab"    ,    val:100, on:false}
+const CATALOGUE=[
+ {id:"postpaid",name:"Postpaid",subs:[
+   {id:"pp_new",name:"Postpaid (New)"},{id:"pp_mnp",name:"Postpaid MNP"},
+   {id:"pp_fam_new",name:"Family (New)"},{id:"pp_fam_child",name:"Family (Child Add On)"},
+   {id:"pp_pre2post",name:"Pre-to-Post"}]},
+ {id:"wifi",name:"WIFI",subs:[
+   {id:"wf_standalone",name:"WIFI (Standalone)"},{id:"wf_black",name:"WIFI (Black)"},
+   {id:"wf_fwa",name:"FWA"},{id:"wf_ftth",name:"FTTH"}]},
+ {id:"finance",name:"Airtel Finance",subs:[
+   {id:"fin_emi",name:"EMI Card (Bajaj)"},{id:"fin_apb",name:"APB (Saving A/C)"}]},
+ {id:"addons",name:"Add Ons (Bundling)",subs:[
+   {id:"ad_iptv",name:"IPTV (INBE)"},{id:"ad_pp_e",name:"Postpaid (E)"},
+   {id:"ad_wifi_pp_e",name:"WIFI (E) + Postpaid (E)"}]},
+ {id:"prepaid",name:"Prepaid",subs:[
+   {id:"pr_new",name:"Prepaid New"},{id:"pr_jio",name:"Prepaid (MNP Jio)"},
+   {id:"pr_vi",name:"Prepaid (MNP VI)"},{id:"pr_bsnl",name:"Prepaid (MNP BSNL)"},
+   {id:"pr_other",name:"Prepaid (MNP Other)"}]},
+ {id:"cocp",name:"COCP Sales",short:"COCP",subs:[
+   {id:"cp_pp_new",name:"Postpaid (New)"},{id:"cp_pp_mnp",name:"Postpaid (MNP COCP)"},
+   {id:"cp_pre2post",name:"Pre-to-Post (COCP)"},{id:"cp_wifi",name:"WIFI"}]},
+ {id:"dth",name:"DTH",subs:[{id:"dth_standalone",name:"DTH (Standalone)"}]},
+ {id:"other",name:"Other Products",subs:[
+   {id:"ot_mesh",name:"MESH"},{id:"ot_ups",name:"UPS"},
+   {id:"ot_xsafe",name:"XSAFE"},{id:"ot_ir",name:"IR"}]}
 ];
+
+/* Flatten into the product list the rest of the form already works with.
+   A name that appears in two groups gets its group prefixed, so COCP
+   Postpaid (New) never looks like the Postpaid one. */
+let products=(function(){
+ const flat=[];
+ CATALOGUE.forEach(g=>g.subs.forEach(sb=>flat.push({
+   id:sb.id, raw:sb.name, group:g.id, groupName:g.name,
+   pts:1, counts:true, rule:"slab", val:0, base:0, on:false
+ })));
+ const seen={};
+ flat.forEach(p=>seen[p.raw]=(seen[p.raw]||0)+1);
+ const groupNames=CATALOGUE.map(g=>g.name.toLowerCase());
+ flat.forEach(p=>{
+   const g=CATALOGUE.find(x=>x.id===p.group);
+   const lead=(g.short||g.name).split(" ")[0];
+   // prefix when the name repeats, or when it collides with another group's name
+   const clash = seen[p.raw]>1 ||
+     (groupNames.indexOf(p.raw.toLowerCase())>-1 && g.name.toLowerCase()!==p.raw.toLowerCase());
+   p.name = (clash && p.raw.toLowerCase().indexOf(lead.toLowerCase())!==0) ? lead+" "+p.raw : p.raw;
+ });
+ return flat;
+})();
+let openGroup=null;   // only one product list is open at a time
+
 const PRIMARY=6;
 let showAllProducts=false;
 let showAllDecayProducts=false;
@@ -3863,6 +4175,8 @@ let gridMode="per";
 let slabs=[{from:0,to:null,val:0}];
 let lowRangeConsent=false;
 let gridTouched=false;
+let rates={};        // "rowKey|slabId" -> rupee value, used by the matrix mode
+let sidSeq=0;
 let amountGrids={};
 
 const REASONS=[{id:"churn",name:"Churn"},{id:"down",name:"Downgrade"},{id:"rot",name:"Rotational Churn"}];
@@ -3900,8 +4214,14 @@ const CONDITIONS=[
 
 const SECTIONS=[
  {k:"products",l:"Products"},{k:"points",l:"Points & Payout"},{k:"grid",l:"Earning Grid"},
- {k:"decay",l:"Decay"},{k:"conditions",l:"Conditions"}
+ {k:"caps",l:"Caps"},{k:"decay",l:"Decay"},{k:"conditions",l:"Conditions"}
 ];
+/* every cap is per person */
+let caps={
+ scheme:{on:false,val:100000},
+ monthly:{on:false,val:150000},
+ product:{on:false,vals:{}}
+};
 let openSet=new Set();
 let autoDone=new Set();
 
@@ -3931,14 +4251,14 @@ function gridIssues(){
  }
  if(slabs[slabs.length-1].to!==null)
    e.push("Nothing is defined above "+slabs[slabs.length-1].to+". Tick \u201cand above\u201d on the last slab.");
- if(!slabs.some(s=>s.val>0)) e.push("No slab pays anything yet.");
+ if(gridMode!=="matrix" && !slabs.some(s=>s.val>0)) e.push("No slab pays anything yet.");
  return e;
 }
 function amountGridIssues(pid){
  const rows=amountGrids[pid]||[];
  if(!rows.length) return ["Amount grid has no rows yet."];
  const e=[];
- rows.forEach((r,i)=>{if(!(r.pay>0)) e.push("Row "+(i+1)+" has no payout.");});
+ rows.forEach((r,i)=>{if(i>0 && !(r.pay>0)) e.push("Row "+(i+1)+" has no payout.");});
  if(rows[rows.length-1].to!==null) e.push("Nothing defined above "+rows[rows.length-1].to+".");
  return e;
 }
@@ -3955,8 +4275,15 @@ function sectionState(k){
  if(k==="points"){
    const on=products.filter(p=>p.on);
    if(!on.length) return {s:"idle",m:"Waiting for products"};
-   const noPts=on.filter(p=>(p.counts||p.rule==="slab")&&!(p.pts>0)).map(p=>p.name);
-   if(noPts.length) return {s:"bad",m:noPts.join(", ")+" has no points, so it would pay nothing"};
+   // points now only climb the ladder, so they are required only when the
+   // product adds to the total. The payout rule alone decides the money.
+   const noPts=on.filter(p=>p.counts&&!(p.pts>0)).map(p=>p.name);
+   if(noPts.length) return {s:"bad",m:noPts.join(", ")+" adds to the total but has no points"};
+   if(gridMode==="mult"){
+     const noBase=on.filter(p=>p.rule!=="amount"&&p.rule!=="fixed"&&!(p.base>0)).map(p=>p.name);
+     if(false){}
+     if(noBase.length) return {s:"bad",m:noBase.join(", ")+" needs a base amount"};
+   }
    const bad=on.filter(p=>p.rule==="amount"&&amountGridIssues(p.id).length).map(p=>p.name);
    if(bad.length) return {s:"bad",m:bad.join(", ")+" needs an amount grid"};
    const c=on.filter(p=>p.counts).length,m=on.filter(p=>p.rule==="multiple").length;
@@ -3964,10 +4291,25 @@ function sectionState(k){
  }
  if(k==="grid"){
    if(!gridTouched) return {s:"idle",m:"No slab defined yet"};
-   const e=gridIssues();
+   const e=gridIssues().concat(matrixIssues());
    if(e.length) return {s:"bad",m:e[0]};
+   if(gridMode==="matrix"){
+     const top=Object.keys(rates).reduce((a,k)=>Math.max(a,rates[k]||0),0);
+     return {s:"ok",m:slabs.length+" slabs, "+matrixRows().length+" priced rows, up to Rs "+top};
+   }
    const top=slabs.reduce((a,x)=>Math.max(a,x.val),0);
    return {s:"ok",m:slabs.length+" slab"+(slabs.length===1?"":"s")+", up to Rs "+top};
+ }
+ if(k==="caps"){
+   const anyOn=caps.scheme.on||caps.monthly.on||caps.product.on;
+   if(!anyOn) return {s:"idle",m:"No cap set, optional"};
+   const e=capIssues();
+   if(e.length) return {s:"bad",m:e[0]};
+   const bits=[];
+   if(caps.scheme.on) bits.push("scheme Rs "+caps.scheme.val.toLocaleString("en-IN"));
+   if(caps.monthly.on) bits.push("monthly Rs "+caps.monthly.val.toLocaleString("en-IN"));
+   if(caps.product.on) bits.push(Object.keys(caps.product.vals).length+" product caps");
+   return {s:"ok",m:bits.join(", ")};
  }
  if(k==="decay"){
    if(!decayReasons.length&&!activeDecayProducts().length) return {s:"idle",m:"No decay set, optional"};
@@ -3987,32 +4329,129 @@ function sectionState(k){
 }
 const STATE_LABEL={idle:"Not started",bad:"Partially completed",ok:"Completed"};
 
+function groupSel(gid){return products.filter(p=>p.group===gid&&p.on).length;}
 function renderProducts(){
- const vis=products.filter((p,i)=>showAllProducts||i<PRIMARY||p.on);
- const hidden=products.length-vis.length;
+ const vis=CATALOGUE.filter((g,i)=>showAllProducts||i<PRIMARY||openGroup===g.id||groupSel(g.id));
+ const hidden=CATALOGUE.length-vis.length;
  document.getElementById("prod-chips").innerHTML=
-  vis.map(p=>'<button class="chip '+(p.on?"on":"")+'" data-p="'+p.id+'">'+p.name+'<span class="chip-tick">'+I.check+'</span></button>').join("")
+  vis.map(g=>{
+    const sel=groupSel(g.id);
+    return '<button class="chip '+(sel?"on":"")+' '+(openGroup===g.id?"open":"")+'" data-g="'+g.id+'">'+g.name+
+      ' <span style="opacity:.75;font-weight:600">'+sel+'/'+g.subs.length+'</span>'+
+      '<span class="chip-tick">'+I.check+'</span></button>';
+  }).join("")
   +(hidden>0?'<button class="chip-more" onclick="showAllProducts=true;renderProducts()">+ '+hidden+' more</button>':"")
-  +(showAllProducts&&products.length>PRIMARY?'<button class="chip-more" onclick="showAllProducts=false;renderProducts()">Show less</button>':"");
- document.querySelectorAll("[data-p]").forEach(e=>e.onclick=()=>{
-   const p=products.find(x=>x.id===e.dataset.p);p.on=!p.on;
+  +(showAllProducts&&CATALOGUE.length>PRIMARY?'<button class="chip-more" onclick="showAllProducts=false;renderProducts()">Show less</button>':"");
+
+ // one list at a time, for the product just clicked
+ const g=CATALOGUE.find(x=>x.id===openGroup);
+ document.getElementById("prod-subs").innerHTML = g
+  ? '<div class="sublist"><div class="subhead"><span class="nm">'+g.name+'</span>'+
+    '<span class="subacts"><button data-all="'+g.id+'">Select all</button>'+
+    '<button data-none="'+g.id+'">Clear</button></span></div>'+
+    '<div class="subgrid">'+g.subs.map(sb=>{
+      const p=products.find(x=>x.id===sb.id);
+      return '<button class="subitem '+(p.on?"on":"")+'" data-s="'+p.id+'">'+
+        '<span class="sbox">'+I.check+'</span><span class="lb">'+sb.name+'</span></button>';
+    }).join("")+'</div></div>'
+  : '<div class="note" style="margin-top:8px">Click a product above to choose its services.</div>';
+
+ document.querySelectorAll("#prod-chips [data-g]").forEach(e=>e.onclick=()=>{
+   openGroup = (openGroup===e.dataset.g) ? null : e.dataset.g;   // switching keeps every selection
+   renderProducts();
+ });
+ document.querySelectorAll("[data-s]").forEach(e=>e.onclick=()=>{
+   const p=products.find(x=>x.id===e.dataset.s); p.on=!p.on;
    if(!p.on) delete amountGrids[p.id];
    if(p.on&&p.rule==="amount"&&!amountGrids[p.id]) amountGrids[p.id]=[{from:0,to:null,pay:0,pts:1}];
-   renderProducts();renderPoints();renderAmountGrids();renderDecay();refresh();
-   if(products.some(x=>x.on)) autoOpen("points");
+   afterProductChange();
+ });
+ document.querySelectorAll("[data-all]").forEach(e=>e.onclick=()=>{
+   products.filter(p=>p.group===e.dataset.all).forEach(p=>p.on=true); afterProductChange();
+ });
+ document.querySelectorAll("[data-none]").forEach(e=>e.onclick=()=>{
+   products.filter(p=>p.group===e.dataset.none).forEach(p=>{p.on=false;delete amountGrids[p.id];});
+   afterProductChange();
  });
 }
+function afterProductChange(){
+ renderProducts();renderPoints();renderAmountGrids();renderCaps();renderDecay();refresh();
+ if(products.some(x=>x.on)) autoOpen("points");
+}
+/* Airtel Friend construct, built as plain data so it can be stored on a scheme */
+function buildExampleConfig(){
+ const prod={};
+ const set=(id,cfg)=>{prod[id]=Object.assign({id:id,on:true,pts:1,counts:true,rule:"slab",val:0,base:0},cfg);};
+ set("pp_new",     {pts:1,   counts:true, rule:"slab", base:30});
+ set("pp_mnp",     {pts:1,   counts:true, rule:"slab", base:90});
+ set("pp_fam_new", {pts:1,   counts:true, rule:"slab", base:150});
+ set("fin_emi",    {pts:1,   counts:true, rule:"slab", base:150});
+ set("fin_apb",    {pts:0.25,counts:true, rule:"slab", base:30});
+ set("wf_standalone",{pts:1, counts:true, rule:"amount", base:0});
+ set("cp_pp_new",  {pts:0,counts:false,rule:"fixed",val:10});
+ set("cp_pp_mnp",  {pts:0,counts:false,rule:"fixed",val:20});
+ set("ot_mesh",    {pts:0,counts:false,rule:"fixed",val:100});
+ set("ot_ups",     {pts:0,counts:false,rule:"fixed",val:100});
+ set("ot_ir",      {pts:0,counts:false,rule:"fixed",val:100});
+ set("dth_standalone",{pts:0,counts:false,rule:"fixed",val:100});
+ set("ad_wifi_pp_e",{pts:0,counts:false,rule:"fixed",val:100});
+
+ const aw=LIBRARY.find(c=>c.id==="aw_only");
+ return {
+   products: products.map(p=>prod[p.id] || {id:p.id,on:false,pts:p.pts,counts:p.counts,rule:p.rule,val:p.val,base:0}),
+   amountGrids:{ wf_standalone:[
+     {from:0,to:498,pay:0,pts:1},{from:499,to:598,pay:125,pts:1},
+     {from:599,to:898,pay:200,pts:1},{from:899,to:null,pay:300,pts:1}]},
+   gridMode:"mult", gridTouched:true, lowRangeConsent:true, rates:{},
+   slabs:[{from:0,to:80,val:0,sid:"x1"},{from:81,to:110,val:1,sid:"x2"},
+          {from:111,to:135,val:2,sid:"x3"},{from:136,to:null,val:3,sid:"x4"}],
+   caps:{scheme:{on:false,val:100000},monthly:{on:false,val:150000},product:{on:false,vals:{}}},
+   applied: aw?[{id:aw.id,name:aw.name,desc:aw.desc||"From the standard library",on:true,src:"library"}]:[],
+   decayProducts:["pp_new","pp_mnp","wf_standalone"], decayReasons:["churn","rot"],
+   decayCfg:{pp_new:{val:-1,window:"4M"},pp_mnp:{val:-1,window:"4M"},wf_standalone:{val:-1,window:"4M"}},
+   decayFlags:{}, decaySameAsProducts:false
+ };
+}
+
+/* Same products, but each one carries its own rate in every slab */
+function buildMatrixConfig(){
+ const c=buildExampleConfig();
+ c.gridMode="matrix";
+ c.slabs=[{from:0,to:80,val:0,sid:"m1"},{from:81,to:110,val:0,sid:"m2"},
+          {from:111,to:135,val:0,sid:"m3"},{from:136,to:null,val:0,sid:"m4"}];
+ const R=(k,a,b,d,e)=>{c.rates[k+"|m1"]=a;c.rates[k+"|m2"]=b;c.rates[k+"|m3"]=d;c.rates[k+"|m4"]=e;};
+ c.rates={};
+ R("pp_new",0,30,100,200); R("fin_apb",0,30,100,200);
+ R("pp_mnp",0,90,100,110); R("pp_fam_new",0,150,200,300); R("fin_emi",0,150,200,300);
+ R("wf_standalone#1",0,125,150,175); R("wf_standalone#2",0,200,225,250); R("wf_standalone#3",0,300,325,350);
+ return c;
+}
+function loadExample(){ restoreScheme(buildExampleConfig()); toast("2X example loaded"); }
+function loadMatrixExample(){ restoreScheme(buildMatrixConfig()); toast("Matrix example loaded"); }
+function clearAll(){
+ products.forEach(p=>{p.on=false;p.base=0;});
+ amountGrids={};applied=[];decayProducts=[];decayReasons=[];
+ gridMode="per";gridTouched=false;lowRangeConsent=false;rates={};
+ slabs=[{from:0,to:null,val:0}];
+ document.querySelectorAll("#grid-mode button").forEach(x=>x.classList.toggle("active",x.dataset.m==="per"));
+ renderProducts();renderPoints();renderGrid();renderAmountGrids();renderCaps();renderDecay();renderConditions();refresh();
+ toast("Cleared");
+}
+function selectAllProducts(){products.forEach(p=>p.on=true);showAllProducts=true;afterProductChange();}
 
 function renderPoints(){
  const on=products.filter(p=>p.on);
  document.getElementById("points-wrap").style.display=on.length?"":"none";
  document.getElementById("points-empty").innerHTML=on.length?"":'<div class="alert a-blue">'+I.info+'<span>Select products in section 1 first.</span></div>';
- document.getElementById("points-rows").innerHTML=on.map(p=>{
+ // flat list of the chosen services, in catalogue order
+ const ordered=[];
+ CATALOGUE.forEach(g=>on.filter(p=>p.group===g.id).forEach(p=>ordered.push(p)));
+ document.getElementById("points-rows").innerHTML=ordered.map(p=>{
   const bad=p.rule==="amount"&&amountGridIssues(p.id).length;
   return '<tr class="'+(bad?"bad":"")+'">'+
    '<td><div class="cprod">'+p.name+'</div>'+
      (bad?'<div><span class="flag">'+I.warn+'Grid not set <button class="flag-btn" onclick="jump(\'grid\',\'ag-'+p.id+'\')">Set up</button></span></div>':"")+'</td>'+
-   '<td><input class="inp" type="number" step="0.5" min="0" value="'+p.pts+'" data-pt="'+p.id+'"></td>'+
+   '<td><input class="inp" type="number" step="0.5" min="0" value="'+(p.counts?p.pts:0)+'" data-pt="'+p.id+'" '+(p.counts?"":"readonly title=\"Not added to the total, so it cannot move the ladder\"")+'></td>'+
    '<td><button class="tog '+(p.counts?"on":"")+'" data-ct="'+p.id+'"></button></td>'+
    '<td><select class="sel" data-rl="'+p.id+'">'+
      Object.keys(RULES).map(r=>'<option value="'+r+'" '+(p.rule===r?"selected":"")+'>'+RULES[r].label+'</option>').join("")+
@@ -4020,7 +4459,13 @@ function renderPoints(){
    '<td>'+amountCell(p)+'</td></tr>';}).join("");
 
  document.querySelectorAll("[data-pt]").forEach(e=>e.oninput=()=>{products.find(x=>x.id===e.dataset.pt).pts=parseFloat(e.value)||0;refresh();});
- document.querySelectorAll("[data-ct]").forEach(e=>e.onclick=()=>{const p=products.find(x=>x.id===e.dataset.ct);p.counts=!p.counts;renderPoints();refresh();});
+ document.querySelectorAll("[data-ct]").forEach(e=>e.onclick=()=>{
+   const p=products.find(x=>x.id===e.dataset.ct);
+   p.counts=!p.counts;
+   if(!p.counts){p.savedPts=p.pts;p.pts=0;}          // zero means it cannot lift the ladder
+   else if(p.savedPts!==undefined){p.pts=p.savedPts;}
+   renderPoints();refresh();
+ });
  document.querySelectorAll("[data-rl]").forEach(e=>e.onchange=()=>{
    const p=products.find(x=>x.id===e.dataset.rl);p.rule=e.value;
    if(p.rule==="amount"&&!amountGrids[p.id]) amountGrids[p.id]=[{from:0,to:null,pay:0,pts:1}];
@@ -4029,13 +4474,31 @@ function renderPoints(){
    renderPoints();renderAmountGrids();refresh();
  });
  document.querySelectorAll("[data-vl]").forEach(e=>e.oninput=()=>{products.find(x=>x.id===e.dataset.vl).val=parseFloat(e.value)||0;refresh();});
+ document.querySelectorAll("[data-base]").forEach(e=>e.oninput=()=>{products.find(x=>x.id===e.dataset.base).base=parseFloat(e.value)||0;renderBasePreview();refresh();});
  renderFormula();
 }
 function amountCell(p){
+ if(gridMode==="matrix"){
+   if(p.rule==="fixed") return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
+     '<input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
+   return '<span class="csub">Rate set in the matrix</span>';
+ }
+ if(gridMode==="mult"){
+   // a product on the plan amount rule keeps its bases in its own grid
+   if(p.rule==="amount") return '<span class="csub">Base per band, set in the Earning Grid</span>';
+   // a flat amount product is outside the ladder, so it keeps its own amount
+   if(p.rule==="fixed") return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
+     '<input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
+   if(p.rule==="multiple") return '<div style="display:flex;align-items:center;gap:5px">'+
+     '<input class="inp" style="width:60px" type="number" step="0.5" min="1" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">times the slab</span></div>';
+   return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
+     '<input class="inp" style="width:82px" type="number" min="0" value="'+(p.base||0)+'" data-base="'+p.id+'">'+
+     '<span class="csub">base, times the slab</span></div>';
+ }
  if(p.rule==="multiple") return '<div style="display:flex;align-items:center;gap:5px"><input class="inp" style="width:60px" type="number" step="0.5" min="1" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">times the slab rate</span></div>';
  if(p.rule==="fixed")    return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span><input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
  if(p.rule==="amount")   return '<span class="csub">Set in the Earning Grid section</span>';
- return '<span class="csub">Slab rate times points</span>';
+ return '<span class="csub">Pays the slab rate</span>';
 }
 function renderFormula(){
  const g=products.filter(p=>p.on&&p.counts);
@@ -4054,10 +4517,15 @@ function syncFroms(){
 function meaning(s){
  const r=s.to===null?(s.from+" and above"):(s.from+" to "+s.to);
  if(!(s.val>0)) return r+" points, no payout";
+ if(gridMode==="matrix") return r+" points, rate taken from the matrix";
+ if(gridMode==="mult") return r+" points, each product pays "+s.val+" times its base";
  return gridMode==="per"?(r+" points, Rs "+s.val+" on every sale"):(r+" points, flat Rs "+s.val);
 }
 function renderGrid(){
- document.getElementById("grid-vh").textContent=gridMode==="per"?"Rate per sale":"Lump sum";
+ slabs.forEach(sl=>{ if(!sl.sid) sl.sid="s"+(++sidSeq); });   // stable key for the matrix
+ document.getElementById("grid-vh").textContent =
+   gridMode==="per" ? "Rate per sale" : gridMode==="lump" ? "Lump sum"
+   : gridMode==="mult" ? "Multiplier" : "Rate";
  document.getElementById("grid-rows").innerHTML=slabs.map((s,i)=>
   '<tr>'+
   '<td><input class="inp" type="number" value="'+s.from+'" data-sf="'+i+'"></td>'+
@@ -4065,7 +4533,11 @@ function renderGrid(){
     '<input class="inp" style="width:76px" type="number" value="'+(s.to===null?"":s.to)+'" data-st="'+i+'" '+(s.to===null?"disabled":"")+' placeholder="end">'+
     '<label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--slate);white-space:nowrap;cursor:pointer">'+
     '<input type="checkbox" data-sa="'+i+'" '+(s.to===null?"checked":"")+'> and above</label></div></td>'+
-  '<td><div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span><input class="inp" style="width:80px" type="number" value="'+s.val+'" data-sv="'+i+'"></div></td>'+
+  '<td>'+(gridMode==="matrix"
+    ? '<span class="csub">set per product below</span>'
+    : '<div style="display:flex;align-items:center;gap:5px">'+(gridMode==="mult"?"":'<span class="csub">Rs</span>')+
+      '<input class="inp" style="width:80px" type="number" step="'+(gridMode==="mult"?"0.5":"1")+'" value="'+s.val+'" data-sv="'+i+'">'+
+      (gridMode==="mult"?'<span class="csub">x</span>':"")+'</div>')+'</td>'+
   '<td><span class="csub">'+meaning(s)+'</span></td>'+
   '<td>'+(slabs.length>1?'<button class="b-del" data-sd="'+i+'">'+I.trash+'</button>':"")+'</td></tr>').join("");
 
@@ -4100,13 +4572,67 @@ function renderGrid(){
  document.getElementById("grid-hint").textContent = last.to===null
   ? "The last slab is open ended, so the grid is closed."
   : "Tick \u201cand above\u201d on the last slab to close the grid.";
- renderGridAlerts();
+ renderGridAlerts();renderBasePreview();
 }
 function touchMeaning(el,i){
  const row=el.closest("tr"); if(!row) return;
  const cell=row.querySelector("td:nth-child(4) .csub");
  if(cell) cell.textContent=meaning(slabs[i]);
 }
+/* products against slabs, the way the GAC Manager reads it on paper */
+/* one row per payable line, expanding an amount grid into its bands */
+function matrixRows(){
+ const out=[];
+ products.filter(p=>p.on).forEach(p=>{
+   if(p.rule==="amount"){
+     (amountGrids[p.id]||[]).forEach((b,i)=>out.push({
+       key:p.id+"#"+i,
+       label:p.name+" "+(b.to===null?(b.from+"+"):(b.from+" to "+b.to))
+     }));
+   } else if(p.rule!=="fixed"){
+     out.push({key:p.id,label:p.name});
+   }
+ });
+ return out;
+}
+function rateOf(k,sid){ const v=rates[k+"|"+sid]; return v===undefined?0:v; }
+function matrixIssues(){
+ if(gridMode!=="matrix") return [];
+ const rows=matrixRows();
+ if(!rows.length) return ["No product to price yet."];
+ // a band already marked unpaid in its own amount grid is meant to be empty
+ const payable=rows.filter(r=>{
+   const hash=r.key.indexOf("#");
+   if(hash<0) return true;
+   const g=amountGrids[r.key.slice(0,hash)]||[];
+   const band=g[parseInt(r.key.slice(hash+1),10)];
+   return !band || band.pay>0;
+ });
+ const empty=payable.filter(r=>!slabs.some(sl=>rateOf(r.key,sl.sid)>0)).map(r=>r.label);
+ if(empty.length) return [empty[0]+" has no rate in any slab."];
+ if(!rows.some(r=>slabs.some(sl=>rateOf(r.key,sl.sid)>0))) return ["No rate entered yet."];
+ return [];
+}
+function renderMatrix(){
+ const box=document.getElementById("base-preview");
+ if(!box) return;
+ if(gridMode!=="matrix"){box.innerHTML="";return;}
+ const rows=matrixRows();
+ if(!rows.length){box.innerHTML='<div class="alert a-blue" style="margin-top:10px">'+I.info+'<span>Select products first, then set a rate for each slab.</span></div>';return;}
+ box.innerHTML='<div class="subh" style="margin-top:12px">Rate for each product in each slab</div>'+
+  '<div class="note" style="margin-bottom:6px">Type the rupee amount paid per sale when the person lands in that slab.</div>'+
+  '<div class="tw"><table class="tbl"><thead><tr><th style="min-width:180px">Product</th>'+
+  slabs.map(sl=>'<th style="width:110px">'+(sl.to===null?(sl.from+"+"):(sl.from+" to "+sl.to))+'</th>').join("")+
+  '</tr></thead><tbody>'+
+  rows.map(r=>'<tr><td><span class="cprod">'+r.label+'</span></td>'+
+    slabs.map(sl=>'<td><input class="inp" style="width:88px" type="number" min="0" value="'+rateOf(r.key,sl.sid)+
+      '" data-rt="'+r.key+"|"+sl.sid+'"></td>').join("")+'</tr>').join("")+
+  '</tbody></table></div>';
+ box.querySelectorAll("[data-rt]").forEach(e=>e.oninput=()=>{
+   rates[e.dataset.rt]=parseFloat(e.value)||0; gridTouched=true; refresh();
+ });
+}
+function renderBasePreview(){ renderMatrix(); }
 function renderGridAlerts(){
  const box=document.getElementById("grid-alerts");
  let html="";
@@ -4151,8 +4677,8 @@ function renderAmountGrids(){
    '<div class="note">'+p.name+' adds to the points total, but the payout comes from the plan amount.</div></div>'+
    '<button class="btn b-sec b-sm" onclick="addAmountRow(\''+p.id+'\')"><span class="i-plus"></span>Add row</button></div>'+
    (rows.length?'<div class="tw" style="margin-top:8px"><table class="tbl"><thead><tr>'+
-     '<th style="width:96px">From</th><th style="width:196px">To</th><th style="width:120px">Payout (Rs)</th>'+
-     '<th style="width:110px">Counts as</th><th style="width:38px"></th></tr></thead><tbody>'+
+     '<th style="width:96px">From</th><th style="width:196px">To</th><th style="width:140px">'+(gridMode==="mult"?"Base amount (Rs)":"Amount paid (Rs)")+'</th>'+
+     '<th style="width:120px">Points added</th><th style="width:38px"></th></tr></thead><tbody>'+
      rows.map((r,i)=>'<tr>'+
        '<td><input class="inp" type="number" value="'+r.from+'" data-af="'+p.id+'|'+i+'"></td>'+
        '<td><div style="display:flex;align-items:center;gap:8px">'+
@@ -4314,6 +4840,52 @@ let newTab="builder";
 let pg={a:null,b:null,aggA:"Count",aggB:"Unique count",op:"div",cmp:"at least",val:30,unit:"%",name:"",desc:""};
 let pickedCol=null;
 
+function renderCaps(){
+ const box=document.getElementById("caps-body");
+ if(!box) return;
+ const on=products.filter(p=>p.on);
+ box.innerHTML=
+  '<div class="crow"><button class="tog '+(caps.scheme.on?"on":"")+'" data-cap="scheme"></button>'+
+   '<div class="ctext"><div class="ctitle">Cap the earning from this scheme</div>'+
+   '<div class="cnote">Nobody is paid more than this from this scheme, however much they sell.</div></div>'+
+   (caps.scheme.on?'<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
+     '<input class="inp" style="width:100px" type="number" value="'+caps.scheme.val+'" data-capv="scheme"></div>':"")+
+  '</div>'+
+  '<div class="crow" style="margin-top:8px"><button class="tog '+(caps.monthly.on?"on":"")+'" data-cap="monthly"></button>'+
+   '<div class="ctext"><div class="ctitle">Cap the total monthly earning</div>'+
+   '<div class="cnote">Across every scheme a person is part of, not just this one.</div></div>'+
+   (caps.monthly.on?'<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
+     '<input class="inp" style="width:100px" type="number" value="'+caps.monthly.val+'" data-capv="monthly"></div>':"")+
+  '</div>'+
+  '<div class="crow" style="margin-top:8px"><button class="tog '+(caps.product.on?"on":"")+'" data-cap="product"></button>'+
+   '<div class="ctext"><div class="ctitle">Cap the earning per product</div>'+
+   '<div class="cnote">Useful when one product could run away with the whole budget.</div></div></div>'+
+  (caps.product.on
+    ? (on.length
+      ? '<div class="tw" style="margin-top:8px"><table class="tbl"><thead><tr><th style="min-width:160px">Product</th><th style="width:150px">Cap (Rs)</th></tr></thead><tbody>'+
+        on.map(p=>'<tr><td><span class="cprod">'+p.name+'</span></td>'+
+          '<td><input class="inp" style="width:110px" type="number" placeholder="no cap" value="'+(caps.product.vals[p.id]||"")+'" data-capp="'+p.id+'"></td></tr>').join("")+
+        '</tbody></table></div>'
+      : '<div class="alert a-blue" style="margin-top:8px">'+I.info+'<span>Select products in section 1 first.</span></div>')
+    : "");
+
+ box.querySelectorAll("[data-cap]").forEach(e=>e.onclick=()=>{const k=e.dataset.cap;caps[k].on=!caps[k].on;renderCaps();refresh();});
+ box.querySelectorAll("[data-capv]").forEach(e=>e.oninput=()=>{caps[e.dataset.capv].val=parseFloat(e.value)||0;refresh();});
+ box.querySelectorAll("[data-capp]").forEach(e=>e.oninput=()=>{
+   const v=parseFloat(e.value);
+   if(isNaN(v)) delete caps.product.vals[e.dataset.capp]; else caps.product.vals[e.dataset.capp]=v;
+   refresh();
+ });
+}
+function capIssues(){
+ const e=[];
+ if(caps.scheme.on&&!(caps.scheme.val>0)) e.push("Scheme cap needs an amount above zero");
+ if(caps.monthly.on&&!(caps.monthly.val>0)) e.push("Monthly cap needs an amount above zero");
+ if(caps.scheme.on&&caps.monthly.on&&caps.scheme.val>caps.monthly.val)
+   e.push("The scheme cap is higher than the monthly cap, so it can never be reached");
+ if(caps.product.on&&!Object.keys(caps.product.vals).length) e.push("Product cap is on but no product has an amount");
+ return e;
+}
 function renderConditions(){
  renderModeCards(); renderSearch(); renderTables(); renderPlayground(); renderExprCols(); renderApplied();
 }
@@ -4564,7 +5136,12 @@ function summaryLines(){
  const paying=slabs.filter(s=>s.val>0);
  if(paying.length){
    const f=paying[0], l=slabs[slabs.length-1];
-   L.push("Payment starts at <b>"+f.from+" points</b> and the top slab pays <b>Rs "+l.val+"</b>"+(gridMode==="per"?" for every sale":" as a lump sum")+".");
+   if(gridMode==="matrix"){
+     L.push("Payment starts at <b>"+f.from+" points</b>. Each product carries its own rate in every slab, set in the rate matrix.");
+   } else
+   L.push(gridMode==="mult"
+     ? "Payment starts at <b>"+f.from+" points</b>. The slab decides the multiplier, and the top slab pays <b>"+l.val+" times</b> each product's base amount."
+     : "Payment starts at <b>"+f.from+" points</b> and the top slab pays <b>Rs "+l.val+"</b>"+(gridMode==="per"?" for every sale":" as a lump sum")+".");
  } else L.push("No slab pays anything yet, so this scheme would pay nobody.");
  if(slabs[0].from>0) L.push("Anyone finishing below <b>"+slabs[0].from+" points</b> earns nothing at all.");
  const mult=on.filter(p=>p.rule==="multiple");
@@ -4577,6 +5154,13 @@ function summaryLines(){
    const rs=decayReasons.map(id=>REASONS.find(r=>r.id===id).name);
    L.push("Points are removed for <b>"+rs.join(", ")+"</b>, which can pull a person into a lower slab or out of payment.");
  } else L.push("No decay is applied, so a sale that later churns still counts.");
+ if(caps.scheme.on||caps.monthly.on||caps.product.on){
+   const b=[];
+   if(caps.scheme.on) b.push("Rs "+caps.scheme.val.toLocaleString("en-IN")+" from this scheme");
+   if(caps.monthly.on) b.push("Rs "+caps.monthly.val.toLocaleString("en-IN")+" in a month overall");
+   if(caps.product.on&&Object.keys(caps.product.vals).length) b.push("a cap on "+Object.keys(caps.product.vals).length+" product(s)");
+   L.push("No single person can be paid more than "+b.join(", ")+", whatever they sell.");
+ }
  L.push(applied.length
    ? "<b>"+applied.filter(c=>c.on).length+"</b> of "+applied.length+" eligibility conditions are switched on."
    : "No eligibility condition is applied, so every sale qualifies.");
@@ -4600,6 +5184,30 @@ function refresh(){
  });
  renderNav();renderSummary();renderFormula();
 }
+/* everything needed to reopen this scheme later */
+function snapshotScheme(){
+ return JSON.parse(JSON.stringify({
+   products:products.map(p=>({id:p.id,on:p.on,pts:p.pts,counts:p.counts,rule:p.rule,val:p.val,base:p.base})),
+   amountGrids:amountGrids, gridMode:gridMode, slabs:slabs, lowRangeConsent:lowRangeConsent,
+   gridTouched:gridTouched, caps:caps, applied:applied, rates:rates,
+   decayProducts:decayProducts, decayReasons:decayReasons,
+   decayCfg:decayCfg, decayFlags:decayFlags, decaySameAsProducts:decaySameAsProducts
+ }));
+}
+function restoreScheme(c){
+ c=JSON.parse(JSON.stringify(c));
+ products.forEach(p=>{
+   const saved=c.products.find(x=>x.id===p.id);
+   if(saved) Object.assign(p,saved); else {p.on=false;}
+ });
+ amountGrids=c.amountGrids||{}; gridMode=c.gridMode||"per"; slabs=c.slabs||[{from:0,to:null,val:0}];
+ lowRangeConsent=!!c.lowRangeConsent; gridTouched=!!c.gridTouched; caps=c.caps||caps; applied=c.applied||[]; rates=c.rates||{};
+ decayProducts=c.decayProducts||[]; decayReasons=c.decayReasons||[];
+ decayCfg=c.decayCfg||{}; decayFlags=c.decayFlags||{}; decaySameAsProducts=!!c.decaySameAsProducts;
+ document.querySelectorAll("#grid-mode button").forEach(x=>x.classList.toggle("active",x.dataset.m===gridMode));
+ renderProducts();renderPoints();renderGrid();renderAmountGrids();renderCaps();renderDecay();renderConditions();refresh();
+}
+
 function publish(){
  const required=["products","points","grid"];
  const stop=SECTIONS.filter(s=>{
@@ -4607,7 +5215,27 @@ function publish(){
    return st==="bad" || (st==="idle" && required.indexOf(s.k)>-1);
  });
  if(stop.length){toast("Finish "+stop[0].l+" before publishing");jump(stop[0].k);return;}
- toast("Scheme sent for approval");
+
+ const cfg=snapshotScheme();
+ const existing = window._editingId ? SCHEMES.find(x=>x.id===window._editingId) : null;
+ if(existing){
+   existing.config=cfg;
+   toast("Airtel Friends - D2C updated");
+ } else {
+   SCHEMES.unshift({
+     name:"Airtel Friends - D2C",
+     id:"SCH-"+new Date().getFullYear()+"-"+String(SCHEMES.length+1).padStart(3,"0"),
+     type:"Point based", state:"draft", status:"pending",
+     duration:"As per base configuration",
+     participants:"text", text:products.filter(p=>p.on).length+" products",
+     config:cfg
+   });
+   toast("Airtel Friends - D2C saved to Draft");
+ }
+ window._editingId=null;
+ schemeTab="draft";
+ showView("dashboard");
+ setTimeout(()=>renderSchemeRows(),60);
 }
 function toast(m){
  let t=document.getElementById("tst");
@@ -4617,11 +5245,14 @@ function toast(m){
 }
 
 document.getElementById("nav").innerHTML=[
- {i:"grid",l:"Dashboard"},{i:"gift",l:"Incentive & Gamification",a:1},
- {i:"chart",l:"Reports"},{i:"users",l:"User Management"},{i:"set",l:"Settings"}
-].map(n=>'<a class="nav-link '+(n.a?"active":"")+'" href="#">'+I[n.i]+'<span>'+n.l+'</span></a>').join("");
+ {i:"grid",l:"Dashboard",go:"showView('dashboard')"},
+ {i:"layers",l:"Scheme Types",go:"openSchemeTypes()",a:1},
+ {i:"set",l:"Settings"}
+].map(n=>'<a class="nav-link '+(n.a?"active":"")+'" href="#" '+(n.go?'onclick="'+n.go+';return false;"':"")+'>'+I[n.i]+'<span>'+n.l+'</span></a>').join("");
 
-renderProducts();renderPoints();renderGrid();renderAmountGrids();renderDecay();renderConditions();
+// a product that does not add to the total cannot carry points
+products.forEach(p=>{ if(!p.counts && p.pts>0){ p.savedPts=p.pts; p.pts=0; } });
+renderProducts();renderPoints();renderGrid();renderAmountGrids();renderCaps();renderDecay();renderConditions();
 applyAcc();refresh();
 document.querySelectorAll("[data-tog]").forEach(e=>e.onclick=()=>tog(e.dataset.tog));
 document.querySelectorAll(".chev").forEach(e=>e.innerHTML=I.down);
