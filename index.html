@@ -791,6 +791,12 @@ a {
   border-color: var(--color-green-solid);
   color: white;
 }
+.pill-actions { display: flex; align-items: center; gap: 6px; }
+.pill-action { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; padding: 2px 2px; font-size: var(--text-xs); font-weight: 600; color: var(--color-denim); cursor: pointer; line-height: 1; }
+.pill-action svg { width: 13px; height: 13px; flex-shrink: 0; }
+.pill-action:hover { text-decoration: underline; }
+.pill-action:disabled { color: var(--color-gull-gray); cursor: default; text-decoration: none; }
+.pill-action-sep { color: var(--color-mystic); font-size: var(--text-xs); }
 /* Numeric date input (segmented) */
 .date-input {
   height: 44px;
@@ -1647,6 +1653,76 @@ a {
   .mgr-level-item { display:flex; align-items:center; justify-content:space-between; padding: 10px 14px; background:white; border:1px solid var(--color-mystic); border-radius: var(--radius-md); }
   .mgr-level-item .name { font-size: var(--text-sm); font-weight: 600; }
   .mgr-level-item .relax { font-size: var(--text-xs); color: var(--color-slate); }
+  /* Geography: circle chips grouped by zone, city picker, tier cards */
+  .sel-count { font-size: var(--text-xs); color: var(--color-slate); font-weight: 600; }
+  .zone-block { margin-top: 12px; }
+  .zone-head { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+  .zone-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .zone-name { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; color: var(--color-slate-dark); }
+  .zone-count { font-size: 11px; color: var(--color-slate); font-weight: 600; }
+  .zone-head .pill-action { margin-left: auto; }
+  .circle-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .circle-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: var(--radius-full); border: 1px solid var(--color-mystic); background: white; font-size: var(--text-sm); font-weight: 500; color: var(--color-slate-dark); cursor: pointer; transition: all .12s ease; }
+  .circle-chip:hover { border-color: var(--color-denim); }
+  .circle-chip.active { background: var(--color-denim); border-color: var(--color-denim); color: white; }
+  .circle-chip.active .cc-tick svg { width: 12px; height: 12px; color: white; }
+  .circle-chip.has-sel { border-color: var(--color-denim); background: var(--color-denim-10); color: var(--color-denim); }
+  .circle-chip.open { border-color: var(--color-denim); box-shadow: 0 0 0 1px var(--color-denim); }
+  .cc-tick { display: inline-flex; }
+  .cc-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: var(--color-denim); color: white; font-size: 10px; font-weight: 700; }
+  .city-checklist { margin-top: 9px; border: 1px solid var(--color-denim); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-card); }
+  .city-checklist-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--color-denim-10); font-size: var(--text-xs); font-weight: 700; color: var(--color-denim); }
+  .city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; padding: 8px; }
+  .city-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: none; background: none; border-radius: 6px; font-size: var(--text-sm); color: var(--color-ebony); cursor: pointer; text-align: left; }
+  .city-item:hover { background: var(--color-catskill); }
+  .city-box { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--color-geyser); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .city-box svg { width: 11px; height: 11px; color: white; opacity: 0; }
+  .city-item.on .city-box { background: var(--color-green-solid); border-color: var(--color-green-solid); }
+  .city-item.on .city-box svg { opacity: 1; }
+  .city-search-wrap { display: flex; align-items: center; gap: 8px; border: 1px solid var(--color-mystic); border-radius: var(--radius-md); padding: 0 12px; background: white; }
+  .city-search-wrap svg { width: 16px; height: 16px; color: var(--color-slate); flex-shrink: 0; }
+  .city-search-wrap input { flex: 1; border: none; outline: none; padding: 10px 0; font-size: var(--text-sm); background: none; color: var(--color-ebony); }
+  .city-search-results { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; border: 1px solid var(--color-mystic); border-radius: var(--radius-md); padding: 6px; }
+  .city-result { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: none; background: none; border-radius: 6px; cursor: pointer; text-align: left; }
+  .city-result:hover { background: var(--color-catskill); }
+  .city-result-name { font-size: var(--text-sm); font-weight: 500; color: var(--color-ebony); flex: 1; }
+  .city-result-circle { font-size: 11px; color: var(--color-slate); }
+  .city-result-act { font-size: var(--text-xs); font-weight: 700; color: var(--color-denim); }
+  .city-result.on .city-result-act { color: var(--color-green-solid); }
+  .bulk-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .btn-mini-pri { background: var(--color-denim); color: white; border: none; border-radius: var(--radius-md); padding: 8px 14px; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+  .bulk-ok { font-size: var(--text-xs); color: var(--color-green-dark); margin-top: 6px; font-weight: 500; }
+  .ne-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .min-criteria-box.needs-value { border-color: #f5b5b5; background: #fef5f5; }
+  .ne-min-row { display: flex; flex-direction: column; }
+  .ne-min-warn { display: flex; align-items: center; gap: 7px; color: #b91c1c; font-size: var(--text-xs); font-weight: 500; }
+  .ne-min-warn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .tier-list { display: flex; flex-direction: column; gap: 10px; }
+  .tier-card { border: 1px solid var(--color-mystic); border-radius: var(--radius-lg); background: white; padding: 12px; box-shadow: var(--shadow-card); }
+  .tier-card-top { display: flex; align-items: center; gap: 10px; }
+  .tier-name-input { flex: 1; min-width: 0; border: 1px solid transparent; border-radius: 6px; padding: 5px 8px; font-size: var(--text-sm); font-weight: 700; color: var(--color-ebony); background: none; }
+  .tier-name-input:hover { border-color: var(--color-mystic); }
+  .tier-name-input:focus { border-color: var(--color-denim); outline: none; background: white; }
+  .tier-source-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; padding: 3px 8px; border-radius: 9px; }
+  .tier-source-badge.city { background: var(--color-denim-10); color: var(--color-denim); }
+  .tier-source-badge.network { background: #ecfdf5; color: var(--color-green-dark); }
+  .tier-source-badge.circle { background: #fff7ed; color: var(--color-amber-deep); }
+  .tier-del { background: none; border: none; color: var(--color-slate); cursor: pointer; display: flex; padding: 4px; border-radius: 6px; }
+  .tier-del:hover { background: #fef2f2; color: #dc2626; }
+  .tier-del svg { width: 15px; height: 15px; }
+  .tier-swatches { display: flex; gap: 6px; margin: 10px 0; }
+  .tier-swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 1px var(--color-mystic); cursor: pointer; padding: 0; }
+  .tier-swatch.on { box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-slate-dark); }
+  .tier-members { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tier-mchip { display: inline-flex; align-items: center; gap: 5px; background: var(--color-catskill); border: 1px solid var(--color-mystic); color: var(--color-ebony); padding: 4px 8px; border-radius: var(--radius-full); font-size: var(--text-xs); }
+  .tier-mchip button { background: none; border: none; color: var(--color-slate); display: flex; padding: 0; cursor: pointer; }
+  .tier-mchip button svg { width: 12px; height: 12px; }
+  .tier-empty { font-size: var(--text-xs); color: var(--color-slate); }
+  .tier-empty-state { text-align: center; padding: 30px 20px; border: 1px dashed var(--color-geyser); border-radius: var(--radius-lg); background: var(--color-catskill); }
+  .tier-empty-ic { width: 40px; height: 40px; margin: 0 auto 10px; color: var(--color-slate); }
+  .tier-empty-ic svg { width: 40px; height: 40px; }
+  .tier-empty-t { font-size: var(--text-md); font-weight: 700; color: var(--color-ebony); }
+  .tier-empty-d { font-size: var(--text-sm); color: var(--color-slate); margin-top: 4px; max-width: 380px; margin-left: auto; margin-right: auto; }
   /* ---- Step visibility ---- */
   .wizard-step-panel { display: none; flex-direction: column; gap: 14px; }
   /* flex:1 + margin-top:auto on the action bar keeps it at the bottom of the
@@ -1700,7 +1776,25 @@ a {
 .psx .wrap{max-width:1250px;width:100%;flex:1 0 auto;margin:0 auto;display:flex;flex-direction:column}
 .psx .layout{display:flex;align-items:stretch;gap:18px;flex:1;min-height:0;width:100%}
 .psx .col-main{flex:1;min-width:0;display:flex;flex-direction:column}
-.psx .col-side{width:280px;flex-shrink:0;align-self:flex-start;position:sticky;top:0;margin-top:16px;max-height:100vh;overflow-y:auto;padding-bottom:14px}
+.psx .col-side{position:fixed;top:0;right:0;width:300px;height:100vh;z-index:60;
+  background:var(--color-white);border-left:1px solid var(--color-mystic);
+  box-shadow:-8px 0 26px rgba(15,23,42,.10);overflow-y:auto;padding:18px 16px 24px;
+  transform:translateX(100%);transition:transform .22s ease;visibility:hidden}
+.psx .col-side.open{transform:translateX(0);visibility:visible}
+#rail-tab{position:fixed;top:50%;right:0;transform:translateY(-50%);z-index:59;
+  display:none;align-items:center;gap:6px;writing-mode:vertical-rl;
+  background:var(--color-white);border:1px solid var(--color-geyser);border-right:none;
+  border-radius:10px 0 0 10px;padding:14px 7px;font-size:11px;font-weight:700;
+  color:var(--color-slate);cursor:pointer;box-shadow:-3px 0 12px rgba(15,23,42,.07)}
+#rail-tab:hover{color:var(--color-denim);border-color:var(--color-denim)}
+#rail-tab .dot{writing-mode:horizontal-tb;width:7px;height:7px;border-radius:50%;background:var(--color-gull-gray)}
+#rail-tab .dot.bad{background:#dc2626}
+#rail-tab .dot.ok{background:#16a34a}
+#rail-scrim{position:fixed;inset:0;background:rgba(15,23,42,.18);z-index:59;display:none}
+#rail-scrim.open{display:block}
+.rail-close{position:sticky;top:0;display:flex;justify-content:flex-end;margin:-4px 0 4px}
+.rail-close button{border:none;background:transparent;font-size:18px;line-height:1;
+  color:var(--color-slate);cursor:pointer;padding:2px 4px}
 .psx .phead{position:sticky;top:0;z-index:15;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--mystic);padding:16px 0 12px;background:rgba(249,250,251,.94);backdrop-filter:blur(8px)}
 .psx .fbar{position:sticky;top:64px;z-index:14;padding:9px 0 0;background:rgba(249,250,251,.94);backdrop-filter:blur(8px)}
 .psx .phead h1{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:28px}
@@ -1852,6 +1946,61 @@ a {
 .psx .seg{display:inline-flex;background:#f1f5f9;padding:3px;border-radius:var(--r-md)}
 .psx .seg button{border:none;background:transparent;padding:5px 11px;border-radius:5px;font-size:12px;font-weight:500;color:var(--slate)}
 .psx .seg button.active{background:#fff;border:1px solid #e2e8f0;box-shadow:var(--sh-xs);color:var(--ebony)}
+.wpick{position:absolute;top:calc(100% + 8px);right:0;width:330px;z-index:40;
+ background:var(--color-white);border:1px solid var(--color-geyser);border-radius:12px;
+ box-shadow:0 10px 30px rgba(15,23,42,.12);padding:14px}
+.wpick .wrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--color-mystic)}
+.wpick .wrow svg{width:18px;height:18px;color:var(--color-denim);flex-shrink:0}
+.wrm{border:none;background:transparent;color:var(--color-slate);cursor:pointer;font-size:11px;
+ font-weight:600;padding:3px 8px;border-radius:6px}
+.wrm:hover{background:#fef2f2;color:#dc2626}
+.icap-scope *{box-sizing:border-box}
+.icap-scope button{font-family:inherit;cursor:pointer}
+.icap-scope input,.icap-scope select{font-family:inherit}
+.icap{background:var(--color-catskill);border:1px solid var(--color-geyser);border-radius:14px;padding:16px;margin-top:16px}
+.icap .subh{font-size:13px;font-weight:700;color:var(--color-ebony)}
+.icap .csub{font-size:11px;color:var(--color-slate)}
+.icap .note{font-size:12px;color:var(--color-slate);line-height:1.5}
+.icap .inp{height:32px;border:1px solid var(--color-geyser);background:var(--color-catskill);border-radius:6px;padding:0 8px;font-size:13px;color:var(--color-ebony);outline:none}
+.icap .sel{height:32px;border:1px solid var(--color-geyser);background:var(--color-catskill);border-radius:6px;padding:0 26px 0 8px;font-size:13px;outline:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%235f5e5a\' stroke-width=\'2\'%3E%3Cpolyline points=\'6 9 12 15 18 9\'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:14px}
+.icap .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:29px;padding:0 10px;border-radius:6px;font-weight:500;font-size:12px;border:none;transition:all .15s}
+.icap svg{width:16px;height:16px;flex-shrink:0;color:var(--color-denim)}
+.icap .btn svg{width:15px;height:15px}
+.icap .b-sec{background:#fff;border:1px solid var(--color-geyser);color:var(--color-ebony)}
+.icap .b-sec:hover{background:var(--color-catskill)}
+.icap .b-sec:disabled{opacity:.55;cursor:not-allowed}
+.icap .tog{position:relative;width:32px;height:18px;border-radius:999px;background:var(--color-mystic);border:none;flex-shrink:0;transition:background .15s}
+.icap .tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid var(--color-geyser);transition:transform .15s}
+.icap .tog.tog-blue.on{background:var(--color-denim)}
+.icap .tog.on::after{transform:translateX(14px);border-color:var(--color-denim)}
+.icap-durbar{background:var(--color-white);border:1px solid var(--color-geyser);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.icap-mrow{position:relative;display:inline-flex;align-items:center;gap:6px}
+.icap-cal{position:absolute;top:calc(100% + 6px);left:0;z-index:20;background:var(--color-white);
+  border:1px solid var(--color-geyser);border-radius:12px;padding:12px;width:210px;box-shadow:0 10px 30px rgba(15,23,42,.14)}
+.icap-cal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;font-weight:600}
+.icap-cal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.icap-mbtn{border:1px solid var(--color-geyser);background-color:var(--color-white);background-image:none;appearance:none;border-radius:7px;padding:6px 0;font-size:12px;font-weight:600;color:var(--color-slate)}
+.icap-mbtn.sel{border-color:var(--color-denim);color:var(--color-denim)}
+.icap-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--color-mystic)}
+.gcap{border-top:1px solid var(--color-mystic);padding-top:6px;margin-top:6px}
+.wlib{background:var(--color-catskill);border:1px solid var(--color-geyser);border-radius:14px;padding:16px;margin:18px 0}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.wcard{background:var(--color-white);border:1px solid var(--color-geyser);border-radius:12px;padding:14px}
+.wcard.on{border:2px solid var(--color-denim)}
+.wtop{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.wtop svg{width:19px;height:19px;color:var(--color-denim)}
+.wname{font-size:13px;font-weight:600;color:var(--color-ebony)}
+.wtag{margin-left:auto;font-size:10px;font-weight:600;background:#eff6ff;color:var(--color-denim);padding:2px 8px;border-radius:999px}
+.wline{font-size:12px;color:var(--color-slate);line-height:1.5;margin-bottom:11px}
+.wbtn{width:100%;justify-content:center}
+.psx .snum.wnum{background:var(--color-denim);color:#fff}
+.seg-toggle{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.seg-toggle button{border:1px solid var(--color-geyser);background:var(--color-white);padding:7px 14px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;color:var(--color-slate);transition:all 0.15s ease}
+.seg-toggle button:hover:not(:disabled):not(.active){border-color:var(--color-denim);color:var(--color-denim)}
+.seg-toggle button.active{background:var(--color-denim);border-color:var(--color-denim);color:var(--color-white)}
+.seg-toggle button.active:hover{background:var(--color-denim);border-color:var(--color-denim);color:var(--color-white)}
+.seg-toggle button:disabled{opacity:0.45;cursor:not-allowed;background:var(--color-catskill);color:var(--color-gull-gray)}
 .psx .alert{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:var(--r-md);border:1px solid transparent;font-size:12px;line-height:17px}
 .psx .alert svg{width:15px;height:15px;flex-shrink:0;margin-top:1px}
 .psx .a-red{background:var(--red-bg);border-color:var(--red-bd);color:var(--red-tx)}
@@ -1955,7 +2104,7 @@ a {
 .psx .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ebony);color:#fff;padding:11px 17px;border-radius:var(--r-md);font-size:13px;display:flex;align-items:center;gap:9px;opacity:0;pointer-events:none;transition:all .25s;z-index:1000}
 .psx .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .psx .toast svg{width:16px;height:16px;color:var(--green)}
-@media(max-width:1100px){.psx .layout{flex-direction:column-reverse}.psx .col-side{width:100%;position:static;max-height:none}}
+@media(max-width:1100px){.psx .col-side{width:88vw}}
 .mdl-back{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;z-index:2000;padding:20px}
 .mdl-back.open{display:flex}
 .mdl{background:#fff;border-radius:14px;width:100%;max-width:460px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden}
@@ -2176,6 +2325,7 @@ a {
                   <span>0 M</span><span>6 M</span><span>12 M</span><span>18 M</span><span>24 M+</span>
                 </div>
               </div>
+              <div id="indcap-host" class="icap-scope"></div>
             </div>
           </div>
           <div class="footer-actions">
@@ -2311,15 +2461,16 @@ a {
             <div class="phead">
               <div>
                 <button class="btn b-ghost b-sm" style="padding-left:0;margin-bottom:6px;" onclick="showView('wizard','locations')"><span class="i-left"></span>Back to Locations</button>
-                <h1>Create Scheme</h1><p>Point based</p>
+                <h1>Create Scheme</h1><p id="psx-sub">Point based</p>
               </div>
-              <div class="phead-act">
+              <div class="phead-act" style="position:relative">
+                <button class="btn b-sec b-sm" id="v2-add-btn" style="display:none"><span class="i-plus"></span>Add a rule</button>
                 <button class="btn b-sec b-sm" onclick="clearAll()">Start blank</button>
                 <button class="btn b-pri b-sm" onclick="publish()">Publish</button>
+                <div id="v2-pick" class="wpick" style="display:none"></div>
               </div>
             </div>
-            <div style="max-width:360px;margin-bottom:12px">
-              <label class="mdl-l" style="margin:0">Scheme Name</label>
+            <div style="display:none">
               <input class="inp" id="scheme-name-input" placeholder="e.g. Airtel Friends - D2C" value="Airtel Friends - D2C">
             </div>
             <div class="fbar"><div class="formula" id="formula"></div></div>
@@ -2352,6 +2503,7 @@ a {
                     <th style="width:140px">Adds to the points total</th>
                     <th style="min-width:215px">How this product is paid</th>
                     <th style="min-width:170px">Amount</th>
+                    <th style="min-width:120px;display:none" id="cap-col-hd">Cap</th>
                   </tr></thead>
                   <tbody id="points-rows"></tbody>
                 </table></div>
@@ -2365,35 +2517,16 @@ a {
                 <span class="chev"></span>
               </div>
               <div class="acc-body">
-                <div class="rowbtw">
-                  <div><div class="subh">Points slabs</div>
-                  <div class="note">The slab a person lands in decides the rate for every sale they made.</div></div>
-                  <div class="seg" id="grid-mode">
-                    <button data-m="per" class="active">Per sale</button>
-                    <button data-m="lump">Lump sum</button>
-                    <button data-m="mult">Multiplier on base</button>
-                    <button data-m="matrix">Grid per product</button>
-                  </div>
-                </div>
-                <div id="shared-grid">
-                  <div class="tw"><table class="tbl">
-                    <thead><tr>
-                      <th style="width:96px">From</th><th style="width:196px">To</th>
-                      <th style="min-width:130px" id="grid-vh">Rate per sale</th>
-                      <th style="min-width:150px">Meaning</th><th style="width:38px"></th>
-                    </tr></thead>
-                    <tbody id="grid-rows"></tbody>
-                  </table></div>
-                  <div class="rowbtw">
-                    <button class="btn b-sec b-sm" onclick="addSlab()"><span class="i-plus"></span>Add slab</button>
-                    <div class="note" id="grid-hint"></div>
-                  </div>
-                  <div id="grid-alerts"></div>
-                </div>
-                <div id="base-preview"></div>
-                <div id="amount-grids"></div>
+                <div class="note" id="grid-empty"></div>
+                <div id="sec-rate-block"></div>
+                <div id="sec-mult-block"></div>
+                <div id="sec-rent-block"></div>
               </div>
             </section>
+            <div id="v2-widgets" style="display:none">
+              <div id="v2-lib"></div>
+              <div id="v2-tray"></div>
+            </div>
             <section class="acc" id="sec-caps">
               <div class="acc-head" data-tog="caps">
                 <div class="snum">4</div>
@@ -2568,8 +2701,7 @@ a {
                 <button class="btn b-pri b-sm" onclick="tmbPublish()">Publish</button>
               </div>
             </div>
-            <div style="max-width:360px;margin-bottom:12px">
-              <label class="mdl-l" style="margin:0">Scheme Name</label>
+            <div style="display:none">
               <input class="inp" id="tmb-scheme-name-input" placeholder="e.g. Target Milestone Bonus" value="Target Milestone Bonus">
             </div>
             <div class="alert a-blue" style="margin-bottom:9px"><span id="tmb-top-icon"></span>
@@ -2610,10 +2742,7 @@ a {
                 <div id="tmb-panel-static" style="display:none">
                   <div class="hrline"></div>
                   <div class="note" id="tmb-static-recap"></div>
-                  <div class="rowbtw" style="align-items:center;max-width:260px">
-                    <label class="mdl-l" style="margin:0">Target for every user</label>
-                  </div>
-                  <input class="inp" style="max-width:160px" type="number" min="0" id="tmb-static-value" placeholder="e.g. 30">
+                  <div id="tmb-static-body"></div>
                 </div>
                 <div id="tmb-panel-upload" style="display:none">
                   <div class="hrline"></div>
@@ -2623,11 +2752,7 @@ a {
                 </div>
                 <div id="tmb-default-wrap" style="display:none">
                   <div class="hrline"></div>
-                  <div style="background:var(--zumthor);border:1px solid #dbeafe;border-radius:10px;padding:12px">
-                    <div class="subh" style="margin-bottom:4px;color:#1e3a8a">Target for anyone with no past data</div>
-                    <div class="note" style="margin-bottom:8px">Some XFEs will not have enough sales history for the months you picked, for example someone who just joined. Whenever that happens, this number becomes their target instead, so nobody is left out. Mandatory.</div>
-                    <input class="inp" style="max-width:160px" type="number" min="0" id="tmb-default-target" placeholder="e.g. 30">
-                  </div>
+                  <div id="tmb-default-inner"></div>
                 </div>
               </div>
             </section>
@@ -2640,6 +2765,7 @@ a {
               </div>
               <div class="acc-body">
                 <div class="note">Decide how much of the bonus is paid at each level of achievement. One row already covers 0 to 100%, full bonus. Split it into more rows if you want partial payouts for partial achievement.</div>
+                <div id="tmb-payout-tabs"></div>
                 <div class="tw"><table class="tbl">
                   <thead><tr>
                     <th style="width:110px">Achieved From %</th><th style="width:110px">Achieved To %</th>
@@ -2725,13 +2851,6 @@ a {
                 <div id="tmb-applied-list"></div>
               </div>
             </section>
-            <div class="summary-card">
-              <div class="sum-h">
-                <div class="card-t">What this bonus will do</div>
-                <div class="card-s">Written automatically from your settings. Read it before publishing.</div>
-              </div>
-              <div class="sum-b" id="tmb-summary"></div>
-            </div>
             <div class="footer">
               <button class="btn b-ghost" onclick="showView('wizard','locations')"><span id="tmb-back-icon"></span>Back to Locations</button>
               <div style="display:flex;gap:12px">
@@ -2792,8 +2911,7 @@ a {
                 <button class="btn b-sec b-sm" onclick="walletClearAll()">Start blank</button>
               </div>
             </div>
-            <div style="max-width:360px;margin-bottom:12px">
-              <label class="mdl-l" style="margin:0">Scheme Name</label>
+            <div style="display:none">
               <input class="inp" id="wallet-scheme-name-input" placeholder="e.g. WIFI Quality Wallet" value="Wallet Based Scheme" oninput="this.dataset.touched='1'">
             </div>
             <div class="alert a-blue" style="margin-bottom:9px"><span id="w-top-icon"></span>
@@ -3164,6 +3282,23 @@ a {
     </div>
   </div>
 </div>
+<div class="mdl-back" id="name-modal">
+  <div class="mdl">
+    <div class="mdl-h">
+      <div class="mdl-t" id="name-modal-title">Name</div>
+      <div class="mdl-s" id="name-modal-sub"></div>
+    </div>
+    <div class="mdl-b">
+      <label class="mdl-l" for="name-modal-input" id="name-modal-label">Name</label>
+      <input class="mdl-i" id="name-modal-input" autocomplete="off">
+      <div class="mdl-err" id="name-modal-err"></div>
+    </div>
+    <div class="mdl-f">
+      <button class="btn btn-secondary" onclick="closeNameModal()">Cancel</button>
+      <button class="btn btn-primary" id="name-modal-confirm">Confirm</button>
+    </div>
+  </div>
+</div>
 <script>
 // ============================================================================
 // Icons
@@ -3211,6 +3346,9 @@ const ICONS = {
   phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
   eye: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
   eyeOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>`,
+  x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+  bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
 };
 function icon(name) {
   return ICONS[name] || "";
@@ -3613,6 +3751,39 @@ function confirmDeleteScheme() {
   showToast((sc ? sc.name : "Scheme") + " deleted");
 }
 document.addEventListener("click", () => document.querySelectorAll(".row-menu").forEach(m => m.classList.remove("open")));
+// ---- Shared, portal styled name modal (used for Save as Tier and for Publish naming) ----
+function openNameModal(opts){
+  const back = document.getElementById("name-modal");
+  document.getElementById("name-modal-title").textContent = opts.title || "Name";
+  document.getElementById("name-modal-sub").textContent = opts.sub || "";
+  document.getElementById("name-modal-label").textContent = opts.label || "Name";
+  const inp = document.getElementById("name-modal-input");
+  inp.placeholder = opts.placeholder || "";
+  inp.value = opts.initial || "";
+  const err = document.getElementById("name-modal-err");
+  err.classList.remove("show"); err.textContent = "";
+  const btn = document.getElementById("name-modal-confirm");
+  btn.textContent = opts.confirmText || "Confirm";
+  function submit(){
+    const name = (inp.value || "").trim();
+    if(!name){ err.textContent = opts.emptyMsg || "Please enter a name to continue."; err.classList.add("show"); inp.focus(); return; }
+    if(opts.validate){ const e = opts.validate(name); if(e){ err.textContent = e; err.classList.add("show"); inp.focus(); return; } }
+    back.classList.remove("open");
+    if(opts.onConfirm) opts.onConfirm(name);
+  }
+  btn.onclick = submit;
+  inp.onkeydown = (ev)=>{ if(ev.key==="Enter"){ ev.preventDefault(); submit(); } };
+  inp.oninput = ()=> err.classList.remove("show");
+  back.classList.add("open");
+  setTimeout(()=>{ inp.focus(); inp.select(); }, 40);
+}
+function closeNameModal(){ document.getElementById("name-modal").classList.remove("open"); }
+// A name clashes only with a scheme that is already LIVE (drafts may share names).
+function nameExistsInLive(name, ignoreId){
+  const n = (name||"").trim().toLowerCase();
+  return SCHEMES.some(s => s.state === "live" && (!ignoreId || s.id !== ignoreId) && (s.name||"").trim().toLowerCase() === n);
+}
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeNameModal(); });
 let cloneSourceId = null;
 function openClone(id){
   cloneSourceId = id;
@@ -3630,7 +3801,9 @@ function closeClone(){
 }
 function submitClone(){
   const name = document.getElementById("clone-name").value.trim();
-  if(!name){ document.getElementById("clone-err").classList.add("show"); return; }
+  const errEl = document.getElementById("clone-err");
+  if(!name){ errEl.textContent = "Give the scheme a name to continue."; errEl.classList.add("show"); return; }
+  if(nameExistsInLive(name)){ errEl.textContent = "A live scheme already uses this name. Pick another."; errEl.classList.add("show"); return; }
   const src = SCHEMES.find(x => x.id === cloneSourceId);
   SCHEMES.unshift({
     name: name,
@@ -3654,6 +3827,24 @@ function submitClone(){
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeClone(); });
 /* Plain language summary of a saved scheme, with a jump into any part of it */
 let ovSchemeId = null;
+// Compact, readable summary of which days of week or dates of month a Daily
+// scheme runs on, for the progress panel. Many dates collapse to the first
+// few plus a total count, e.g. "1, 2, 5, 10, 12, 15 … (10 dates)".
+function formatDailyPattern(f) {
+  const mode = f.mode || "specific";
+  if (mode === "specific") {
+    const order = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+    const days = (f.days || []).slice().sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    if (!days.length) return "no days picked yet";
+    if (days.length === 7) return "every day";
+    return days.join(", ");
+  }
+  const dates = (f.dates || []).slice().sort((a, b) => a - b);
+  if (!dates.length) return "no dates picked yet";
+  if (dates.length === 31) return "every date";
+  if (dates.length <= 6) return dates.join(", ") + " (" + dates.length + " dates)";
+  return dates.slice(0, 6).join(", ") + " … (" + dates.length + " dates)";
+}
 function baseSummary(sc){
   const d = getDraft() || {};
   if (sc && sc.base) return sc.base;
@@ -3661,7 +3852,7 @@ function baseSummary(sc){
   if (d.duration) {
     const f = d.duration.fields || {};
     out.duration = d.duration.type === "monthly" ? (f.startMonth || "") + " " + (f.startYear || "") + (f.infinite ? ", no end date" : "")
-      : d.duration.type === "daily" ? "Daily, " + (f.startDate || "") + " to " + (f.endDate || "")
+      : d.duration.type === "daily" ? "Daily, " + (f.startDate || "") + " to " + (f.endDate || "") + " · " + formatDailyPattern(f)
       : d.duration.type === "intraday" ? (f.startDate || "") + " to " + (f.endDate || "") + ", " + (f.startTime || "") + " to " + (f.endTime || "")
       : (f.startDate || "") + " to " + (f.endDate || "");
   }
@@ -3671,9 +3862,13 @@ function baseSummary(sc){
   }
   if (d.locations) {
     const f = d.locations.fields || {};
-    out.geography = d.locations.type === "geography" ? (f.geoLevel === "all_india" ? "All India" : (f.geoSelections || []).join(", "))
+    const compact = (arr, noun) => arr.length + " " + noun + (arr.length === 1 ? "" : "s") + ": " + arr.slice(0, 3).join(", ") + (arr.length > 3 ? " +" + (arr.length - 3) : "");
+    out.geography = d.locations.type === "geography"
+      ? (f.geoLevel === "all_india" ? "All India"
+        : f.geoLevel === "city" ? ((f.geoCities || []).length ? compact(f.geoCities, "city").replace("citys", "cities") : "No city selected yet")
+        : ((f.geoCircles || []).length ? compact(f.geoCircles, "circle") : "No circle selected yet"))
       : d.locations.type === "network" ? "By " + (f.neMode || "network element")
-      : d.locations.type === "managerial" ? "By managerial hierarchy" : "By territory tier";
+      : d.locations.type === "managerial" ? "By managerial hierarchy" : "Territory tiers";
   }
   return out;
 }
@@ -3700,12 +3895,18 @@ function schemeSummary(sc){
   if (!c) return [{ l: "Scheme type", v: sc ? sc.type : "Point based" }];
   const on = c.products.filter(p => p.on);
   const counts = on.filter(p => p.counts);
-  const modeName = { per: "Rate per sale", lump: "Lump sum", mult: "Multiplier on base", matrix: "Rate per product" }[c.gridMode] || c.gridMode;
-  const paying = (c.slabs || []).filter(s => s.val > 0 || c.gridMode === "matrix");
+  const bits = [];
+  if (on.some(p => p.rule === "slab"))     bits.push("Slab based");
+  if (on.some(p => p.rule === "multiple")) bits.push("Multiplier on base");
+  if (on.some(p => p.rule === "amount"))   bits.push("Rental wise");
+  const modeName = bits.length ? bits.join(", ") : "Not set";
+  const sc2 = c.secs || {};
+  const nb = ["rate","mult","rent"].reduce((a,k)=>a+((sc2[k]&&sc2[k].bands)?sc2[k].bands.length:0),0);
+  const paying = [];
   const rows = [
     { l: "Scheme type", v: sc.type },
     { l: "Product & Service", v: on.length + " selected, " + counts.length + " count towards the points total" },
-    { l: "Earning grid", v: modeName + ", " + (c.slabs || []).length + " slabs" + (paying.length ? ", pays from " + paying[0].from + " points" : "") },
+    { l: "Earning grid", v: modeName + (nb ? ", " + nb + " bands" : "") },
     { l: "Decay", v: (c.decayReasons && c.decayReasons.length)
         ? (c.decayProducts || []).length + " products, " + c.decayReasons.map(id => {
             const r = (typeof REASONS !== "undefined") ? REASONS.find(x => x.id === id) : null;
@@ -3880,6 +4081,7 @@ function startNewScheme() {
     if (counter) counter.textContent = `Step ${idx + 1} of ${STEP_ORDER.length}`;
     renderBreadcrumbForStep(key);
     refreshAllBasicNavs();
+    if (key === "audience" && typeof renderIndCap === "function") renderIndCap();
     document.getElementById("view-wizard").scrollTop = 0;
   }
   function completeStep(key) {
@@ -3913,9 +4115,10 @@ function startNewScheme() {
   document.getElementById("construct-back-btn").innerHTML = icon("chevronLeft") + "<span>Back to Locations</span>";
   const SCHEME_TYPES = [
     { key:"points",       title:"Points Based Scheme",     desc:"Sales earn points, points decide the slab rate", icon:"target",  accent:"#135bec", accentBg:"rgba(239,246,255,.4)", ready:true, view:"scheme" },
+    { key:"target_bonus", title:"Target Milestone Bonus",  desc:"A flat bonus on top of the base scheme when a monthly target is hit", icon:"trendUp", accent:"#dc7f00", accentBg:"rgba(255,247,237,.4)", ready:true, view:"target" },
     { key:"wallet",       title:"Wallet Based Scheme",     desc:"Fleet gets a fixed credit, mistakes deduct from it, what's left is paid out", icon:"wallet",  accent:"#059669", accentBg:"rgba(236,253,245,.4)", ready:true, view:"wallet" },
-    { key:"weightage",    title:"Weightage Based Scheme",  desc:"Each product carries a weight in the payout",    icon:"layers",  accent:"#9333ea", accentBg:"rgba(250,245,255,.4)" },
-    { key:"target_bonus", title:"Target Milestone Bonus",  desc:"A flat bonus on top of the base scheme when a monthly target is hit", icon:"trendUp", accent:"#dc7f00", accentBg:"rgba(255,247,237,.4)", ready:true, view:"target" }
+    { key:"points_v2",    title:"Point Based Scheme V.2",   desc:"Step by step. Pick products, choose how each pays, add only the rules you need", icon:"target", accent:"#0f766e", accentBg:"rgba(240,253,250,.4)", ready:true, view:"scheme" },
+    { key:"weightage",    title:"Weightage Based Scheme",  desc:"Each product carries a weight in the payout",    icon:"layers",  accent:"#9333ea", accentBg:"rgba(250,245,255,.4)" }
   ];
   function renderSchemeTypes(){
     const g=document.getElementById("scheme-type-grid");
@@ -3944,6 +4147,9 @@ function startNewScheme() {
       const walletNameEl=document.getElementById("wallet-scheme-name-input");
       if(walletNameEl && !walletNameEl.dataset.touched) walletNameEl.value="Wallet Based Scheme";
       if(t.key==="wallet" && typeof walletOnEnter==="function") walletOnEnter();
+      if(t.key==="points"||t.key==="points_v2"){
+        if(typeof setPointsMode==="function") setPointsMode(t.key==="points_v2");
+      }
       showView(t.view || "scheme");
     });
   }
@@ -3978,20 +4184,20 @@ function startNewScheme() {
   function defaultLocationsFields() {
     return {
       geoLevel: "circle",
-      geoSelections: ["Delhi NCR", "Mumbai", "Bengaluru"],
+      geoCircles: ["Delhi NCR", "Mumbai"],
+      geoCities: ["Bengaluru", "Chennai"],
       neMode: "rsu",
       neMinCriteria: true,
-      neMinValue: 5,
+      neMinValue: null,
+      neElements: "",
       mgrLevels: [
         { name: "Metro / Urban Territory", relax: 0 },
         { name: "Semi-Urban Territory", relax: 10 },
         { name: "Rural / Extreme Outskirt Territory", relax: 25 },
       ],
       tiers: [
-        { name: "Tier 1", color: "#135bec", cities: "Delhi, Mumbai, Bengaluru, Chennai" },
-        { name: "Tier 2", color: "#059669", cities: "Pune, Hyderabad, Ahmedabad, Kolkata" },
-        { name: "Tier 3", color: "#f59e0b", cities: "Remaining state capitals" },
-        { name: "Tier 4", color: "#64748b", cities: "All other towns" },
+        { id: "tier_metro", name: "Metro Tier", color: "#135bec", source: "city", members: ["New Delhi", "Mumbai", "Bengaluru", "Chennai", "Kolkata"] },
+        { id: "tier_south", name: "South Hubs", color: "#059669", source: "city", members: ["Bengaluru", "Chennai", "Hyderabad", "Kochi"] },
       ],
     };
   }
@@ -4036,6 +4242,7 @@ function startNewScheme() {
     renderFleetSublist();
     renderSlider();
     renderAudienceSummary();
+    if(typeof renderIndCap==="function") renderIndCap();
     renderDurationOptionGrid();
     renderDurationConfigPanel();
     renderLocationsOptionGrid();
@@ -4134,6 +4341,7 @@ function startNewScheme() {
   // LOB now that more than one can be picked, e.g. "D2C (XFE, SOHO); HDO
   // (Wire Man)".
   function renderFleetSummary() {
+    if(typeof renderIndCap==="function") renderIndCap();
     const a = wizardState.audience;
     const el = document.getElementById("fleet-summary");
     const lobNames = Object.keys(a.lobs).filter(l => (a.lobs[l] || []).length);
@@ -4337,7 +4545,14 @@ function startNewScheme() {
       </div>
       ${mode === "specific" ? `
         <div class="form-group">
-          <label class="form-label">Active Days of Week</label>
+          <div class="form-label-row">
+            <label class="form-label">Active Days of Week</label>
+            <div class="pill-actions">
+              <button type="button" class="pill-action" id="days-selectall">Select all</button>
+              <span class="pill-action-sep">·</span>
+              <button type="button" class="pill-action" id="days-clear" ${days.length ? "" : "disabled"}>Clear all</button>
+            </div>
+          </div>
           <div class="form-hint">Select the specific days when this scheme applies.</div>
           <div class="day-pills" id="day-pills">
             ${allDays.map(d => `<button type="button" class="day-pill ${days.includes(d) ? "active" : ""}" data-day="${d}">${d}</button>`).join("")}
@@ -4345,7 +4560,14 @@ function startNewScheme() {
         </div>
       ` : `
         <div class="form-group">
-          <label class="form-label">Active Dates of Month</label>
+          <div class="form-label-row">
+            <label class="form-label">Active Dates of Month</label>
+            <div class="pill-actions">
+              <button type="button" class="pill-action" id="dates-selectall">Select all</button>
+              <span class="pill-action-sep">·</span>
+              <button type="button" class="pill-action" id="dates-clear" ${dates.length ? "" : "disabled"}>Clear all</button>
+            </div>
+          </div>
           <div class="form-hint">Select specific calendar dates (e.g. 1st, 11th, 21st) when this scheme applies.</div>
           <div class="day-pills" id="date-pills">
             ${Array.from({length: 31}, (_, i) => i + 1).map(n => `<button type="button" class="day-pill ${dates.includes(n) ? "active" : ""}" data-date="${n}" style="width:44px;">${n}</button>`).join("")}
@@ -4419,9 +4641,13 @@ function startNewScheme() {
           const d = btn.dataset.day;
           days = days.includes(d) ? days.filter(x => x !== d) : [...days, d];
           durationFieldSet("days", days);
-          btn.classList.toggle("active");
+          renderDurationConfigPanel();
         });
       });
+      const daysSelectAll = document.getElementById("days-selectall");
+      if (daysSelectAll) daysSelectAll.addEventListener("click", () => { durationFieldSet("days", ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]); renderDurationConfigPanel(); });
+      const daysClear = document.getElementById("days-clear");
+      if (daysClear) daysClear.addEventListener("click", () => { durationFieldSet("days", []); renderDurationConfigPanel(); });
       const datePillsEl = document.getElementById("date-pills");
       if (datePillsEl) datePillsEl.querySelectorAll(".day-pill").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -4429,9 +4655,13 @@ function startNewScheme() {
           const d = parseInt(btn.dataset.date, 10);
           dates = dates.includes(d) ? dates.filter(x => x !== d) : [...dates, d];
           durationFieldSet("dates", dates);
-          btn.classList.toggle("active");
+          renderDurationConfigPanel();
         });
       });
+      const datesSelectAll = document.getElementById("dates-selectall");
+      if (datesSelectAll) datesSelectAll.addEventListener("click", () => { durationFieldSet("dates", Array.from({length:31},(_,i)=>i+1)); renderDurationConfigPanel(); });
+      const datesClear = document.getElementById("dates-clear");
+      if (datesClear) datesClear.addEventListener("click", () => { durationFieldSet("dates", []); renderDurationConfigPanel(); });
     }
   }
   // The Duration page's own explicit save. State already autosaves on every
@@ -4453,11 +4683,63 @@ function startNewScheme() {
   // ==================================================================
   // STEP 3: LOCATIONS
   // ==================================================================
+  // India's telecom circles (licensed service areas), grouped into the four
+  // operating zones Airtel uses. Chennai is listed as its own circle alongside
+  // Tamil Nadu, which is how operators usually count it, giving 23 circles.
+  // Each circle lists its major cities (top cities shown in the chip; search
+  // covers the full list). Sourced from the standard TRAI/DoT circle list.
+  const TELECOM_ZONES = {
+    "North India": {
+      "Delhi NCR": ["New Delhi","Gurugram","Noida","Faridabad","Ghaziabad","Greater Noida","Sonipat","Bahadurgarh","Rohini","Dwarka"],
+      "UP East": ["Lucknow","Kanpur","Varanasi","Prayagraj","Gorakhpur","Ayodhya","Jhansi","Bareilly","Azamgarh","Sultanpur"],
+      "UP West": ["Meerut","Agra","Aligarh","Moradabad","Saharanpur","Muzaffarnagar","Mathura","Firozabad","Bulandshahr","Rampur"],
+      "Punjab": ["Ludhiana","Amritsar","Jalandhar","Patiala","Bathinda","Mohali","Pathankot","Hoshiarpur","Moga","Chandigarh"],
+      "Haryana": ["Panipat","Karnal","Ambala","Hisar","Rohtak","Yamunanagar","Panchkula","Bhiwani","Sirsa","Kurukshetra"],
+      "Rajasthan": ["Jaipur","Jodhpur","Udaipur","Kota","Ajmer","Bikaner","Bhilwara","Alwar","Sikar","Sri Ganganagar"],
+      "Himachal Pradesh": ["Shimla","Solan","Dharamshala","Mandi","Kullu","Bilaspur","Hamirpur","Una","Nahan","Palampur"],
+      "Jammu & Kashmir": ["Srinagar","Jammu","Anantnag","Baramulla","Udhampur","Kathua","Sopore","Leh","Poonch","Kupwara"],
+    },
+    "West India": {
+      "Mumbai": ["Mumbai","Navi Mumbai","Thane","Kalyan","Vasai Virar","Mira Bhayandar","Panvel","Dombivli","Bhiwandi","Ulhasnagar"],
+      "Maharashtra & Goa": ["Pune","Nagpur","Nashik","Chhatrapati Sambhajinagar","Solapur","Kolhapur","Amravati","Panaji","Margao","Sangli"],
+      "Gujarat": ["Ahmedabad","Surat","Vadodara","Rajkot","Bhavnagar","Jamnagar","Gandhinagar","Junagadh","Anand","Nadiad"],
+      "Madhya Pradesh & Chhattisgarh": ["Indore","Bhopal","Jabalpur","Gwalior","Ujjain","Raipur","Bhilai","Bilaspur","Sagar","Durg"],
+    },
+    "South India": {
+      "Chennai": ["Chennai","Tambaram","Avadi","Ambattur","Chromepet","Porur","Pallavaram","Sholinganallur","Guindy","Velachery"],
+      "Tamil Nadu": ["Coimbatore","Madurai","Tiruchirappalli","Salem","Tirunelveli","Erode","Vellore","Tiruppur","Thoothukudi","Thanjavur"],
+      "Karnataka": ["Bengaluru","Mysuru","Hubballi Dharwad","Mangaluru","Belagavi","Kalaburagi","Davanagere","Ballari","Shivamogga","Tumakuru"],
+      "Kerala": ["Kochi","Thiruvananthapuram","Kozhikode","Thrissur","Kollam","Kannur","Alappuzha","Palakkad","Malappuram","Kottayam"],
+      "Andhra Pradesh & Telangana": ["Hyderabad","Visakhapatnam","Vijayawada","Guntur","Warangal","Nellore","Tirupati","Kurnool","Rajahmundry","Karimnagar"],
+    },
+    "East India": {
+      "Kolkata": ["Kolkata","Howrah","Salt Lake","Barasat","Serampore","Dum Dum","Baranagar","Kamarhati","Bally","Rajarhat"],
+      "West Bengal": ["Asansol","Siliguri","Durgapur","Bardhaman","Malda","Kharagpur","Haldia","Jalpaiguri","Krishnanagar","Darjeeling"],
+      "Bihar & Jharkhand": ["Patna","Ranchi","Jamshedpur","Dhanbad","Gaya","Bhagalpur","Muzaffarpur","Bokaro","Hazaribagh","Darbhanga"],
+      "Odisha": ["Bhubaneswar","Cuttack","Rourkela","Berhampur","Sambalpur","Puri","Balasore","Baripada","Bhadrak","Jharsuguda"],
+      "Assam": ["Guwahati","Dibrugarh","Silchar","Jorhat","Nagaon","Tinsukia","Tezpur","Bongaigaon","Dhubri","Sivasagar"],
+      "North East": ["Shillong","Imphal","Agartala","Aizawl","Kohima","Itanagar","Dimapur","Gangtok","Tura","Ukhrul"],
+    },
+  };
+  const ZONE_COLORS = { "North India": "#135bec", "West India": "#059669", "South India": "#dc7f00", "East India": "#9333ea" };
+  function allCircles() { return Object.values(TELECOM_ZONES).flatMap(z => Object.keys(z)); }
+  function circlesInZone(zone) { return Object.keys(TELECOM_ZONES[zone] || {}); }
+  function citiesInCircle(circle) {
+    for (const z of Object.values(TELECOM_ZONES)) { if (z[circle]) return z[circle]; }
+    return [];
+  }
+  function allCities() {
+    const out = [];
+    Object.values(TELECOM_ZONES).forEach(z => Object.entries(z).forEach(([circle, cities]) => cities.forEach(c => out.push({ city: c, circle }))));
+    return out;
+  }
+  let geoOpenCircle = null;   // which circle chip is expanded in the city picker (UI only)
+  let citySearchTerm = "";    // live text in the city search box (UI only)
   const LOCATION_TYPES = [
-    { key: "geography", title: "Geography Based", desc: "All India, circle, zone or city", icon: "globe", accent: "#135bec", accentBg: "rgba(239,246,255,0.4)" },
+    { key: "geography", title: "Geography Based", desc: "All India, circle or city", icon: "globe", accent: "#135bec", accentBg: "rgba(239,246,255,0.4)" },
     { key: "network", title: "Network Elements", desc: "Pin code, tower / Site ID, RSU", icon: "radio", accent: "#059669", accentBg: "rgba(236,253,245,0.4)" },
     { key: "managerial", title: "Managerial Hierarchy", desc: "Rules by reporting level", icon: "sitemap", accent: "#9333ea", accentBg: "rgba(250,245,255,0.4)" },
-    { key: "tiering", title: "Territory Tiering", desc: "Group territories into tiers", icon: "stack", accent: "#f59e0b", accentBg: "rgba(255,251,235,0.4)" },
+    { key: "tiering", title: "Territory Tiering", desc: "Saved city and network groups", icon: "stack", accent: "#f59e0b", accentBg: "rgba(255,251,235,0.4)" },
   ];
   function locFieldGet(k, fb) { return wizardState.locations.fields[k] !== undefined ? wizardState.locations.fields[k] : fb; }
   function locFieldSet(k, v) { wizardState.locations.fields[k] = v; persistAll(); if (typeof refreshAllBasicNavs === "function") refreshAllBasicNavs(); }
@@ -4492,66 +4774,169 @@ function startNewScheme() {
   }
   function renderGeography() {
     const level = locFieldGet("geoLevel", "circle");
-    const selections = locFieldGet("geoSelections", []);
     const levels = [
       { key: "all_india", label: "All India" },
       { key: "circle", label: "Circle (Telecom State)" },
-      { key: "zone", label: "Zone / Region" },
       { key: "city", label: "Specific Cities" },
     ];
+    let body = "";
+    if (level === "all_india") body = `<div class="callout callout-blue"><span class="callout-icon"></span><span>This scheme will be applicable across all circles and cities in India.</span></div>`;
+    else if (level === "circle") body = renderCircleLevel();
+    else body = renderCityLevel();
     return `
       <div class="form-group">
         <label class="form-label">Geography Level</label>
         <div class="form-hint">Choose the granularity at which this scheme's coverage is defined.</div>
         <div class="geo-level-row">${levels.map(l => `<button type="button" class="geo-level-btn ${level === l.key ? "active" : ""}" data-level="${l.key}">${l.label}</button>`).join("")}</div>
       </div>
-      ${level === "all_india" ? `
-        <div class="callout callout-blue"><span class="callout-icon"></span><span>This scheme will be applicable across all circles and cities in India.</span></div>
-      ` : `
-        <div class="form-group">
-          <label class="form-label">Selected ${level === "circle" ? "Circles" : level === "zone" ? "Zones" : "Cities"}</label>
-          <div class="chip-list" id="geo-chips">${selections.map(s => `<span class="loc-chip">${s}<button data-remove="${s}">${icon("chevronDown")}</button></span>`).join("")}</div>
-          <select class="select-input mt-8" id="geo-add-select" style="max-width:320px;">
-            <option value="">+ Add ${level === "circle" ? "circle" : level === "zone" ? "zone" : "city"}...</option>
-            ${(level === "circle" ? ["Delhi NCR","Mumbai","Karnataka","Tamil Nadu","UP East","UP West","Punjab","Kerala","Andhra Pradesh","West Bengal"]
-              : level === "zone" ? ["North Zone","South Zone","East Zone","West Zone"]
-              : ["Delhi","Mumbai","Bengaluru","Chennai","Pune","Hyderabad","Kolkata","Ahmedabad"]
-            ).filter(o => !selections.includes(o)).map(o => `<option value="${o}">${o}</option>`).join("")}
-          </select>
+      ${body}
+    `;
+  }
+  function renderCircleLevel() {
+    const sel = locFieldGet("geoCircles", []);
+    const blocks = Object.keys(TELECOM_ZONES).map(zone => {
+      const circles = circlesInZone(zone);
+      const on = circles.filter(c => sel.includes(c)).length;
+      const allOn = on === circles.length;
+      return `
+        <div class="zone-block">
+          <div class="zone-head">
+            <span class="zone-dot" style="background:${ZONE_COLORS[zone]}"></span>
+            <span class="zone-name">${zone}</span>
+            <span class="zone-count">${on}/${circles.length}</span>
+            <button type="button" class="pill-action" data-zone-toggle="${zone}">${allOn ? "Clear zone" : "Select zone"}</button>
+          </div>
+          <div class="circle-chips">
+            ${circles.map(c => `<button type="button" class="circle-chip ${sel.includes(c) ? "active" : ""}" data-circle="${c}">${c}${sel.includes(c) ? `<span class="cc-tick">${icon("check")}</span>` : ""}</button>`).join("")}
+          </div>
+        </div>`;
+    }).join("");
+    return `
+      <div class="form-group">
+        <div class="form-label-row"><label class="form-label">Select Circles</label>
+          <div class="pill-actions"><span class="sel-count">${sel.length} selected</span>${sel.length ? `<span class="pill-action-sep">·</span><button type="button" class="pill-action" id="circles-save-tier">${icon("bookmark")}Save as Tier</button><span class="pill-action-sep">·</span><button type="button" class="pill-action" id="circles-clear">Clear all</button>` : ""}</div>
         </div>
-      `}
+        <div class="form-hint">Tap circles to include them. Use Select zone to add a whole region like South India at once. Save the chosen circles as a reusable tier.</div>
+        ${blocks}
+      </div>`;
+  }
+  function renderCityChecklist(circle, selCities) {
+    const cities = citiesInCircle(circle);
+    const allOn = cities.every(c => selCities.includes(c));
+    return `
+      <div class="city-checklist">
+        <div class="city-checklist-head">
+          <span>Top cities in ${circle}</span>
+          <button type="button" class="pill-action" data-circle-all="${circle}">${allOn ? "Clear all" : "Select all"}</button>
+        </div>
+        <div class="city-grid">
+          ${cities.map(c => `<button type="button" class="city-item ${selCities.includes(c) ? "on" : ""}" data-toggle-city="${c}"><span class="city-box">${icon("check")}</span><span>${c}</span></button>`).join("")}
+        </div>
+      </div>`;
+  }
+  function citySearchResultsHtml(term, selCities) {
+    const q = (term || "").trim().toLowerCase();
+    if (!q) return "";
+    const hits = allCities().filter(o => o.city.toLowerCase().includes(q)).slice(0, 12);
+    if (!hits.length) return `<div class="callout callout-amber" style="margin-top:8px"><span class="callout-icon"></span><span>No city matches "${term}".</span></div>`;
+    return `<div class="city-search-results">${hits.map(o => {
+      const on = selCities.includes(o.city);
+      return `<button type="button" class="city-result ${on ? "on" : ""}" data-add-city="${o.city}"><span class="city-result-name">${o.city}</span><span class="city-result-circle">${o.circle}</span><span class="city-result-act">${on ? "Added" : "Add"}</span></button>`;
+    }).join("")}</div>`;
+  }
+  function renderCityLevel() {
+    const selCities = locFieldGet("geoCities", []);
+    const chipBlocks = Object.keys(TELECOM_ZONES).map(zone => `
+      <div class="zone-block">
+        <div class="zone-head"><span class="zone-dot" style="background:${ZONE_COLORS[zone]}"></span><span class="zone-name">${zone}</span></div>
+        <div class="circle-chips">
+          ${circlesInZone(zone).map(c => {
+            const n = citiesInCircle(c).filter(city => selCities.includes(city)).length;
+            const open = geoOpenCircle === c;
+            return `<button type="button" class="circle-chip ${n ? "has-sel" : ""} ${open ? "open" : ""}" data-open-circle="${c}">${c}${n ? `<span class="cc-badge">${n}</span>` : ""}</button>`;
+          }).join("")}
+        </div>
+        ${geoOpenCircle && circlesInZone(zone).includes(geoOpenCircle) ? renderCityChecklist(geoOpenCircle, selCities) : ""}
+      </div>`).join("");
+    return `
+      <div class="form-group">
+        <label class="form-label">Search and add any city</label>
+        <div class="form-hint">Type a city name to add it directly, without opening a circle. Covers all 2000+ cities.</div>
+        <div class="city-search-wrap">${icon("search")}<input type="text" id="city-search" placeholder="Search a city, e.g. Kochi, Jaipur, Nagpur" value="${citySearchTerm.replace(/"/g, "&quot;")}" autocomplete="off"></div>
+        <div id="city-search-results-wrap">${citySearchResultsHtml(citySearchTerm, selCities)}</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Or pick from a circle</label>
+        <div class="form-hint">Tap a circle to see its top cities, then tick the ones you want.</div>
+        ${chipBlocks}
+      </div>
+      <div class="form-group">
+        <label class="form-label">Bulk add cities</label>
+        <div class="form-hint">Paste city names separated by commas, or upload an Excel list. Garbled entries are skipped.</div>
+        <textarea class="text-input" id="city-bulk" rows="2" placeholder="e.g. Kochi, Jaipur, Nagpur, Surat"></textarea>
+        <div class="bulk-row">
+          <button type="button" class="btn-mini-pri" id="city-bulk-add">Add pasted cities</button>
+          <button type="button" class="upload-btn" id="city-bulk-upload">${icon("upload")}<span>Upload city list (.xlsx / .csv)</span></button>
+          <input type="file" id="city-bulk-file" accept=".xlsx,.csv,.txt" style="display:none" />
+        </div>
+        <div class="field-error" id="city-bulk-error"><span class="err-icon"></span><span id="city-bulk-error-text"></span></div>
+        <div class="bulk-ok" id="city-bulk-ok"></div>
+      </div>
+      <hr class="hr" />
+      <div class="form-group">
+        <div class="form-label-row"><label class="form-label">Selected cities <span class="sel-count">(${selCities.length})</span></label>
+          <div class="pill-actions">
+            ${selCities.length ? `<button type="button" class="pill-action" id="cities-save-tier">${icon("bookmark")}Save as Tier</button><span class="pill-action-sep">·</span><button type="button" class="pill-action" id="cities-clear">Clear all</button>` : ""}
+          </div>
+        </div>
+        ${selCities.length ? `<div class="chip-list" id="sel-cities">${selCities.map(c => `<span class="loc-chip">${c}<button data-remove-city="${c}">${icon("x")}</button></span>`).join("")}</div>` : `<div class="callout callout-neutral"><span class="callout-icon"></span><span>No city selected yet. Search above, or open a circle and tick cities.</span></div>`}
+      </div>
     `;
   }
   function renderNetworkElements() {
     const mode = locFieldGet("neMode", "rsu");
     const minCriteria = locFieldGet("neMinCriteria", true);
-    const minValue = locFieldGet("neMinValue", 5);
+    const minRaw = locFieldGet("neMinValue", null);
+    const minValue = (minRaw === null || minRaw === undefined) ? "" : minRaw;
+    const elements = locFieldGet("neElements", "");
     const modes = [{ key: "pincode", label: "Pin Code" }, { key: "tower", label: "Mobile Tower (Site ID)" }, { key: "rsu", label: "RSU" }];
+    const modeLabel = modes.find(m => m.key === mode).label;
+    const needsValue = minCriteria && !(Number(minValue) > 0);
+    const elemList = String(elements).split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
     return `
-      <div class="callout callout-green"><span class="callout-icon"></span><span>RSU (Retail Service Unit) is a network element used to identify leads and deploy fleet to work a defined territory.</span></div>
-      <div class="form-group">
-        <label class="form-label">Territory Deployed By</label>
-        <div class="ne-tabs">${modes.map(m => `<button type="button" class="ne-tab ${mode === m.key ? "active" : ""}" data-ne="${m.key}">${m.label}</button>`).join("")}</div>
+      <div class="callout callout-green" style="margin-bottom:10px"><span class="callout-icon"></span><span>RSU (Retail Service Unit) identifies leads and deploys fleet to work a defined territory.</span></div>
+      <div class="ne-grid">
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Territory Deployed By</label>
+          <div class="ne-tabs">${modes.map(m => `<button type="button" class="ne-tab ${mode === m.key ? "active" : ""}" data-ne="${m.key}">${m.label}</button>`).join("")}</div>
+        </div>
+        <div class="form-group" style="margin:0">
+          <label class="form-label">Upload ${modeLabel} mapping</label>
+          <button type="button" class="upload-btn" style="width:fit-content;">${icon("upload")}<span>Upload ${modeLabel} List (.xlsx)</span></button>
+        </div>
       </div>
-      <div class="form-group">
-        <label class="form-label">Upload Territory Mapping</label>
-        <div class="form-hint">Upload the ${modes.find(m => m.key === mode).label} list this scheme is applicable on.</div>
-        <button type="button" class="upload-btn" style="width:fit-content;">${icon("upload")}<span>Upload ${modes.find(m => m.key === mode).label} List (.xlsx)</span></button>
+      <div class="form-group" style="margin-top:10px">
+        <div class="form-label-row"><label class="form-label">Territory IDs for a saved tier (optional)</label>
+          <div class="pill-actions">${elemList.length ? `<button type="button" class="pill-action" id="ne-save-tier">${icon("bookmark")}Save as Tier</button>` : ""}</div>
+        </div>
+        <div class="form-hint">Paste ${modeLabel} IDs (comma or line separated) to save this group as a reusable tier.</div>
+        <textarea class="text-input" id="ne-elements" rows="2" placeholder="e.g. RSU-0142, RSU-0143, RSU-0210">${String(elements).replace(/</g, "&lt;")}</textarea>
+        ${elemList.length ? `<div class="bulk-ok">${elemList.length} ID${elemList.length === 1 ? "" : "s"} ready to save as a tier.</div>` : ""}
       </div>
-      <hr class="hr" />
-      <div class="min-criteria-box">
-        <div class="form-label-row">
-          <div>
-            <div class="form-label">Minimum Sales Criteria to Earn</div>
-            <div class="form-hint">Fleet must hit this minimum within their own territory before becoming eligible for incentive payout — this keeps focus on the assigned territory instead of chasing leads elsewhere.</div>
-          </div>
+      <hr class="hr" style="margin:12px 0" />
+      <div class="min-criteria-box ${needsValue ? "needs-value" : ""}" style="padding:12px;gap:8px">
+        <div class="form-label-row" style="align-items:flex-start">
+          <div><div class="form-label">Minimum Sales Criteria to Earn</div>
+            <div class="form-hint" style="margin:2px 0 0">Fleet must hit this minimum in their own territory before any payout.</div></div>
           <button type="button" class="toggle ${minCriteria ? "on" : ""}" id="ne-min-toggle"></button>
         </div>
         ${minCriteria ? `
-        <div class="form-row" style="margin-top:8px;">
-          <div class="form-group" style="max-width:220px;"><label class="form-label">Minimum Connections</label><input type="number" class="text-input" id="ne-min-value" value="${minValue}" min="1" /></div>
-          <div class="form-group"><div class="form-hint" style="margin-top:32px;">Agent will not earn any incentive — even on eligible sales — until this minimum is met within their own assigned territory.</div></div>
-        </div>` : ""}
+          <div class="ne-min-row">
+            <label class="form-label" style="margin:0 0 4px">Minimum Connections</label>
+            <input type="number" class="text-input ${needsValue ? "error" : ""}" id="ne-min-value" value="${minValue}" min="1" placeholder="Enter a number" style="max-width:180px" />
+          </div>
+          <div class="ne-min-warn" id="ne-min-warn" ${needsValue ? "" : 'style="display:none"'}>${icon("alertTriangle")}<span>No value set. Enter a minimum, or turn this rule off, so the scheme knows what to check.</span></div>
+        ` : `<div class="form-hint" style="margin:0">Rule is off. Every eligible sale earns, with no minimum territory threshold.</div>`}
       </div>
     `;
   }
@@ -4573,48 +4958,211 @@ function startNewScheme() {
       </div>
     `;
   }
+  function tierMembers(t) { return Array.isArray(t.members) ? t.members : (t.cities ? String(t.cities).split(",").map(s => s.trim()).filter(Boolean) : []); }
+  const TIER_PALETTE = ["#135bec", "#059669", "#dc7f00", "#9333ea", "#e11d48", "#0891b2"];
+  function createTierFromSelection(source, members) {
+    if (!members.length) { showToast("Nothing selected to save as a tier"); return; }
+    const one = source === "network" ? "network element" : source === "circle" ? "circle" : "city";
+    const many = source === "network" ? "network elements" : source === "circle" ? "circles" : "cities";
+    openNameModal({
+      title: "Save as Tier",
+      sub: members.length + " " + (members.length === 1 ? one : many) + " selected",
+      label: "Tier name",
+      placeholder: source === "network" ? "e.g. Metro RSU cluster" : source === "circle" ? "e.g. South Circles" : "e.g. South Metro Cities",
+      initial: source === "network" ? "Network Tier" : source === "circle" ? "Circle Tier" : "City Tier",
+      confirmText: "Save Tier",
+      onConfirm: (name) => {
+        const tiers = locFieldGet("tiers", []).slice();
+        tiers.push({ id: "tier_" + Date.now(), name: name, color: TIER_PALETTE[tiers.length % TIER_PALETTE.length], source: source, members: members.slice() });
+        locFieldSet("tiers", tiers);
+        showToast('Saved "' + name + '" to Territory Tiering (' + members.length + " member" + (members.length === 1 ? "" : "s") + ")");
+      }
+    });
+  }
   function renderTiering() {
     const tiers = locFieldGet("tiers", []);
     return `
-      <div class="callout callout-amber"><span class="callout-icon"></span><span>Group cities, circles, or territories into tiers (e.g. Tier-1 = 4 metros). Any scheme construct referencing "Tier-1" will automatically apply to every location in this group.</span></div>
-      <div class="form-group">
-        <label class="form-label">Territory Tiers</label>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          ${tiers.map(t => `
-            <div class="tier-row">
-              <div class="tier-badge" style="background:${t.color}">${t.name.replace("Tier ", "T")}</div>
-              <div class="tier-cities">${t.cities}</div>
-              <button class="btn btn-ghost" style="padding:4px 8px; font-size:13px;">Edit</button>
-            </div>
-          `).join("")}
+      <div class="callout callout-amber" style="margin-bottom:10px"><span class="callout-icon"></span><span>Tiers are created from the <b>Specific Cities</b> picker under Geography, or from <b>Network Elements</b>, using <b>Save as Tier</b>. Manage them here. Any scheme referencing a tier applies to every location in it.</span></div>
+      ${tiers.length ? `
+        <div class="tier-list">
+          ${tiers.map(t => {
+            const members = tierMembers(t);
+            return `
+            <div class="tier-card">
+              <div class="tier-card-top">
+                <span class="tier-badge" style="background:${t.color}">${(t.name || "T").slice(0, 2).toUpperCase()}</span>
+                <input class="tier-name-input" data-tier-name="${t.id}" value="${(t.name || "").replace(/"/g, "&quot;")}" />
+                <span class="tier-source-badge ${t.source}">${t.source === "network" ? "Network" : t.source === "circle" ? "Circle" : "City"}</span>
+                <button type="button" class="tier-del" data-tier-del="${t.id}" title="Delete tier">${icon("trash")}</button>
+              </div>
+              <div class="tier-swatches">${TIER_PALETTE.map(col => `<button type="button" class="tier-swatch ${t.color === col ? "on" : ""}" style="background:${col}" data-tier-color="${t.id}|${col}"></button>`).join("")}</div>
+              <div class="tier-members">
+                ${members.length ? members.map(m => `<span class="tier-mchip">${m}<button data-tier-remove="${t.id}|${m}">${icon("x")}</button></span>`).join("") : `<span class="tier-empty">No members left. Delete this tier, or add more from the source page.</span>`}
+              </div>
+            </div>`;
+          }).join("")}
         </div>
-      </div>
+      ` : `
+        <div class="tier-empty-state">
+          <div class="tier-empty-ic">${icon("stack")}</div>
+          <div class="tier-empty-t">No tiers yet</div>
+          <div class="tier-empty-d">Open Geography, choose Specific Cities and pick a group of cities, or open Network Elements. Then use Save as Tier. Saved tiers show up here.</div>
+        </div>
+      `}
     `;
+  }
+  // City picker helpers (shared by search results, chip checklist and bulk add)
+  function toggleCity(city) {
+    const sel = locFieldGet("geoCities", []).slice();
+    const i = sel.indexOf(city);
+    if (i === -1) sel.push(city); else sel.splice(i, 1);
+    locFieldSet("geoCities", sel);
+    renderLocationsConfigPanel();
+  }
+  function bindCityResultAdds() {
+    document.querySelectorAll("[data-add-city]").forEach(btn => btn.addEventListener("click", () => toggleCity(btn.dataset.addCity)));
+  }
+  // Parse pasted / uploaded city text, drop garbled entries, add the clean ones.
+  function addBulkCities(text, srcLabel, isMock) {
+    const tokens = String(text || "").split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+    const garbled = [], clean = [];
+    tokens.forEach(t => {
+      if (/^[A-Za-z][A-Za-z .&()\-]*$/.test(t) && t.length <= 40) clean.push(t.replace(/\s+/g, " "));
+      else garbled.push(t);
+    });
+    const known = {};
+    allCities().forEach(o => { known[o.city.toLowerCase()] = o.city; });
+    const sel = locFieldGet("geoCities", []).slice();
+    let added = 0, dup = 0;
+    clean.forEach(name => {
+      const canonical = known[name.toLowerCase()] || name;
+      if (sel.includes(canonical)) dup++; else { sel.push(canonical); added++; }
+    });
+    locFieldSet("geoCities", sel);
+    renderLocationsConfigPanel();
+    const errBox = document.getElementById("city-bulk-error");
+    const errText = document.getElementById("city-bulk-error-text");
+    const okBox = document.getElementById("city-bulk-ok");
+    if (!tokens.length && errBox) { errText.textContent = "Nothing to add. Paste some city names first."; errBox.classList.add("show"); return; }
+    if (garbled.length && errBox) { errText.textContent = "Skipped " + garbled.length + " garbled entr" + (garbled.length === 1 ? "y" : "ies") + ": " + garbled.slice(0, 4).join(", ") + (garbled.length > 4 ? " …" : ""); errBox.classList.add("show"); }
+    if (okBox) {
+      const bits = [];
+      if (added) bits.push("Added " + added + " cit" + (added === 1 ? "y" : "ies"));
+      if (dup) bits.push(dup + " already selected");
+      if (isMock) bits.push("Excel parsing is mocked in this prototype" + (srcLabel ? ", loaded " + srcLabel : ""));
+      else if (srcLabel) bits.push("from " + srcLabel);
+      okBox.textContent = bits.join(" · ");
+    }
   }
   function attachLocationsHandlers() {
     document.querySelectorAll("#locations-config-panel .callout-icon").forEach(el => {
       const parent = el.closest(".callout");
-      const iconName = parent.classList.contains("callout-blue") ? "info" : parent.classList.contains("callout-green") ? "checkCircle" : "alertTriangle";
+      const iconName = parent.classList.contains("callout-blue") ? "info" : parent.classList.contains("callout-green") ? "checkCircle" : parent.classList.contains("callout-neutral") ? "info" : "alertTriangle";
       el.innerHTML = icon(iconName);
     });
+    document.querySelectorAll("#locations-config-panel .err-icon").forEach(el => el.innerHTML = icon("alertTriangle"));
     const type = wizardState.locations.type;
     if (type === "geography") {
-      document.querySelectorAll(".geo-level-btn").forEach(btn => btn.addEventListener("click", () => { locFieldSet("geoLevel", btn.dataset.level); renderLocationsConfigPanel(); }));
-      document.querySelectorAll("[data-remove]").forEach(btn => btn.addEventListener("click", () => {
-        locFieldSet("geoSelections", locFieldGet("geoSelections", []).filter(s => s !== btn.dataset.remove));
-        renderLocationsConfigPanel();
-      }));
-      const addSelect = document.getElementById("geo-add-select");
-      if (addSelect) addSelect.addEventListener("change", () => {
-        if (addSelect.value) { locFieldSet("geoSelections", [...locFieldGet("geoSelections", []), addSelect.value]); renderLocationsConfigPanel(); }
-      });
+      document.querySelectorAll(".geo-level-btn").forEach(btn => btn.addEventListener("click", () => { locFieldSet("geoLevel", btn.dataset.level); geoOpenCircle = null; citySearchTerm = ""; renderLocationsConfigPanel(); }));
+      const level = locFieldGet("geoLevel", "circle");
+      if (level === "circle") {
+        document.querySelectorAll("[data-circle]").forEach(btn => btn.addEventListener("click", () => {
+          const c = btn.dataset.circle, sel = locFieldGet("geoCircles", []).slice(), i = sel.indexOf(c);
+          if (i === -1) sel.push(c); else sel.splice(i, 1);
+          locFieldSet("geoCircles", sel); renderLocationsConfigPanel();
+        }));
+        document.querySelectorAll("[data-zone-toggle]").forEach(btn => btn.addEventListener("click", () => {
+          const circles = circlesInZone(btn.dataset.zoneToggle);
+          let sel = locFieldGet("geoCircles", []).slice();
+          if (circles.every(c => sel.includes(c))) sel = sel.filter(c => !circles.includes(c));
+          else circles.forEach(c => { if (!sel.includes(c)) sel.push(c); });
+          locFieldSet("geoCircles", sel); renderLocationsConfigPanel();
+        }));
+        const cc = document.getElementById("circles-clear");
+        if (cc) cc.addEventListener("click", () => { locFieldSet("geoCircles", []); renderLocationsConfigPanel(); });
+        const cst = document.getElementById("circles-save-tier");
+        if (cst) cst.addEventListener("click", () => createTierFromSelection("circle", locFieldGet("geoCircles", [])));
+      } else if (level === "city") {
+        const searchEl = document.getElementById("city-search");
+        if (searchEl) searchEl.addEventListener("input", () => {
+          citySearchTerm = searchEl.value;
+          const wrap = document.getElementById("city-search-results-wrap");
+          if (wrap) { wrap.innerHTML = citySearchResultsHtml(citySearchTerm, locFieldGet("geoCities", [])); bindCityResultAdds(); }
+        });
+        bindCityResultAdds();
+        document.querySelectorAll("[data-open-circle]").forEach(btn => btn.addEventListener("click", () => {
+          const c = btn.dataset.openCircle; geoOpenCircle = (geoOpenCircle === c) ? null : c; renderLocationsConfigPanel();
+        }));
+        document.querySelectorAll("[data-toggle-city]").forEach(btn => btn.addEventListener("click", () => toggleCity(btn.dataset.toggleCity)));
+        document.querySelectorAll("[data-circle-all]").forEach(btn => btn.addEventListener("click", () => {
+          const cities = citiesInCircle(btn.dataset.circleAll);
+          let sel = locFieldGet("geoCities", []).slice();
+          if (cities.every(c => sel.includes(c))) sel = sel.filter(c => !cities.includes(c));
+          else cities.forEach(c => { if (!sel.includes(c)) sel.push(c); });
+          locFieldSet("geoCities", sel); renderLocationsConfigPanel();
+        }));
+        const bulkAdd = document.getElementById("city-bulk-add");
+        if (bulkAdd) bulkAdd.addEventListener("click", () => addBulkCities(document.getElementById("city-bulk").value));
+        const upBtn = document.getElementById("city-bulk-upload"), fileEl = document.getElementById("city-bulk-file");
+        if (upBtn && fileEl) {
+          upBtn.addEventListener("click", () => fileEl.click());
+          fileEl.addEventListener("change", () => {
+            const f = fileEl.files[0]; if (!f) return;
+            const nm = f.name.toLowerCase();
+            if (nm.endsWith(".csv") || nm.endsWith(".txt")) {
+              const reader = new FileReader();
+              reader.onload = () => addBulkCities(String(reader.result), "file " + f.name);
+              reader.readAsText(f);
+            } else {
+              addBulkCities("Kochi, Jaipur, Nagpur, Surat, Indore", f.name, true);
+            }
+            fileEl.value = "";
+          });
+        }
+        const clr = document.getElementById("cities-clear");
+        if (clr) clr.addEventListener("click", () => { locFieldSet("geoCities", []); renderLocationsConfigPanel(); });
+        document.querySelectorAll("[data-remove-city]").forEach(btn => btn.addEventListener("click", () => {
+          locFieldSet("geoCities", locFieldGet("geoCities", []).filter(c => c !== btn.dataset.removeCity)); renderLocationsConfigPanel();
+        }));
+        const saveTier = document.getElementById("cities-save-tier");
+        if (saveTier) saveTier.addEventListener("click", () => createTierFromSelection("city", locFieldGet("geoCities", [])));
+      }
     }
     if (type === "network") {
       document.querySelectorAll(".ne-tab").forEach(btn => btn.addEventListener("click", () => { locFieldSet("neMode", btn.dataset.ne); renderLocationsConfigPanel(); }));
       const minToggle = document.getElementById("ne-min-toggle");
       if (minToggle) minToggle.addEventListener("click", () => { locFieldSet("neMinCriteria", !locFieldGet("neMinCriteria", true)); renderLocationsConfigPanel(); });
       const minVal = document.getElementById("ne-min-value");
-      if (minVal) minVal.addEventListener("change", () => locFieldSet("neMinValue", parseInt(minVal.value, 10) || 0));
+      if (minVal) minVal.addEventListener("input", () => {
+        const raw = minVal.value.trim(), v = raw === "" ? null : parseInt(raw, 10);
+        locFieldSet("neMinValue", (v === null || isNaN(v)) ? null : v);
+        const needs = !(Number(locFieldGet("neMinValue", null)) > 0);
+        minVal.classList.toggle("error", needs);
+        const box = minVal.closest(".min-criteria-box"); if (box) box.classList.toggle("needs-value", needs);
+        const warn = document.getElementById("ne-min-warn"); if (warn) warn.style.display = needs ? "" : "none";
+      });
+      const neEl = document.getElementById("ne-elements");
+      if (neEl) { neEl.addEventListener("input", () => locFieldSet("neElements", neEl.value)); neEl.addEventListener("change", () => renderLocationsConfigPanel()); }
+      const neSave = document.getElementById("ne-save-tier");
+      if (neSave) neSave.addEventListener("click", () => createTierFromSelection("network", String(locFieldGet("neElements", "")).split(/[\n,]+/).map(s => s.trim()).filter(Boolean)));
+    }
+    if (type === "tiering") {
+      document.querySelectorAll("[data-tier-name]").forEach(inp => inp.addEventListener("change", () => {
+        const tiers = locFieldGet("tiers", []), t = tiers.find(x => x.id === inp.dataset.tierName);
+        if (t) { t.name = inp.value.trim() || t.name; locFieldSet("tiers", tiers); renderLocationsConfigPanel(); }
+      }));
+      document.querySelectorAll("[data-tier-color]").forEach(btn => btn.addEventListener("click", () => {
+        const [id, col] = btn.dataset.tierColor.split("|"), tiers = locFieldGet("tiers", []), t = tiers.find(x => x.id === id);
+        if (t) { t.color = col; locFieldSet("tiers", tiers); renderLocationsConfigPanel(); }
+      }));
+      document.querySelectorAll("[data-tier-del]").forEach(btn => btn.addEventListener("click", () => {
+        locFieldSet("tiers", locFieldGet("tiers", []).filter(t => t.id !== btn.dataset.tierDel)); renderLocationsConfigPanel();
+      }));
+      document.querySelectorAll("[data-tier-remove]").forEach(btn => btn.addEventListener("click", () => {
+        const idx = btn.dataset.tierRemove.indexOf("|"), id = btn.dataset.tierRemove.slice(0, idx), m = btn.dataset.tierRemove.slice(idx + 1);
+        const tiers = locFieldGet("tiers", []), t = tiers.find(x => x.id === id);
+        if (t) { t.members = tierMembers(t).filter(x => x !== m); delete t.cities; locFieldSet("tiers", tiers); renderLocationsConfigPanel(); }
+      }));
     }
     if (type === "managerial") {
       document.querySelectorAll('#mgr-levels-list input[type="range"]').forEach(input => {
@@ -4742,7 +5290,78 @@ let lowRangeConsent=false;
 let gridTouched=false;
 let rates={};        // "rowKey|slabId" -> amount when a product follows the shared ladder
 let pgrids={};       // rowKey -> its own [{from,to,pay}] bands
-let pgOwn={};        // rowKey -> true when the product breaks away from the shared ladder
+let pgOwn={};        // rowKey -> kept only so older saved schemes still load
+/* The grid now belongs to the payment rule, not to a global mode. Bands are
+   shared (the slabs array). Each rule section holds its own values against
+   those bands, and its own combined or split toggle.
+     secMult  products on "Multiple of the slab rate": a multiplier per band,
+              applied to the product's rupee base.
+     secRate  products on "Slab rate for each sale": a rupee amount per band,
+              paid either per sale or as a lump sum. No base involved. */
+/* Three independent grid sections, one per payment rule. Each one owns its
+   own bands, its own values, its own Per sale or Lump sum choice, and its own
+   All Line Combined toggle. Nothing is shared between them. */
+const SECDEF={
+ rate:{title:"Slab based Earning", rule:"slab",     unit:"rs", axis:"points",
+       note:"These products pay the amount of the band they land in.",
+       vh:"Incentive value", defCombined:true, pay:true},
+ mult:{title:"Multiplier on base Earning", rule:"multiple", unit:"x", axis:"points",
+       note:"These products pay their own rupee base, times the multiplier of the band they land in.",
+       vh:"Multiplier", defCombined:true, pay:false},
+ rent:{title:"Rental wise Grid", rule:"amount",     unit:"rs", axis:"rental",
+       note:"These products pay by the rental of the plan sold, not by points.",
+       vh:"Incentive value", defCombined:false, pay:false}
+};
+function newBands(){ return [{from:0,to:null,val:0}]; }
+const RULESEC={slab:"rate", multiple:"mult", amount:"rent"};
+let lastFlagSig="";
+/* the one line shown against a product row when its grid still needs work */
+function productGridIssue(p){
+ const k=RULESEC[p.rule];
+ if(!k || !p.on || !p.rule) return null;
+ const S=secs[k];
+ const bands = S.combined ? S.bands : ((S.prod[p.id]||{}).bands || null);
+ if(!bands) return "Grid not set";
+ const e=bandIssues(bands);
+ return e.length ? (e[0]==="No band pays anything yet." ? "Grid not set" : e[0]) : null;
+}
+function newSec(k){ return {combined:SECDEF[k].defCombined, type:"per", bands:newBands(), prod:{}, cap:{on:false,val:0}}; }
+function gridCapOf(g){ return g.cap || (g.cap={on:false,val:0}); }
+function gridCapHTML(k,g,cur){
+ // lump sum already pays one fixed amount regardless of volume, so a cap on
+ // top of it caps nothing new. Only per sale, where volume can run away
+ // with the payout, needs this control.
+ if(k==="rate" && g.type==="lump") return "";
+ const cap=gridCapOf(g);
+ const who=cur?cur.name:SECDEF[k].title.replace(/ Earning| Grid/g,"");
+ return '<div class="gcap">'+
+  '<div style="display:flex;align-items:center;gap:10px;margin-top:14px">'+
+    '<button type="button" class="tog tog-blue '+(cap.on?"on":"")+'" data-gcap="'+k+'"></button>'+
+    '<div><div class="subh" style="margin:0">Cap the earning from this grid</div>'+
+    '<div class="csub">Whatever '+who+' sells, this grid alone will not pay more than the cap.</div></div>'+
+  '</div>'+
+  (cap.on
+    ? '<div style="display:flex;align-items:center;gap:5px;margin:8px 0 0 44px"><span class="csub">Rs</span>'+
+      '<input class="inp" style="width:110px" type="number" min="0" value="'+cap.val+'" data-gcapv="'+k+'"></div>'
+    : "")+
+  '</div>';
+}
+let secs={rate:newSec("rate"), mult:newSec("mult"), rent:newSec("rent")};
+let secTab={};   // section key -> product id currently open when split
+function secProducts(k){ return products.filter(p=>p.on && p.rule===SECDEF[k].rule); }
+/* the grid a given product actually reads */
+function gridFor(k,pid){
+ const S=secs[k];
+ if(S.combined) return S;
+ if(!S.prod[pid]) S.prod[pid]={type:"per", bands:newBands(), cap:{on:false,val:0}};
+ return S.prod[pid];
+}
+function secBands(k,pid){ return gridFor(k,pid).bands; }
+function secType(k,pid){ return gridFor(k,pid).type||"per"; }
+/* one product cannot be combined with anything, so the toggle locks on */
+function secCanSplit(k){ return secProducts(k).length>1; }
+/* legacy Build B state, read only during migration */
+let combinedGrid=true, pmode={}, pbase={};
 let sidSeq=0;
 let amountGrids={};
 const REASONS=[{id:"churn",name:"Churn"},{id:"down",name:"Downgrade"},{id:"rot",name:"Rotational Churn"}];
@@ -4776,6 +5395,300 @@ const CONDITIONS=[
   {id:"dth_attach",t:"DTH pays only when attached to a new postpaid connection, or activated on an existing one",on:false,num:100,unit:"Rs"}
  ]}
 ];
+/* ---------------------------------------------------------------------------
+   Point Based Scheme V.2 runs on the same screen as the original, behind a
+   flag. Nothing about the original changes when the flag is off.
+     - only Product, Points and Earning Grid are numbered steps
+     - a product starts with no payout approach chosen
+     - the Earning Grid only exists once an approach needs one
+     - Caps, Decay and Conditions are picked from a widget library and then
+       behave exactly like any other section
+--------------------------------------------------------------------------- */
+let v2=false;
+const WIDGETS=[
+ {k:"caps",       name:"Caps",       icon:"chart",   line:"Limit the maximum payout"},
+ {k:"decay",      name:"Decay",      icon:"trendUp", line:"Claw back churned sales"},
+ {k:"conditions", name:"Conditions", icon:"filter",  line:"Decide who qualifies"}
+];
+let widgetOn={caps:false,decay:false,conditions:false};
+let widgetOrder=[];
+let pickOpen=false;
+function v2NeedsGrid(){ return ["rate","mult","rent"].some(x=>secProducts(x).length>0); }
+function v2SectionVisible(k){
+ if(!v2) return true;
+ if(k==="points") return products.some(p=>p.on);
+ if(k==="grid") return v2NeedsGrid();
+ if(widgetOn.hasOwnProperty(k)) return widgetOn[k];
+ return true;
+}
+function setPointsMode(on){
+ v2=!!on;
+ widgetOn={caps:false,decay:false,conditions:false};
+ widgetOrder=[]; pickOpen=false;
+ if(typeof clearAll==="function") clearAll();
+ applyV2Layout();
+ if(v2){ openOnly("products"); }
+}
+function openOnly(k){
+ SECTIONS.forEach(s=>{
+   const el=document.getElementById("sec-"+s.k);
+   if(el) el.classList.toggle("open", s.k===k);
+ });
+}
+/* show, hide and renumber the sections, and park the widget ones in the tray */
+function applyV2Layout(){
+ const host=document.getElementById("v2-widgets");
+ const tray=document.getElementById("v2-tray");
+ const lib=document.getElementById("v2-lib");
+ if(host) host.style.display=v2?"":"none";
+ let n=0;
+ SECTIONS.forEach(sec=>{
+   const el=document.getElementById("sec-"+sec.k);
+   if(!el) return;
+   const vis=v2SectionVisible(sec.k);
+   el.style.display=vis?"":"none";
+   const num=el.querySelector(".snum");
+   if(!num) return;
+   if(!num.dataset.orig) num.dataset.orig=num.textContent;
+   if(!v2){ num.textContent=num.dataset.orig; num.classList.remove("wnum"); return; }
+   if(widgetOn.hasOwnProperty(sec.k)){ num.textContent="\u2022"; num.classList.add("wnum"); }
+   else if(vis){ num.textContent=String(++n); num.classList.remove("wnum"); }
+ });
+ if(v2 && tray && host){
+   // sections land in the order they were picked, always at the end, and a
+   // removed one is taken back out so the page order is exactly what is on
+   WIDGETS.forEach(w=>{
+     const el=document.getElementById("sec-"+w.k);
+     if(el && !widgetOn[w.k] && el.parentElement===tray) host.appendChild(el);
+   });
+   widgetOrder.filter(k=>widgetOn[k]).forEach(k=>{
+     const el=document.getElementById("sec-"+k);
+     if(el) tray.appendChild(el);
+   });
+ }
+ WIDGETS.forEach(w=>addRemoveControl(w));
+ const sub=document.getElementById("psx-sub");
+ if(sub) sub.textContent=v2?"Point based, V.2":"Point based";
+ if(lib) lib.innerHTML="";
+ const btn=document.getElementById("v2-add-btn");
+ if(btn){
+   btn.style.display=v2?"":"none";
+   const n=widgetOrder.filter(k=>widgetOn[k]).length;
+   btn.innerHTML='<span class="i-plus">'+I.plus+'</span>Add a rule'+(n?" ("+n+")":"");
+   btn.onclick=(e)=>{ e.stopPropagation(); pickOpen=!pickOpen; applyV2Layout(); };
+ }
+ const pick=document.getElementById("v2-pick");
+ if(pick){
+   pick.style.display=(v2&&pickOpen)?"":"none";
+   pick.innerHTML=(v2&&pickOpen)?pickHTML():"";
+   pick.querySelectorAll("[data-wadd]").forEach(b=>b.onclick=(e)=>{
+     e.stopPropagation(); toggleWidget(b.dataset.wadd);
+   });
+ }
+}
+function toggleWidget(k){
+ widgetOn[k]=!widgetOn[k];
+ if(widgetOn[k]){ if(widgetOrder.indexOf(k)<0) widgetOrder.push(k); }
+ else widgetOrder=widgetOrder.filter(x=>x!==k);
+ const el=document.getElementById("sec-"+k);
+ if(el) el.classList.remove("open");     // added sections start collapsed
+ applyV2Layout();
+ if(typeof refresh==="function") refresh();
+ const nm=(WIDGETS.find(w=>w.k===k)||{}).name||k;
+ toast(widgetOn[k]?nm+" added":nm+" removed");
+}
+/* a widget section carries its own remove control in its header */
+function addRemoveControl(w){
+ const el=document.getElementById("sec-"+w.k);
+ if(!el) return;
+ const head=el.querySelector(".acc-head");
+ if(!head) return;
+ let b=head.querySelector(".wrm");
+ if(!v2 || !widgetOn[w.k]){ if(b) b.remove(); return; }
+ if(!b){
+   b=document.createElement("button");
+   b.className="wrm"; b.type="button"; b.textContent="Remove";
+   b.title="Take "+w.name+" off this scheme";
+   head.insertBefore(b, head.querySelector(".chev"));
+ }
+ b.onclick=(e)=>{ e.stopPropagation(); toggleWidget(w.k); };
+}
+function pickHTML(){
+ return '<div class="rowbtw" style="margin-bottom:2px"><div class="subh">Add a rule</div></div>'+
+  '<div class="note" style="margin-bottom:6px">Optional. Each one is added at the end as its own section.</div>'+
+  WIDGETS.map(w=>'<div class="wrow">'+(typeof icon==="function"?icon(w.icon):"")+
+    '<div style="flex:1;min-width:0"><div class="wname">'+w.name+'</div>'+
+    '<div class="wline" style="margin:0">'+w.line+'</div></div>'+
+    '<button class="btn b-sec b-sm" data-wadd="'+w.k+'">'+(widgetOn[w.k]?"Remove":"Add")+'</button>'+
+  '</div>').join("");
+}
+function libHTML(){
+ const added=WIDGETS.filter(w=>widgetOn[w.k]).length;
+ return '<div class="wlib">'+
+  '<div class="rowbtw" style="margin-bottom:2px"><div class="subh">Widget library</div>'+
+  '<span class="csub">'+added+' added</span></div>'+
+  '<div class="note" style="margin-bottom:12px">Optional rules. Add only what this scheme needs.</div>'+
+  '<div class="wgrid">'+WIDGETS.map(w=>{
+    const on=widgetOn[w.k];
+    return '<div class="wcard'+(on?" on":"")+'">'+
+      '<div class="wtop">'+(typeof icon==="function"?icon(w.icon):"")+
+        '<div class="wname">'+w.name+'</div>'+
+        (on?'<span class="wtag">Added</span>':"")+'</div>'+
+      '<div class="wline">'+w.line+'</div>'+
+      '<button class="btn b-sec b-sm wbtn" data-wadd="'+w.k+'">'+(on?"Remove":"Add to scheme")+'</button>'+
+    '</div>';
+  }).join("")+'</div></div>';
+}
+/* ---------------------------------------------------------------------------
+   Individual earning cap, V.2 only. This limits what one person earns across
+   every scheme they are in, not just this one, so it belongs to the fleet,
+   not to a single scheme's payout rules. It lives on the Audience step.
+   A scheme only knows its own type once Scheme Construct is reached, so on
+   a brand new draft this stays hidden until the admin has been there once;
+   reopening a saved V.2 draft shows it immediately.
+--------------------------------------------------------------------------- */
+const MONTH_NAMES=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var indCap={on:false, freq:"month", start:{y:2026,m:0}, end:{y:2026,m:2}, noEnd:false,
+            combined:false, val:0, perFleet:{}, calOpen:null};
+function indCapFleets(){
+ const lobs=(wizardState&&wizardState.audience&&wizardState.audience.lobs)||{};
+ const out=[];
+ Object.keys(lobs).forEach(l=>(lobs[l]||[]).forEach(f=>out.push(f)));
+ return out;
+}
+/* This section describes fleets, not a scheme type, and the wizard does not
+   know which scheme type is being built until step 4, three steps after
+   Audience. Gating this on scheme type meant it could never show on a fresh
+   draft. So it always shows on Audience once fleets are picked, for every
+   scheme type, matching what was agreed and prototyped. */
+function indCapIsV2(){ return true; }
+function mLabel(d){ return MONTH_NAMES[d.m]+" "+d.y; }
+function icapCalendar(which){
+ const d=which==="start"?indCap.start:indCap.end;
+ let h='<div class="icap-cal"><div class="icap-cal-hd">'+
+   '<button type="button" data-icyr="'+which+'|-1" aria-label="Previous year">'+icon("chevronLeft")+'</button>'+
+   '<div>'+d.y+'</div>'+
+   '<button type="button" data-icyr="'+which+'|1" aria-label="Next year">'+icon("chevronRight")+'</button></div>'+
+   '<div class="icap-cal-grid">';
+ MONTH_NAMES.forEach((m,i)=>{
+   h+='<button type="button" class="icap-mbtn'+(i===d.m?" sel":"")+'" data-icmo="'+which+'|'+i+'">'+m+'</button>';
+ });
+ h+='</div></div>';
+ return h;
+}
+function renderIndCap(){
+ const host=document.getElementById("indcap-host");
+ if(!host) return;
+ // the wizard can call this during its own init, before this block's state
+ // exists. Bail quietly, the audience step re-renders once it is ready.
+ if(typeof indCap==="undefined" || !indCap) return;
+ if(!indCapIsV2()){ host.innerHTML=""; return; }
+ const fleets=indCapFleets();
+ if(!fleets.length){
+   host.innerHTML='<div class="icap"><div style="display:flex;align-items:center;gap:8px">'+
+     icon("lock")+'<div class="subh" style="margin:0">Individual earning cap</div></div>'+
+     '<div class="note" style="margin-top:4px">Pick fleets above first, then set a cap for the people in them.</div></div>';
+   return;
+ }
+ fleets.forEach(f=>{ if(!(f in indCap.perFleet)) indCap.perFleet[f]=0; });
+ host.innerHTML='<div class="icap">'+
+  '<div style="display:flex;align-items:center;gap:10px">'+
+    '<button type="button" class="tog tog-blue '+(indCap.on?"on":"")+'" id="icap-master"></button>'+
+    '<div><div class="subh" style="margin:0">Individual earning cap</div>'+
+    '<div class="note" style="margin:2px 0 0">Limits what one person earns across every scheme, not just this one. Off by default.</div></div>'+
+  '</div>'+
+  (indCap.on?icapBody(fleets):"")+
+  '</div>';
+ wireIndCap(fleets);
+}
+function icapBody(fleets){
+ return '<div style="margin-top:14px">'+
+  '<div class="icap-durbar">'+
+   '<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">'+
+    '<div style="display:flex;align-items:center;gap:7px">'+icon("repeat")+
+     '<select class="sel" style="width:auto" id="icap-freq">'+
+       ['month','quarter','total'].map(v=>'<option value="'+v+'" '+(indCap.freq===v?"selected":"")+'>'+
+         ({month:"Per month",quarter:"Per quarter",total:"Total for the window"}[v])+'</option>').join("")+
+     '</select></div>'+
+    '<div style="width:1px;height:20px;background:var(--color-geyser)"></div>'+
+    '<div style="display:flex;align-items:center;gap:7px">'+icon("calendar")+
+     '<span class="csub">Start</span>'+
+     '<span class="icap-mrow"><button type="button" class="btn b-sec b-sm" data-icopen="start">'+mLabel(indCap.start)+'</button>'+
+       (indCap.calOpen==="start"?icapCalendar("start"):"")+'</span>'+
+     '<span class="csub">to</span><span class="csub">End</span>'+
+     (indCap.noEnd
+       ? '<button type="button" class="btn b-sec b-sm" disabled style="opacity:.5">No end date</button>'
+       : '<span class="icap-mrow"><button type="button" class="btn b-sec b-sm" data-icopen="end">'+mLabel(indCap.end)+'</button>'+
+         (indCap.calOpen==="end"?icapCalendar("end"):"")+'</span>')+
+    '</div>'+
+   '</div>'+
+   '<label style="display:flex;align-items:center;gap:6px;margin-top:9px" class="csub">'+
+     '<input type="checkbox" id="icap-noend" '+(indCap.noEnd?"checked":"")+'> No end date, this cap stays until someone removes it</label>'+
+  '</div>'+
+  '<div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">'+
+    '<button type="button" class="tog tog-blue '+(indCap.combined?"on":"")+'" id="icap-combine"></button>'+
+    '<div class="subh" style="margin:0">Use one common cap for all fleets</div>'+
+  '</div>'+
+  '<div class="note" style="margin-bottom:10px">'+(indCap.combined
+    ? "One value applies to every fleet below."
+    : "Each fleet has its own value. This is the default.")+'</div>'+
+  icapTable(fleets)+
+  '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--color-mystic);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">'+
+    '<div class="csub">Need a different cap per circle within a fleet?</div>'+
+    '<button type="button" class="btn b-sec b-sm" id="icap-bulk">'+icon("upload")+'Use bulk upload</button>'+
+  '</div>'+
+ '</div>';
+}
+function icapTable(fleets){
+ if(indCap.combined){
+   return '<div style="display:flex;align-items:center;gap:10px;background:var(--color-white);border:1px solid var(--color-geyser);border-radius:10px;padding:10px 14px">'+
+     '<div style="flex:1;font-size:13px">Applies to all '+fleets.length+' fleets: <b>'+fleets.join(", ")+'</b></div>'+
+     '<span class="csub">Rs</span><input class="inp" style="width:120px" type="number" min="0" value="'+indCap.val+'" id="icap-allval">'+
+   '</div>';
+ }
+ return fleets.map(f=>'<div class="icap-row"><div style="flex:1;font-size:13px;font-weight:600">'+f+'</div>'+
+   '<span class="csub">Rs</span><input class="inp" style="width:120px" type="number" min="0" value="'+(indCap.perFleet[f]||0)+'" data-icval="'+f+'"></div>').join("");
+}
+function wireIndCap(fleets){
+ const host=document.getElementById("indcap-host");
+ const m=host.querySelector("#icap-master");
+ if(m) m.onclick=()=>{ indCap.on=!indCap.on; renderIndCap(); };
+ const cb=host.querySelector("#icap-combine");
+ if(cb) cb.onclick=()=>{ indCap.combined=!indCap.combined; renderIndCap(); };
+ const fr=host.querySelector("#icap-freq");
+ if(fr) fr.onchange=()=>{ indCap.freq=fr.value; };
+ const ne=host.querySelector("#icap-noend");
+ if(ne) ne.onchange=()=>{ indCap.noEnd=ne.checked; indCap.calOpen=null; renderIndCap(); };
+ host.querySelectorAll("[data-icopen]").forEach(b=>b.onclick=(e)=>{
+   e.stopPropagation();
+   const w=b.dataset.icopen;
+   indCap.calOpen=(indCap.calOpen===w)?null:w;
+   renderIndCap();
+ });
+ host.querySelectorAll("[data-icyr]").forEach(b=>b.onclick=(e)=>{
+   e.stopPropagation();
+   const [w,dir]=b.dataset.icyr.split("|");
+   (w==="start"?indCap.start:indCap.end).y+=parseInt(dir,10);
+   renderIndCap();
+ });
+ host.querySelectorAll("[data-icmo]").forEach(b=>b.onclick=(e)=>{
+   e.stopPropagation();
+   const [w,mo]=b.dataset.icmo.split("|");
+   (w==="start"?indCap.start:indCap.end).m=parseInt(mo,10);
+   indCap.calOpen=null;
+   renderIndCap();
+ });
+ const av=host.querySelector("#icap-allval");
+ if(av) av.oninput=()=>{ indCap.val=parseFloat(av.value)||0; };
+ host.querySelectorAll("[data-icval]").forEach(e=>e.oninput=()=>{
+   indCap.perFleet[e.dataset.icval]=parseFloat(e.value)||0;
+ });
+ const bulk=host.querySelector("#icap-bulk");
+ if(bulk) bulk.onclick=()=>toast("Bulk upload for circle level fleet caps: coming soon");
+}
+document.addEventListener("click",(e)=>{
+ if(indCap.calOpen && !e.target.closest(".icap-mrow")){ indCap.calOpen=null; renderIndCap(); }
+});
 const SECTIONS=[
  {k:"products",l:"Product & Service"},{k:"points",l:"Points & Payout"},{k:"grid",l:"Earning Grid"},
  {k:"caps",l:"Caps"},{k:"decay",l:"Decay"},{k:"conditions",l:"Conditions"}
@@ -4800,21 +5713,7 @@ function jump(k,sub){
  sc.scrollTo({top:el.offsetTop-((h?h.offsetHeight:0)+10),behavior:"smooth"});
 }
 function amountProducts(){return products.filter(p=>p.on&&p.rule==="amount");}
-function gridIssues(){
- const e=[];
- if(slabs[0].from>0 && !lowRangeConsent) e.push("Confirm the missing lower range below.");
- for(let i=0;i<slabs.length-1;i++){
-   const a=slabs[i],b=slabs[i+1];
-   if(a.to===null){e.push("Slab "+(i+1)+" is open ended, so it must be the last slab.");continue;}
-   if(b.from>a.to+1) e.push("Range "+(a.to+1)+" to "+(b.from-1)+" is missing between slab "+(i+1)+" and slab "+(i+2)+".");
-   if(b.from<=a.to)  e.push("Slab "+(i+1)+" and slab "+(i+2)+" overlap.");
-   if(a.to<a.from)   e.push("Slab "+(i+1)+" ends before it starts.");
- }
- if(slabs[slabs.length-1].to!==null)
-   e.push("Nothing is defined above "+slabs[slabs.length-1].to+". Tick “and above” on the last slab.");
- if(gridMode!=="matrix" && !slabs.some(s=>s.val>0)) e.push("No slab pays anything yet.");
- return e;
-}
+function gridIssues(){ return []; }
 function amountGridIssues(pid){
  const rows=amountGrids[pid]||[];
  if(!rows.length) return ["Amount grid has no rows yet."];
@@ -4842,32 +5741,28 @@ function sectionState(k){
    // product adds to the total. The payout rule alone decides the money.
    const noPts=on.filter(p=>p.counts&&!(p.pts>0)).map(p=>p.name);
    if(noPts.length) return {s:"bad",m:noPts.join(", ")+" adds to the total but has no points"};
-   if(gridMode==="mult"){
-     const noBase=on.filter(p=>p.rule!=="amount"&&p.rule!=="fixed"&&!(p.base>0)).map(p=>p.name);
-     if(false){}
-     if(noBase.length) return {s:"bad",m:noBase.join(", ")+" needs a base amount"};
+   if(v2){
+     const noRule=on.filter(p=>!p.rule).map(p=>p.name);
+     if(noRule.length) return {s:"bad",m:noRule.join(", ")+" needs a payout approach"};
    }
-   const bad=on.filter(p=>p.rule==="amount"&&amountGridIssues(p.id).length).map(p=>p.name);
-   if(bad.length) return {s:"bad",m:bad.join(", ")+" needs an amount grid"};
-   const c=on.filter(p=>p.counts).length,m=on.filter(p=>p.rule==="multiple").length;
-   return {s:"ok",m:c+" add to the total, "+m+" pay a multiple"};
+   // only the multiple rule uses a rupee base now
+   const noBase=on.filter(p=>p.rule==="multiple"&&!(p.base>0)).map(p=>p.name);
+   if(noBase.length) return {s:"bad",m:noBase.join(", ")+" needs a base amount"};
+   if(secIssues("rent").length) return {s:"bad",m:"Rental wise grid needs attention"};
+   const c=on.filter(p=>p.counts).length;
+   const bits=[];
+   ["rate","mult","rent"].forEach(x=>{ const q=secProducts(x).length;
+     if(q) bits.push(q+" on "+SECDEF[x].title.replace(/ Earning| Grid/g,"").toLowerCase()); });
+   return {s:"ok",m:c+" add to the total"+(bits.length?", "+bits.join(", "):"")};
  }
  if(k==="grid"){
-   if(gridMode==="matrix"){
-     const rows=matrixRows();
-     if(!rows.length) return {s:"idle",m:"Select products first"};
-     const anySet=rows.some(r=>pgrids[r.key]);
-     if(!anySet) return {s:"idle",m:"No product grid defined yet"};
-     const e=matrixIssues();
-     if(e.length) return {s:"bad",m:e[0]};
-     const top=rows.reduce((a,r)=>Math.max(a,(pgrids[r.key]||[]).reduce((x,b)=>Math.max(x,b.pay||0),0)),0);
-     return {s:"ok",m:rows.length+" products configured, up to Rs "+top};
+   const live=["rate","mult","rent"].filter(x=>secProducts(x).length);
+   if(!live.length) return {s:"idle",m:"No product needs a grid yet"};
+   for(const x of live){
+     const e=secIssues(x);
+     if(e.length) return {s:"bad",m:SECDEF[x].title+": "+e[0]};
    }
-   if(!gridTouched) return {s:"idle",m:"No slab defined yet"};
-   const e=gridIssues();
-   if(e.length) return {s:"bad",m:e[0]};
-   const top=slabs.reduce((a,x)=>Math.max(a,x.val),0);
-   return {s:"ok",m:slabs.length+" slab"+(slabs.length===1?"":"s")+", up to Rs "+top};
+   return {s:"ok",m:live.map(x=>SECDEF[x].title).join(", ")+" set up"};
  }
  if(k==="caps"){
    const anyOn=caps.scheme.on||caps.monthly.on||caps.product.on;
@@ -4941,8 +5836,14 @@ function renderProducts(){
  });
 }
 function afterProductChange(){
- renderProducts();renderPoints();renderAmountGrids();renderCaps();renderDecay();refresh();
- if(products.some(x=>x.on)) autoOpen("points");
+ if(v2) products.forEach(p=>{
+   if(p.on && p._v2seen!==true){ p._v2seen=true; p.pts=1; p.counts=true; p.rule=""; p.base=0; }
+   if(!p.on) p._v2seen=false;
+ });
+ renderProducts();renderPoints();renderGrid();renderCaps();renderDecay();
+ if(typeof applyV2Layout==="function") applyV2Layout();
+ refresh();
+ if(!v2 && products.some(x=>x.on)) autoOpen("points");
 }
 </script>
 <script>
@@ -4963,15 +5864,25 @@ function buildExampleConfig(){
  set("ot_ir",      {pts:0,counts:false,rule:"fixed",val:100});
  set("dth_standalone",{pts:0,counts:false,rule:"fixed",val:100});
  set("ad_wifi_pp_e",{pts:0,counts:false,rule:"fixed",val:100});
+ // this scheme pays base times multiplier, which is now the multiple rule
+ Object.keys(prod).forEach(k=>{ if(prod[k].rule==="slab") prod[k].rule="multiple"; });
  const aw=LIBRARY.find(c=>c.id==="aw_only");
  return {
    products: products.map(p=>prod[p.id] || {id:p.id,on:false,pts:p.pts,counts:p.counts,rule:p.rule,val:p.val,base:0}),
    amountGrids:{ wf_standalone:[
      {from:0,to:498,pay:0,pts:1},{from:499,to:598,pay:125,pts:1},
      {from:599,to:898,pay:200,pts:1},{from:899,to:null,pay:300,pts:1}]},
-   gridMode:"mult", gridTouched:true, lowRangeConsent:true, rates:{}, pgrids:{}, pgOwn:{},
-   slabs:[{from:0,to:80,val:0,sid:"x1"},{from:81,to:110,val:1,sid:"x2"},
-          {from:111,to:135,val:2,sid:"x3"},{from:136,to:null,val:3,sid:"x4"}],
+   gridTouched:true, lowRangeConsent:true, rates:{}, pgrids:{}, pgOwn:{},
+   slabs:[{from:0,to:80,sid:"x1"},{from:81,to:110,sid:"x2"},
+          {from:111,to:135,sid:"x3"},{from:136,to:null,sid:"x4"}],
+   // base times the band multiplier, which is what this scheme always paid
+   secs:{ rate:{combined:true,type:"per",bands:[{from:0,to:null,val:0}],prod:{}},
+          mult:{combined:true,type:"per",prod:{},bands:[
+            {from:0,to:80,val:0},{from:81,to:110,val:1},
+            {from:111,to:135,val:2},{from:136,to:null,val:3}]},
+          rent:{combined:false,type:"per",bands:[{from:0,to:null,val:0}],prod:{
+            wf_standalone:{type:"per",bands:[{from:0,to:498,val:0},{from:499,to:598,val:125},
+              {from:599,to:898,val:200},{from:899,to:null,val:300}]}}} },
    caps:{scheme:{on:false,val:100000},monthly:{on:false,val:150000},product:{on:false,vals:{}}},
    applied: aw?[{id:aw.id,name:aw.name,desc:aw.desc||"From the standard library",on:true,src:"library"}]:[],
    decayProducts:["pp_new","pp_mnp","wf_standalone"], decayReasons:["churn","rot"],
@@ -4982,8 +5893,16 @@ function buildExampleConfig(){
 /* Same products, but each one carries its own rate in every slab */
 function buildMatrixConfig(){
  const c=buildExampleConfig();
- c.gridMode="matrix";
  c.rates={};
+ // direct rupee rates, set separately for each product
+ c.products.forEach(p=>{ if(p.rule==="multiple") p.rule="slab"; });
+ const B=(a,b,d,e)=>({type:"per",bands:[{from:0,to:80,val:a},{from:81,to:110,val:b},
+   {from:111,to:135,val:d},{from:136,to:null,val:e}]});
+ c.secs={ rate:{combined:false,type:"per",bands:[{from:0,to:null,val:0}],prod:{
+     pp_new:B(0,30,100,200), fin_apb:B(0,30,100,200), pp_mnp:B(0,90,100,110),
+     pp_fam_new:B(0,150,200,300), fin_emi:B(0,150,200,300) }},
+   mult:{combined:true,type:"per",bands:[{from:0,to:null,val:0}],prod:{}},
+   rent:c.secs.rent };
  // per product grids, the shared ladder is not used in this mode
  const G=(a,b,d,e)=>[{from:0,to:80,pay:a},{from:81,to:110,pay:b},{from:111,to:135,pay:d},{from:136,to:null,pay:e}];
  c.pgrids={
@@ -4997,6 +5916,8 @@ function buildMatrixConfig(){
    "wf_standalone#3": G(0,300,325,350)
  };
  c.pgOwn={};
+ c.pmode={}; Object.keys(c.pgrids).forEach(k=>{ c.pmode[k]="per"; });
+ c.pbase={};
  return c;
 }
 function loadExample(){ restoreScheme(buildExampleConfig()); toast("2X example loaded"); }
@@ -5025,8 +5946,12 @@ function buildCorporateChampConfig(){
    amountGrids:{ wf_standalone:[
      {from:0,to:498,pay:0,pts:1},{from:499,to:598,pay:250,pts:1},
      {from:599,to:898,pay:400,pts:1},{from:899,to:null,pay:600,pts:1}]},
-   gridMode:"per", gridTouched:true, lowRangeConsent:true, rates:{}, pgrids:{}, pgOwn:{},
-   slabs:[{from:0,to:69,val:0},{from:70,to:99,val:50},{from:100,to:124,val:75},{from:125,to:null,val:125}],
+   gridTouched:true, lowRangeConsent:true, rates:{}, pgrids:{}, pgOwn:{},
+   slabs:[{from:0,to:69,sid:"y1"},{from:70,to:99,sid:"y2"},{from:100,to:124,sid:"y3"},{from:125,to:null,sid:"y4"}],
+   secs:{ rate:{combined:true,type:"per",prod:{},bands:[{from:0,to:69,val:0},
+            {from:70,to:99,val:50},{from:100,to:124,val:75},{from:125,to:null,val:125}]},
+          mult:{combined:true,type:"per",bands:[{from:0,to:null,val:0}],prod:{}},
+          rent:{combined:false,type:"per",bands:[{from:0,to:null,val:0}],prod:{}} },
    caps:{scheme:{on:false,val:100000},monthly:{on:false,val:150000},product:{on:false,vals:{}}},
    applied: [
      ...(aw?[{id:aw.id,name:aw.name,desc:aw.desc||"From the standard library",on:true,src:"library",num:aw.num,unit:aw.unit}]:[]),
@@ -5082,8 +6007,8 @@ function buildXfeConfig(){
      wf_fwa: [{from:0,to:498,pay:0,pts:1},{from:499,to:598,pay:250,pts:1},
               {from:599,to:898,pay:400,pts:1},{from:899,to:null,pay:600,pts:1}]
    },
-   gridMode:"per", gridTouched:true, lowRangeConsent:true, rates:{}, pgrids:{}, pgOwn:{},
-   slabs:[{from:0,to:null,val:0}], // placeholder, pending the AON tenure target and multiplier
+   gridTouched:true, lowRangeConsent:true, rates:{}, pgrids:{}, pgOwn:{},
+   slabs:[{from:0,to:null,sid:"z1"}], // placeholder, pending the AON tenure target
    caps:{scheme:{on:false,val:100000},monthly:{on:false,val:150000},product:{on:false,vals:{}}},
    applied: aw?[{id:aw.id,name:aw.name,desc:aw.desc||"From the standard library",on:true,src:"library",num:aw.num,unit:aw.unit}]:[],
    decayProducts:["wf_ftth","wf_fwa","dth_standalone"],
@@ -5102,8 +6027,9 @@ function clearAll(){
  products.forEach(p=>{p.on=false;p.base=0;});
  amountGrids={};applied=[];decayProducts=[];decayReasons=[];
  gridMode="per";gridTouched=false;lowRangeConsent=false;rates={};pgrids={};pgOwn={};
+ combinedGrid=true;pmode={};pbase={};
+ secs={rate:newSec("rate"), mult:newSec("mult"), rent:newSec("rent")}; secTab={};
  slabs=[{from:0,to:null,val:0}];
- document.querySelectorAll("#grid-mode button").forEach(x=>x.classList.toggle("active",x.dataset.m==="per"));
  renderProducts();renderPoints();renderGrid();renderAmountGrids();renderCaps();renderDecay();renderConditions();refresh();
  toast("Cleared");
 }
@@ -5115,17 +6041,22 @@ function renderPoints(){
  // flat list of the chosen services, in catalogue order
  const ordered=[];
  CATALOGUE.forEach(g=>on.filter(p=>p.group===g.id).forEach(p=>ordered.push(p)));
+ lastFlagSig=products.filter(p=>p.on).map(p=>p.id+":"+(productGridIssue(p)||"")).join("|");
  document.getElementById("points-rows").innerHTML=ordered.map(p=>{
-  const bad=p.rule==="amount"&&amountGridIssues(p.id).length;
+  const gi=productGridIssue(p);
+  const bad=!!gi;
   return '<tr class="'+(bad?"bad":"")+'">'+
    '<td><div class="cprod">'+p.name+'</div>'+
-     (bad?'<div><span class="flag">'+I.warn+'Grid not set <button class="flag-btn" onclick="jump(\'grid\',\'ag-'+p.id+'\')">Set up</button></span></div>':"")+'</td>'+
+     (bad?'<div><span class="flag">'+I.warn+gi+' <button class="flag-btn" onclick="jump(\'grid\',\'sec-'+RULESEC[p.rule]+'\')">Set up</button></span></div>':"")+'</td>'+
    '<td><input class="inp" type="number" step="0.5" min="0" value="'+(p.counts?p.pts:0)+'" data-pt="'+p.id+'" '+(p.counts?"":"readonly title=\"Not added to the total, so it cannot move the ladder\"")+'></td>'+
    '<td><button class="tog '+(p.counts?"on":"")+'" data-ct="'+p.id+'"></button></td>'+
    '<td><select class="sel" data-rl="'+p.id+'">'+
+     (v2?'<option value="" '+(p.rule?"":"selected")+'>Select the payout approach</option>':"")+
      Object.keys(RULES).map(r=>'<option value="'+r+'" '+(p.rule===r?"selected":"")+'>'+RULES[r].label+'</option>').join("")+
    '</select></td>'+
-   '<td>'+amountCell(p)+'</td></tr>';}).join("");
+   '<td>'+amountCell(p)+'</td>'+
+   (v2?'<td>'+fixedCapCell(p)+'</td>':'')+'</tr>';}).join("");
+ document.getElementById("cap-col-hd").style.display=v2?"":"none";
  document.querySelectorAll("[data-pt]").forEach(e=>e.oninput=()=>{products.find(x=>x.id===e.dataset.pt).pts=parseFloat(e.value)||0;refresh();});
  document.querySelectorAll("[data-ct]").forEach(e=>e.onclick=()=>{
    const p=products.find(x=>x.id===e.dataset.ct);
@@ -5136,37 +6067,44 @@ function renderPoints(){
  });
  document.querySelectorAll("[data-rl]").forEach(e=>e.onchange=()=>{
    const p=products.find(x=>x.id===e.dataset.rl);p.rule=e.value;
-   if(p.rule==="amount"&&!amountGrids[p.id]) amountGrids[p.id]=[{from:0,to:null,pay:0,pts:1}];
-   if(p.rule!=="amount") delete amountGrids[p.id];
-   if(p.rule==="amount") autoOpen("grid");
-   renderPoints();renderAmountGrids();refresh();
+   if(p.rule) autoOpen("grid");
+   renderPoints();renderGrid();
+   if(typeof applyV2Layout==="function") applyV2Layout();
+   refresh();
  });
  document.querySelectorAll("[data-vl]").forEach(e=>e.oninput=()=>{products.find(x=>x.id===e.dataset.vl).val=parseFloat(e.value)||0;refresh();});
- document.querySelectorAll("[data-base]").forEach(e=>e.oninput=()=>{products.find(x=>x.id===e.dataset.base).base=parseFloat(e.value)||0;renderBasePreview();refresh();});
+ document.querySelectorAll("[data-fcapon]").forEach(e=>e.onclick=()=>{
+   const p=products.find(x=>x.id===e.dataset.fcapon); p.capOn=!p.capOn; renderPoints(); refresh();
+ });
+ document.querySelectorAll("[data-fcapv]").forEach(e=>e.oninput=()=>{
+   products.find(x=>x.id===e.dataset.fcapv).capVal=parseFloat(e.value)||0; refresh();
+ });
+ document.querySelectorAll("[data-base]").forEach(e=>e.oninput=()=>{
+   products.find(x=>x.id===e.dataset.base).base=parseFloat(e.value)||0;
+   gridTouched=true; softSyncSection("mult"); refresh();
+ });
  renderFormula();
 }
 function amountCell(p){
- if(gridMode==="matrix"){
-   if(p.rule==="fixed") return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
-     '<input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
-   return '<span class="csub">Set in its own grid below</span>';
- }
- if(gridMode==="mult"){
-   // a product on the plan amount rule keeps its bases in its own grid
-   if(p.rule==="amount") return '<span class="csub">Base per band, set in the Earning Grid</span>';
-   // a flat amount product is outside the ladder, so it keeps its own amount
-   if(p.rule==="fixed") return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
-     '<input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
-   if(p.rule==="multiple") return '<div style="display:flex;align-items:center;gap:5px">'+
-     '<input class="inp" style="width:60px" type="number" step="0.5" min="1" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">times the slab</span></div>';
-   return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
-     '<input class="inp" style="width:82px" type="number" min="0" value="'+(p.base||0)+'" data-base="'+p.id+'">'+
-     '<span class="csub">base, times the slab</span></div>';
- }
- if(p.rule==="multiple") return '<div style="display:flex;align-items:center;gap:5px"><input class="inp" style="width:60px" type="number" step="0.5" min="1" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">times the slab rate</span></div>';
- if(p.rule==="fixed")    return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span><input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
- if(p.rule==="amount")   return '<span class="csub">Set in the Earning Grid section</span>';
- return '<span class="csub">Pays the slab rate</span>';
+ // the multiple rule is the only one that carries a rupee base
+ if(p.rule==="multiple") return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
+   '<input class="inp" style="width:82px" type="number" min="0" value="'+(p.base||0)+'" data-base="'+p.id+'">'+
+   '<span class="csub">base, times the band multiplier</span></div>';
+ if(p.rule==="fixed")  return '<div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span><input class="inp" style="width:74px" type="number" min="0" value="'+p.val+'" data-vl="'+p.id+'"><span class="csub">each</span></div>';
+ if(p.rule==="amount") return '<span class="csub">Set in the Earning Grid section</span>';
+ return '<span class="csub">Set in Direct rate per slab below</span>';
+}
+/* the fixed rule already pays the same amount every time it fires, so there
+   is no per band ceiling to speak of. The only cap that makes sense here is
+   a flat ceiling on the product itself, optional, V.2 only. */
+function fixedCapCell(p){
+ if(p.rule!=="fixed") return "";
+ const on=!!(p.capOn);
+ return '<div style="display:flex;align-items:center;gap:6px">'+
+   '<button type="button" class="tog '+(on?"on":"")+'" data-fcapon="'+p.id+'" title="Cap this product\u2019s total earning"></button>'+
+   (on?'<span class="csub">Rs</span><input class="inp" style="width:82px" type="number" min="0" value="'+(p.capVal||0)+'" data-fcapv="'+p.id+'">'
+      :'<span class="csub">No cap</span>')+
+ '</div>';
 }
 function renderFormula(){
  const g=products.filter(p=>p.on&&p.counts);
@@ -5183,69 +6121,7 @@ function syncFroms(){
   slabs[i].from = prev.to===null ? prev.from : prev.to+1;
  }
 }
-function meaning(s){
- const r=s.to===null?(s.from+" and above"):(s.from+" to "+s.to);
- if(!(s.val>0)) return r+" points, no payout";
- if(gridMode==="matrix") return r+" points, default band, each product can override";
- if(gridMode==="mult") return r+" points, each product pays "+s.val+" times its base";
- return gridMode==="per"?(r+" points, Rs "+s.val+" on every sale"):(r+" points, flat Rs "+s.val);
-}
-function renderGrid(){
- slabs.forEach(sl=>{ if(!sl.sid) sl.sid="s"+(++sidSeq); });   // stable key for the matrix
- document.getElementById("grid-vh").textContent =
-   gridMode==="per" ? "Rate per sale" : gridMode==="lump" ? "Lump sum"
-   : gridMode==="mult" ? "Multiplier" : "Default bands";
- document.getElementById("grid-rows").innerHTML=slabs.map((s,i)=>
-  '<tr>'+
-  '<td><input class="inp" type="number" value="'+s.from+'" data-sf="'+i+'"></td>'+
-  '<td><div style="display:flex;align-items:center;gap:8px">'+
-    '<input class="inp" style="width:76px" type="number" value="'+(s.to===null?"":s.to)+'" data-st="'+i+'" '+(s.to===null?"disabled":"")+' placeholder="end">'+
-    '<label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--slate);white-space:nowrap;cursor:pointer">'+
-    '<input type="checkbox" data-sa="'+i+'" '+(s.to===null?"checked":"")+'> and above</label></div></td>'+
-  '<td>'+(gridMode==="matrix"
-    ? '<span class="csub">set per product below</span>'
-    : '<div style="display:flex;align-items:center;gap:5px">'+(gridMode==="mult"?"":'<span class="csub">Rs</span>')+
-      '<input class="inp" style="width:80px" type="number" step="'+(gridMode==="mult"?"0.5":"1")+'" value="'+s.val+'" data-sv="'+i+'">'+
-      (gridMode==="mult"?'<span class="csub">x</span>':"")+'</div>')+'</td>'+
-  '<td><span class="csub">'+meaning(s)+'</span></td>'+
-  '<td>'+(slabs.length>1?'<button class="b-del" data-sd="'+i+'">'+I.trash+'</button>':"")+'</td></tr>').join("");
- document.querySelectorAll("[data-sf]").forEach(e=>e.oninput=()=>{
-   const i=+e.dataset.sf;
-   gridTouched=true;
-   slabs[i].from=e.value===""?0:parseFloat(e.value);
-   if(i===0) lowRangeConsent=false;
-   touchMeaning(e,i);renderGridAlerts();refresh();
- });
- document.querySelectorAll("[data-st]").forEach(e=>e.oninput=()=>{
-   const i=+e.dataset.st;
-   gridTouched=true;
-   slabs[i].to=e.value===""?null:parseFloat(e.value);
-   touchMeaning(e,i);renderGridAlerts();refresh();
- });
- document.querySelectorAll("[data-sv]").forEach(e=>e.oninput=()=>{
-   const i=+e.dataset.sv;
-   gridTouched=true;
-   slabs[i].val=parseFloat(e.value)||0;
-   touchMeaning(e,i);renderGridAlerts();refresh();
- });
- document.querySelectorAll("[data-sa]").forEach(e=>e.onchange=()=>{
-   const i=+e.dataset.sa; gridTouched=true;
-   if(e.checked){slabs[i].to=null;slabs.length=i+1;}
-   else slabs[i].to=slabs[i].from+9;
-   renderGrid();refresh();
- });
- document.querySelectorAll("[data-sd]").forEach(e=>e.onclick=()=>{slabs.splice(+e.dataset.sd,1);renderGrid();refresh();});
- const last=slabs[slabs.length-1];
- document.getElementById("grid-hint").textContent = last.to===null
-  ? "The last slab is open ended, so the grid is closed."
-  : "Tick “and above” on the last slab to close the grid.";
- renderGridAlerts();renderBasePreview();
-}
-function touchMeaning(el,i){
- const row=el.closest("tr"); if(!row) return;
- const cell=row.querySelector("td:nth-child(4) .csub");
- if(cell) cell.textContent=meaning(slabs[i]);
-}
+function meaning(s){ return bandText(s)+" points"; }
 /* products against slabs, the way the GAC Manager reads it on paper */
 /* one row per payable line, expanding an amount grid into its bands */
 function matrixRows(){
@@ -5297,12 +6173,13 @@ function prodIssues(key){
    if(a.to<a.from)   e.push("Band "+(i+1)+" ends before it starts.");
  }
  if(rows[rows.length-1].to!==null) e.push("Nothing defined above "+rows[rows.length-1].to+".");
- if(!rows.some(r=>r.pay>0)) e.push("No band pays anything yet.");
+ if(!rows.some(r=>r.pay>0)) e.push(pmodeOf(key)==="mult"?"No band has a multiplier yet.":"No band pays anything yet.");
+ if(pmodeOf(key)==="mult" && !(pbaseOf(key)>0)) e.push("Needs a base amount.");
  return e;
 }
 function prodDone(key){ return pgrids[key] && !prodIssues(key).length; }
 function matrixIssues(){
- if(gridMode!=="matrix") return [];
+ if(combinedGrid) return [];
  const rows=matrixRows();
  if(!rows.length) return ["No product to price yet."];
  const payable=rows.filter(r=>{
@@ -5317,6 +6194,239 @@ function matrixIssues(){
  return [];
 }
 function bandText(r){ return r.to===null ? (r.from+" and above") : (r.from+" to "+r.to); }
+/* ---------------- one renderer, used by all three sections ---------------- */
+function bandIssues(bands){
+ const e=[];
+ if(!bands.length) return ["No band defined yet."];
+ for(let i=0;i<bands.length-1;i++){
+   const a=bands[i],b=bands[i+1];
+   if(a.to===null) { e.push("A band below the last one is open ended."); break; }
+   if(b.from<=a.to) e.push("Band "+(i+1)+" and band "+(i+2)+" overlap.");
+   if(a.to<a.from)  e.push("Band "+(i+1)+" ends before it starts.");
+ }
+ if(bands[bands.length-1].to!==null)
+   e.push("Nothing is defined above "+bands[bands.length-1].to+". Tick \u201cand above\u201d on the last band.");
+ if(!bands.some(b=>b.val>0)) e.push("No band pays anything yet.");
+ return e;
+}
+function secIssues(k){
+ const on=secProducts(k);
+ if(!on.length) return [];
+ const S=secs[k], e=[];
+ if(k==="mult"){
+   const nb=on.filter(p=>!(p.base>0)).map(p=>p.name);
+   if(nb.length) e.push(nb.join(", ")+" needs a base amount.");
+ }
+ if(S.combined) bandIssues(S.bands).forEach(x=>e.push(x));
+ else on.forEach(p=>{
+   const b=bandIssues(secBands(k,p.id));
+   if(b.length) e.push(p.name+": "+b[0]);
+ });
+ return e;
+}
+function secValueMeaning(k,g,b,p){
+ if(!(b.val>0)) return "no payout";
+ if(k==="mult"){
+   const base=p&&p.base>0?p.base:(secProducts("mult")[0]||{}).base;
+   return base>0 ? ("Rs "+(base*b.val)+" per sale, that is "+b.val+" times Rs "+base)
+                 : (b.val+" times the base");
+ }
+ return (SECDEF[k].pay && g.type==="lump") ? ("flat Rs "+b.val+" once") : ("Rs "+b.val+" on every sale");
+}
+/* update a section's meaning text and its status block in place, so a value
+   typed somewhere else (like a product base) is reflected straight away
+   without tearing down the markup the person may be working in */
+function softSyncSection(k){
+ const box=document.getElementById("sec-"+k+"-block");
+ if(!box || !box.innerHTML) return;
+ const S=secs[k], split=!S.combined;
+ const cur = split ? (secProducts(k).find(p=>p.id===secTab[k]) || null) : null;
+ const g = split ? gridFor(k, secTab[k]) : S;
+ box.querySelectorAll("tbody tr").forEach((tr,i)=>{
+   const b=g.bands[i], cell=tr.querySelector("td:nth-child(4) .csub");
+   if(b && cell) cell.textContent=bandText(b)+" "+(SECDEF[k].axis==="rental"?"rental":"points")+
+     ", "+secValueMeaning(k,g,b,cur);
+ });
+ const al=document.getElementById("secalert-"+k);
+ if(al) al.innerHTML=secAlertHTML(k);
+}
+function secAlertHTML(k){
+ const iss=secIssues(k);
+ return iss.length
+   ? '<div class="alert a-red" style="margin-top:9px">'+I.warn+'<div>'+iss.map(x=>'<div>'+x+'</div>').join("")+'</div></div>'
+   : '<div class="alert a-green" style="margin-top:9px">'+I.ok+'<span>'+SECDEF[k].title+' is set up.</span></div>';
+}
+function renderSection(k){
+ const box=document.getElementById("sec-"+k+"-block");
+ if(!box) return;
+ const D=SECDEF[k], S=secs[k], on=secProducts(k);
+ if(!on.length){ box.innerHTML=""; return; }
+ const split=!S.combined;
+ if(split && (!secTab[k] || !on.some(p=>p.id===secTab[k]))) secTab[k]=on[0].id;
+ const cur = split ? on.find(p=>p.id===secTab[k]) : null;
+ const g   = split ? gridFor(k,secTab[k]) : S;
+ const iss = secIssues(k);
+ const unitRs = D.unit==="rs";
+ const payBtns = D.pay
+   ? '<div class="seg-toggle" style="margin:2px 0 12px">'+
+     ["per","lump"].map(t=>'<button data-sty="'+k+'|'+t+'" class="'+(g.type===t?"active":"")+'">'+
+       (t==="per"?"Per sale":"Lump sum")+'</button>').join("")+'</div>'
+   : "";
+ box.innerHTML=
+  '<div class="pgrid" style="margin-top:16px">'+
+   '<div class="subh">'+D.title+'</div>'+
+   '<div class="note">'+D.note+'</div>'+
+   (secCanSplit(k)
+     ? '<div style="display:flex;align-items:center;gap:10px;margin:10px 0 2px">'+
+       '<button type="button" class="tog tog-blue '+(S.combined?"on":"")+'" data-sctog="'+k+'"></button>'+
+       '<div class="subh">All Line, Combined Grid</div></div>'+
+       '<div class="note" style="margin-bottom:9px">'+(S.combined
+         ? "One grid for every product below."
+         : "Each product has its own grid.")+'</div>'
+     : '<div style="display:flex;align-items:center;gap:10px;margin:10px 0 9px;opacity:.5">'+
+       '<button type="button" class="tog tog-blue '+(S.combined?"on":"")+'" disabled></button>'+
+       '<div class="subh">All Line, Combined Grid</div>'+
+       '<span class="csub">only one product, nothing to split</span></div>')+
+   (split && on.length>1
+     ? '<div class="ptab-bar"><div class="ptab-wrap"><div class="ptab-scroll">'+
+       on.map(p=>'<button class="ptab2 '+(p.id===secTab[k]?"on":"")+'" data-sctab="'+k+'|'+p.id+'">'+
+         '<span class="ptab-dot2 '+(bandIssues(secBands(k,p.id)).length?"bad":"ok")+'"></span>'+p.name+'</button>').join("")+
+       '</div></div></div>'+
+       '<div class="subh" style="margin-top:12px">'+cur.name+'</div>'
+     : "")+
+   payBtns+
+   '<div class="tw"><table class="tbl"><thead><tr>'+
+     '<th style="width:104px">From'+(D.axis==="rental"?" (Rs)":"")+'</th>'+
+     '<th style="width:200px">To</th>'+
+     '<th style="width:150px">'+D.vh+'</th>'+
+     '<th style="min-width:170px">Meaning</th><th style="width:38px"></th>'+
+   '</tr></thead><tbody>'+
+   g.bands.map((b,i)=>'<tr>'+
+     '<td><input class="inp" type="number" value="'+b.from+'" data-scf="'+k+'|'+i+'"></td>'+
+     '<td><div style="display:flex;align-items:center;gap:8px">'+
+       '<input class="inp" style="width:78px" type="number" value="'+(b.to===null?"":b.to)+'" data-sct="'+k+'|'+i+'" '+(b.to===null?"disabled":"")+' placeholder="end">'+
+       '<label class="rc-ab"><input type="checkbox" data-sca="'+k+'|'+i+'" '+(b.to===null?"checked":"")+'> and above</label>'+
+     '</div></td>'+
+     '<td><div style="display:flex;align-items:center;gap:5px">'+(unitRs?'<span class="csub">Rs</span>':"")+
+       '<input class="inp" style="width:88px" type="number" min="0" step="'+(unitRs?"1":"0.5")+'" value="'+b.val+'" data-scv="'+k+'|'+i+'">'+
+       (unitRs?"":'<span class="csub">x</span>')+'</div></td>'+
+     '<td><span class="csub">'+bandText(b)+" "+(D.axis==="rental"?"rental":"points")+", "+secValueMeaning(k,g,b,cur)+'</span></td>'+
+     '<td>'+(g.bands.length>1?'<button class="b-del" data-scd="'+k+'|'+i+'">'+I.trash+'</button>':"")+'</td>'+
+   '</tr>').join("")+'</tbody></table></div>'+
+   '<div class="rowbtw" style="margin-top:8px">'+
+     '<button class="btn b-sec b-sm" data-scadd="'+k+'"><span class="i-plus">'+I.plus+'</span>Add band</button>'+
+     '<div class="note">'+(g.bands[g.bands.length-1].to===null
+        ? "The last band is open ended, so this grid is closed."
+        : "Tick \u201cand above\u201d on the last band to close the grid.")+'</div>'+
+   '</div>'+
+   (v2?gridCapHTML(k,g,cur):"")+
+   '<div id="secalert-'+k+'">'+secAlertHTML(k)+'</div>'+
+  '</div>';
+ wireSection(k,g,split?cur:null);
+}
+function wireSection(k,g,cur){
+ const box=document.getElementById("sec-"+k+"-block");
+ /* a button must not pull focus out of the field being typed in. Without
+    this the blur relayouts the panel between mousedown and mouseup, the
+    button moves, and the click is lost. */
+ box.querySelectorAll("button").forEach(b=>b.onmousedown=ev=>ev.preventDefault());
+ const redraw=()=>{ gridTouched=true; renderSection(k); refresh(); };
+ box.querySelectorAll("[data-sctog]").forEach(e=>e.onclick=()=>{
+   const S=secs[e.dataset.sctog]; S.combined=!S.combined;
+   gridTouched=true; renderSection(k); refresh();
+   toast(S.combined?"One combined grid":"Each product has its own grid");
+ });
+ box.querySelectorAll("[data-sctab]").forEach(e=>e.onclick=()=>{
+   secTab[k]=e.dataset.sctab.split("|")[1]; renderSection(k);
+ });
+ box.querySelectorAll("[data-sty]").forEach(e=>e.onclick=()=>{
+   g.type=e.dataset.sty.split("|")[1]; redraw();
+ });
+ /* live edits update the model and the text around them, but leave the
+    markup alone so the caret stays where the person is typing */
+ const soft=(i)=>{
+   gridTouched=true;
+   const rows=box.querySelectorAll("tbody tr");
+   const cell=rows[i] && rows[i].querySelector("td:nth-child(4) .csub");
+   const b=g.bands[i];
+   if(cell) cell.textContent=bandText(b)+" "+(SECDEF[k].axis==="rental"?"rental":"points")+
+     ", "+secValueMeaning(k,g,b,cur);
+   const al=document.getElementById("secalert-"+k);
+   if(al) al.innerHTML=secAlertHTML(k);
+   refresh();
+ };
+ /* leaving a field never rebuilds the markup, otherwise the button being
+    clicked is destroyed under the pointer and the click is lost */
+ const settle=()=>{
+   const al=document.getElementById("secalert-"+k);
+   if(al) al.innerHTML=secAlertHTML(k);
+   /* the product table is only rebuilt when a row badge actually changes,
+      otherwise the page shifts under the pointer and swallows the next click */
+   const sig=products.filter(p=>p.on).map(p=>p.id+":"+(productGridIssue(p)||"")).join("|");
+   if(sig!==lastFlagSig){ lastFlagSig=sig; renderPoints(); }
+   refresh();
+ };
+ box.querySelectorAll("[data-scf]").forEach(e=>{
+   const i=+e.dataset.scf.split("|")[1];
+   e.oninput=()=>{ g.bands[i].from = e.value===""?0:parseFloat(e.value); soft(i); };
+   e.onblur=settle;
+ });
+ box.querySelectorAll("[data-sct]").forEach(e=>{
+   const i=+e.dataset.sct.split("|")[1];
+   e.oninput=()=>{
+     // an empty box while typing is not the same as "and above"
+     g.bands[i].to = e.value==="" ? null : parseFloat(e.value);
+     soft(i);
+   };
+   e.onblur=settle;
+ });
+ box.querySelectorAll("[data-scv]").forEach(e=>{
+   const i=+e.dataset.scv.split("|")[1];
+   e.oninput=()=>{ g.bands[i].val = parseFloat(e.value)||0; soft(i); };
+   e.onblur=settle;
+ });
+ box.querySelectorAll("[data-sca]").forEach(e=>e.onchange=()=>{
+   const i=+e.dataset.sca.split("|")[1];
+   if(e.checked){ g.bands[i].to=null; g.bands.length=i+1; }
+   else g.bands[i].to=g.bands[i].from+9;
+   redraw();
+ });
+ box.querySelectorAll("[data-scd]").forEach(e=>e.onclick=()=>{
+   g.bands.splice(+e.dataset.scd.split("|")[1],1); redraw();
+ });
+ const gc=box.querySelector("[data-gcap]");
+ if(gc) gc.onclick=()=>{ const cap=gridCapOf(g); cap.on=!cap.on; gridTouched=true; renderSection(k); refresh(); };
+ const gcv=box.querySelector("[data-gcapv]");
+ if(gcv) gcv.oninput=()=>{ gridCapOf(g).val=parseFloat(gcv.value)||0; gridTouched=true; refresh(); };
+ const add=box.querySelector("[data-scadd]");
+ if(add) add.onclick=()=>{
+   const last=g.bands[g.bands.length-1];
+   const from = last.to===null ? last.from+10 : last.to+1;
+   if(last.to===null) last.to=from-1;
+   g.bands.push({from:from,to:null,val:0}); redraw();
+ };
+}
+function renderGrid(){
+ ["rate","mult","rent"].forEach(renderSection);
+ const none=!secProducts("rate").length && !secProducts("mult").length && !secProducts("rent").length;
+ const em=document.getElementById("grid-empty");
+ if(em) em.innerHTML = none
+   ? '<div class="alert a-blue">'+I.info+'<span>Pick how each product is paid in section 2. A grid appears here for every rule you use.</span></div>'
+   : '';
+}
+function renderAmountGrids(){}
+function renderBasePreview(){}
+function renderProductGrids(){}
+/* plain words for one band of a product that sits on its own grid */
+function prodBandMeaning(r,pm,key){
+ if(!(r.pay>0)) return "no payout";
+ if(pm==="mult"){
+   const b=pbaseOf(key);
+   return b>0 ? ("Rs "+(b*r.pay)+" per sale, that is "+r.pay+" times the base of Rs "+b)
+              : (r.pay+" times its base, base not set yet");
+ }
+ return pm==="lump" ? ("flat Rs "+r.pay) : ("Rs "+r.pay+" on every sale");
+}
 function copyGridFrom(srcKey){
  if(!activeProd) return;
  pgrids[activeProd]=JSON.parse(JSON.stringify(gridOf(srcKey)));
@@ -5343,122 +6453,6 @@ function addProdBand(){
 }
 </script>
 <script>
-function renderProductGrids(){
- const box=document.getElementById("base-preview");
- const shared=document.getElementById("shared-grid");
- if(!box) return;
- if(gridMode!=="matrix"){ box.innerHTML=""; if(shared) shared.style.display=""; return; }
- if(shared) shared.style.display="none";       // each product carries its own ladder here
- const rows=matrixRows();
- if(!rows.length){box.innerHTML='<div class="alert a-blue">'+I.info+'<span>Select products first, then set a grid for each one.</span></div>';return;}
- if(!activeProd || !rows.some(r=>r.key===activeProd)) activeProd=rows[0].key;
- const done=rows.filter(r=>prodDone(r.key)).length;
- const cur=rows.find(r=>r.key===activeProd);
- const g=gridOf(activeProd);
- const issues=prodIssues(activeProd);
- const others=rows.filter(r=>r.key!==activeProd && pgrids[r.key] && prodDone(r.key));
- box.innerHTML=
-  '<div class="ptab-bar">'+
-    '<div class="ptab-wrap"><div class="ptab-scroll" id="ptab-scroll">'+
-      rows.map(r=>'<button class="ptab2 '+(r.key===activeProd?"on":"")+'" data-ptab="'+r.key+'">'+
-        '<span class="ptab-dot2 '+(prodDone(r.key)?"ok":"bad")+'"></span>'+r.label+'</button>').join("")+
-    '</div><span class="ptab-fade"></span></div>'+
-    '<div class="ptab-right">'+
-      '<span class="note" style="white-space:nowrap">'+done+' of '+rows.length+'</span>'+
-      '<div class="ptab-all" id="all-prod-wrap">'+
-        '<button class="ptab-allb" id="all-prod">All products '+I.down+'</button>'+
-        '<div class="ptab-menu">'+
-          '<div class="ptab-mh">Jump to a product</div>'+
-          rows.map(r=>'<button class="ptab-mi" data-jump="'+r.key+'">'+
-            '<span class="ptab-dot2 '+(prodDone(r.key)?"ok":"bad")+'"></span>'+
-            '<span style="flex:1">'+r.label+'</span>'+
-            (r.key===activeProd?'<span class="csub">viewing</span>':"")+'</button>').join("")+
-        '</div>'+
-      '</div>'+
-    '</div>'+
-  '</div>'+
-  '<div class="pgrid">'+
-   '<div class="rowbtw" style="margin-bottom:9px">'+
-     '<div><div class="subh">'+cur.label+'</div>'+
-     '<div class="note">Same rules as the earning grid. Bands run on total points.</div></div>'+
-     '<div style="display:flex;gap:7px;flex-wrap:wrap">'+
-       (others.length
-         ? '<select class="sel" style="width:auto;min-width:170px" id="copy-src"><option value="">Copy grid from...</option>'+
-           others.map(o=>'<option value="'+o.key+'">'+o.label+'</option>').join("")+'</select>' : "")+
-       '<button class="btn b-sec b-sm" id="apply-all">Use these bands for all</button>'+
-     '</div>'+
-   '</div>'+
-   '<div class="tw"><table class="tbl"><thead><tr>'+
-     '<th style="width:96px">From</th><th style="width:190px">To</th>'+
-     '<th style="width:140px">Amount (Rs)</th><th style="min-width:150px">Meaning</th><th style="width:38px"></th>'+
-   '</tr></thead><tbody>'+
-   g.map((r,i)=>'<tr>'+
-     '<td><input class="inp" type="number" value="'+r.from+'" data-pf="'+i+'"></td>'+
-     '<td><div style="display:flex;align-items:center;gap:8px">'+
-       '<input class="inp" style="width:76px" type="number" value="'+(r.to===null?"":r.to)+'" data-ptt="'+i+'" '+(r.to===null?"disabled":"")+' placeholder="end">'+
-       '<label class="rc-ab"><input type="checkbox" data-pa="'+i+'" '+(r.to===null?"checked":"")+'> and above</label>'+
-     '</div></td>'+
-     '<td><div style="display:flex;align-items:center;gap:5px"><span class="csub">Rs</span>'+
-       '<input class="inp" style="width:88px" type="number" min="0" value="'+r.pay+'" data-pp="'+i+'"></div></td>'+
-     '<td><span class="csub">'+bandText(r)+' points, '+(r.pay>0?("Rs "+r.pay+" on every sale"):"no payout")+'</span></td>'+
-     '<td>'+(g.length>1?'<button class="b-del" data-pd="'+i+'">'+I.trash+'</button>':"")+'</td>'+
-   '</tr>').join("")+'</tbody></table></div>'+
-   '<div class="rowbtw" style="margin-top:9px">'+
-     '<button class="btn b-sec b-sm" id="add-band">'+I.plus+' Add band</button>'+
-     '<div class="note">'+(g[g.length-1].to===null?"Last band is open ended, so this grid is closed.":"Tick and above on the last band to close it.")+'</div>'+
-   '</div>'+
-   (issues.length
-     ? '<div class="alert a-red" style="margin-top:9px">'+I.warn+'<div>'+issues.map(x=>'<div>'+x+'</div>').join("")+'</div></div>'
-     : '<div class="alert a-green" style="margin-top:9px">'+I.ok+'<span>'+cur.label+' is configured.</span></div>')+
-  '</div>'+ readOnlyTable();
- box.querySelectorAll("[data-ptab]").forEach(e=>e.onclick=()=>{activeProd=e.dataset.ptab;renderProductGrids();});
- box.querySelectorAll("[data-jump]").forEach(e=>e.onclick=ev=>{
-   ev.stopPropagation(); activeProd=e.dataset.jump; renderProductGrids();
- });
- const allBtn=box.querySelector("#all-prod");
- if(allBtn) allBtn.onclick=ev=>{
-   ev.stopPropagation();
-   box.querySelector("#all-prod-wrap").classList.toggle("open");
- };
- // keep the chosen tab in view when the rail has scrolled
- const act=box.querySelector(".ptab2.on");
- if(act && act.scrollIntoView) act.scrollIntoView({block:"nearest",inline:"nearest"});
- const upd=(sel,fn)=>box.querySelectorAll(sel).forEach(e=>e.oninput=()=>{fn(parseInt(e.dataset[Object.keys(e.dataset)[0]],10),e);gridTouched=true;renderProductGrids();refresh();});
- box.querySelectorAll("[data-pf]").forEach(e=>e.oninput=()=>{g[+e.dataset.pf].from=e.value===""?0:parseFloat(e.value);gridTouched=true;refresh();
-   const row=e.closest("tr"); if(row) row.querySelector("td:nth-child(4) .csub").textContent=bandText(g[+e.dataset.pf])+" points, "+(g[+e.dataset.pf].pay>0?("Rs "+g[+e.dataset.pf].pay+" on every sale"):"no payout");});
- box.querySelectorAll("[data-ptt]").forEach(e=>e.oninput=()=>{g[+e.dataset.ptt].to=e.value===""?null:parseFloat(e.value);gridTouched=true;refresh();
-   const row=e.closest("tr"); if(row) row.querySelector("td:nth-child(4) .csub").textContent=bandText(g[+e.dataset.ptt])+" points, "+(g[+e.dataset.ptt].pay>0?("Rs "+g[+e.dataset.ptt].pay+" on every sale"):"no payout");});
- box.querySelectorAll("[data-pp]").forEach(e=>e.oninput=()=>{g[+e.dataset.pp].pay=parseFloat(e.value)||0;gridTouched=true;refresh();
-   const row=e.closest("tr"); if(row) row.querySelector("td:nth-child(4) .csub").textContent=bandText(g[+e.dataset.pp])+" points, "+(g[+e.dataset.pp].pay>0?("Rs "+g[+e.dataset.pp].pay+" on every sale"):"no payout");});
- box.querySelectorAll("[data-pa]").forEach(e=>e.onchange=()=>{
-   const i=+e.dataset.pa;
-   if(e.checked){g[i].to=null;g.length=i+1;} else g[i].to=g[i].from+9;
-   gridTouched=true;renderProductGrids();refresh();
- });
- box.querySelectorAll("[data-pd]").forEach(e=>e.onclick=()=>{g.splice(+e.dataset.pd,1);gridTouched=true;renderProductGrids();refresh();});
- const add=box.querySelector("#add-band"); if(add) add.onclick=()=>addProdBand();
- const ap=box.querySelector("#apply-all"); if(ap) ap.onclick=()=>applyBandsToAll();
- const cs=box.querySelector("#copy-src"); if(cs) cs.onchange=()=>{ if(cs.value) copyGridFrom(cs.value); };
-}
-document.addEventListener("click",()=>{
- const w=document.getElementById("all-prod-wrap");
- if(w) w.classList.remove("open");
-});
-function readOnlyTable(){
- const rows=matrixRows();
- if(!rows.length) return "";
- return '<div class="subh" style="margin-top:16px">Check against your sheet</div>'+
-  '<div class="note" style="margin-bottom:6px">Read only. Edit a product by selecting it above.</div>'+
-  '<div class="tw"><table class="tbl"><thead><tr><th style="min-width:170px">Product</th>'+
-  '<th>Payout by band</th></tr></thead><tbody>'+
-  rows.map(r=>{
-    const g=pgrids[r.key]||[], paid=g.filter(x=>x.pay>0);
-    return '<tr><td><span class="cprod">'+r.label+'</span></td><td>'+
-      (paid.length? paid.map(x=>bandText(x)+": <b>Rs "+x.pay+"</b>").join(" &nbsp;&middot;&nbsp; ")
-                  : '<span class="csub">not configured</span>')+'</td></tr>';
-  }).join("")+'</tbody></table></div>';
-}
-function renderBasePreview(){ renderProductGrids(); }
 function renderGridAlerts(){
  const box=document.getElementById("grid-alerts");
  let html="";
@@ -5494,45 +6488,6 @@ function addAmountRow(pid){
 }
 </script>
 <script>
-function renderAmountGrids(){
- const list=amountProducts();
- document.getElementById("amount-grids").innerHTML=list.map(p=>{
-  const rows=amountGrids[p.id]||[];
-  const iss=amountGridIssues(p.id);
-  return '<div id="ag-'+p.id+'" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--mystic)">'+
-   '<div class="rowbtw"><div><div class="subh">'+p.name+' amount grid</div>'+
-   '<div class="note">'+p.name+' adds to the points total, but the payout comes from the plan amount.</div></div>'+
-   '<button class="btn b-sec b-sm" onclick="addAmountRow(\''+p.id+'\')"><span class="i-plus"></span>Add row</button></div>'+
-   (rows.length?'<div class="tw" style="margin-top:8px"><table class="tbl"><thead><tr>'+
-     '<th style="width:96px">From</th><th style="width:196px">To</th><th style="width:140px">'+(gridMode==="mult"?"Base amount (Rs)":"Amount paid (Rs)")+'</th>'+
-     '<th style="width:120px">Points added</th><th style="width:38px"></th></tr></thead><tbody>'+
-     rows.map((r,i)=>'<tr>'+
-       '<td><input class="inp" type="number" value="'+r.from+'" data-af="'+p.id+'|'+i+'"></td>'+
-       '<td><div style="display:flex;align-items:center;gap:8px">'+
-         '<input class="inp" style="width:76px" type="number" value="'+(r.to===null?"":r.to)+'" data-at="'+p.id+'|'+i+'" '+(r.to===null?"disabled":"")+' placeholder="end">'+
-         '<label style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--slate);white-space:nowrap;cursor:pointer">'+
-         '<input type="checkbox" data-aa="'+p.id+'|'+i+'" '+(r.to===null?"checked":"")+'> and above</label></div></td>'+
-       '<td><input class="inp" style="width:88px" type="number" value="'+r.pay+'" data-ap="'+p.id+'|'+i+'"></td>'+
-       '<td><input class="inp" style="width:66px" type="number" step="0.5" value="'+r.pts+'" data-ag="'+p.id+'|'+i+'"></td>'+
-       '<td>'+(rows.length>1?'<button class="b-del" data-ad="'+p.id+'|'+i+'">'+I.trash+'</button>':"")+'</td></tr>').join("")+
-     '</tbody></table></div>'
-   :'<div class="alert a-red" style="margin-top:8px">'+I.warn+'<span>No rows yet. Add the first amount band.</span></div>')+
-   (rows.length&&iss.length?'<div class="alert a-red" style="margin-top:8px">'+I.warn+'<div>'+iss.map(x=>'<div>'+x+'</div>').join("")+'</div></div>':"")+
-   (rows.length&&!iss.length?'<div class="alert a-green" style="margin-top:8px">'+I.ok+'<span>'+p.name+' amount grid is complete.</span></div>':"")+
-  '</div>';}).join("");
- const grab=a=>{const s=a.split("|");return [s[0],+s[1]];};
- document.querySelectorAll("[data-af]").forEach(e=>e.oninput=()=>{const g=grab(e.dataset.af);amountGrids[g[0]][g[1]].from=e.value===""?0:parseFloat(e.value);refresh();});
- document.querySelectorAll("[data-at]").forEach(e=>e.oninput=()=>{const g=grab(e.dataset.at);amountGrids[g[0]][g[1]].to=e.value===""?null:parseFloat(e.value);refresh();});
- document.querySelectorAll("[data-ap]").forEach(e=>e.oninput=()=>{const g=grab(e.dataset.ap);amountGrids[g[0]][g[1]].pay=parseFloat(e.value)||0;renderAmountGrids();refresh();});
- document.querySelectorAll("[data-ag]").forEach(e=>e.oninput=()=>{const g=grab(e.dataset.ag);amountGrids[g[0]][g[1]].pts=parseFloat(e.value)||0;refresh();});
- document.querySelectorAll("[data-aa]").forEach(e=>e.onchange=()=>{
-   const g=grab(e.dataset.aa);
-   if(e.checked){amountGrids[g[0]][g[1]].to=null;amountGrids[g[0]].length=g[1]+1;}
-   else amountGrids[g[0]][g[1]].to=amountGrids[g[0]][g[1]].from+99;
-   syncAmount(g[0]);renderAmountGrids();refresh();
- });
- document.querySelectorAll("[data-ad]").forEach(e=>e.onclick=()=>{const g=grab(e.dataset.ad);amountGrids[g[0]].splice(g[1],1);syncAmount(g[0]);renderAmountGrids();refresh();});
-}
 function decayCfgFor(pid){
  if(!decayCfg[pid]) decayCfg[pid]={val:-1,window:"4M"};
  return decayCfg[pid];
@@ -5917,7 +6872,7 @@ function allConditions(){}
 <script>
 function renderNav(){
  let html="";
- SECTIONS.forEach(sec=>{
+ SECTIONS.filter(sec=>v2SectionVisible(sec.k)).forEach(sec=>{
   const st=sectionState(sec.k);
   const dot=st.s==="ok"?'<div class="nv-dot ok">'+I.check+'</div>'
            :st.s==="bad"?'<div class="nv-dot bad">'+I.warn+'</div>'
@@ -5925,12 +6880,14 @@ function renderNav(){
   html+='<div class="nv-i" data-j="'+sec.k+'">'+dot+'<div class="nv-tx"><div class="nv-l">'+sec.l+'</div>'+
         (st.m?'<div class="nv-r'+(st.s==="bad"?" bad":"")+'">'+st.m+'</div>':"")+'</div></div>';
   if(sec.k==="grid"){
-    amountProducts().forEach(p=>{
-      const iss=amountGridIssues(p.id);
+    // one line per live grid section, so the rail matches what is on screen
+    ["rate","mult","rent"].forEach(x=>{
+      if(!secProducts(x).length) return;
+      const iss=secIssues(x);
       const d=iss.length?'<div class="nv-dot bad">'+I.warn+'</div>':'<div class="nv-dot ok">'+I.check+'</div>';
-      html+='<div class="nv-i sub" data-j="grid" data-sub="ag-'+p.id+'">'+d+'<div class="nv-tx">'+
-            '<div class="nv-l">'+p.name+' amount grid</div>'+
-            (iss.length?'<div class="nv-r">'+iss[0]+'</div>':"")+'</div></div>';
+      html+='<div class="nv-i sub" data-j="grid" data-sub="sec-'+x+'">'+d+'<div class="nv-tx">'+
+            '<div class="nv-l">'+SECDEF[x].title+'</div>'+
+            (iss.length?'<div class="nv-r bad">'+iss[0]+'</div>':"")+'</div></div>';
     });
   }
  });
@@ -5945,21 +6902,27 @@ function summaryLines(){
  L.push(counts.length
   ? "A person's monthly total is built from <b>"+counts.join(", ")+"</b>."
   : "No product adds to the monthly points total yet, so nobody can reach a slab.");
- const paying=slabs.filter(s=>s.val>0);
- if(paying.length){
-   const f=paying[0], l=slabs[slabs.length-1];
-   if(gridMode==="matrix"){
-     L.push("Payment starts at <b>"+f.from+" points</b>. Each product carries its own rate in every slab, set in the rate matrix.");
-   } else
-   L.push(gridMode==="mult"
-     ? "Payment starts at <b>"+f.from+" points</b>. The slab decides the multiplier, and the top slab pays <b>"+l.val+" times</b> each product's base amount."
-     : "Payment starts at <b>"+f.from+" points</b> and the top slab pays <b>Rs "+l.val+"</b>"+(gridMode==="per"?" for every sale":" as a lump sum")+".");
- } else L.push("No slab pays anything yet, so this scheme would pay nobody.");
  if(slabs[0].from>0) L.push("Anyone finishing below <b>"+slabs[0].from+" points</b> earns nothing at all.");
- const mult=on.filter(p=>p.rule==="multiple");
- if(mult.length) L.push(mult.map(p=>"<b>"+p.name+"</b> pays "+p.val+" times the slab rate").join(", ")+". "+(mult.every(p=>!p.counts)?"These do not push a person higher up the grid.":""));
+ ["rate","mult","rent"].forEach(k=>{
+   const on=secProducts(k); if(!on.length) return;
+   const S=secs[k], axis=SECDEF[k].axis;
+   if(S.combined){
+     const top=S.bands.reduce((a,b)=>Math.max(a,b.val),0);
+     L.push(on.map(p=>"<b>"+p.name+"</b>").join(", ")+
+       (k==="mult"
+         ? " pay their own base times the band multiplier, up to <b>"+top+" times</b>."
+         : " pay from the "+axis+" bands, up to <b>Rs "+top+"</b>"+
+           (S.type==="lump"?" as a lump sum":" for every sale")+"."));
+   } else {
+     on.forEach(p=>{
+       const g=gridFor(k,p.id), top=g.bands.reduce((a,b)=>Math.max(a,b.val),0);
+       L.push("<b>"+p.name+"</b> "+(k==="mult"
+         ? ("pays Rs "+(p.base||0)+" base, up to <b>"+top+" times</b>.")
+         : ("pays up to <b>Rs "+top+"</b>"+(g.type==="lump"?" as a lump sum":" for every sale")+".")));
+     });
+   }
+ });
  const amt=amountProducts();
- if(amt.length) L.push(amt.map(p=>"<b>"+p.name+"</b>").join(", ")+" pays from its own amount grid instead of the slab rate.");
  const fx=on.filter(p=>p.rule==="fixed");
  if(fx.length) L.push(fx.map(p=>"<b>"+p.name+"</b> at Rs "+p.val).join(", ")+", paid the same regardless of slab.");
  if(decayReasons.length){
@@ -5982,7 +6945,7 @@ function renderSummary(){
  document.getElementById("summary").innerHTML=summaryLines().map((t,i)=>'<div class="sum-line"><div class="n">'+(i+1)+'</div><div>'+t+'</div></div>').join("");
 }
 function refresh(){
- SECTIONS.forEach(s=>{
+ SECTIONS.filter(s=>v2SectionVisible(s.k)).forEach(s=>{
    const st=sectionState(s.k), el=document.getElementById("sec-"+s.k),
          lab=document.getElementById("st-"+s.k), pill=document.getElementById("ss-"+s.k);
    if(lab){lab.innerHTML=st.m;lab.classList.toggle("bad",st.s==="bad");}
@@ -6000,11 +6963,43 @@ function refresh(){
 function snapshotScheme(){
  return JSON.parse(JSON.stringify({
    products:products.map(p=>({id:p.id,on:p.on,pts:p.pts,counts:p.counts,rule:p.rule,val:p.val,base:p.base})),
-   amountGrids:amountGrids, gridMode:gridMode, slabs:slabs, lowRangeConsent:lowRangeConsent,
+   amountGrids:amountGrids, slabs:slabs, lowRangeConsent:lowRangeConsent,
    gridTouched:gridTouched, caps:caps, applied:applied, rates:rates, pgrids:pgrids, pgOwn:pgOwn,
+   secs:secs,
    decayProducts:decayProducts, decayReasons:decayReasons,
    decayCfg:decayCfg, decayFlags:decayFlags, decaySameAsProducts:decaySameAsProducts
  }));
+}
+/* Older schemes stored one global grid mode with the values sitting on the
+   slabs. The grid now belongs to the payment rule, so map the old shape onto
+   the new sections. Anything already saved in the new shape is left alone. */
+function migrateOldGrid(c){
+ const old=(c.slabs||[]).map(x=>({from:x.from,to:x.to,val:x.val||0}));
+ const gm=c.gridMode;
+ if(gm==="mult" || (c.secMult && Object.keys(c.secMult.vals||{}).length)){
+   products.forEach(p=>{ if(p.on && p.rule==="slab") p.rule="multiple"; });
+   const v=(c.secMult||{}).vals||{};
+   secs.mult={combined:true,type:"per",prod:{},
+     bands: old.length?old.map((b,i)=>({from:b.from,to:b.to,
+       val: v[(c.slabs[i]||{}).sid]!==undefined ? v[(c.slabs[i]||{}).sid] : b.val})):newBands()};
+ } else if(gm==="per"||gm==="lump"){
+   secs.rate={combined:true,type:gm,prod:{},bands:old.length?old:newBands()};
+ } else if(gm==="matrix"){
+   secs.rate={combined:false,type:"per",bands:newBands(),prod:{}};
+   Object.keys(c.pgrids||{}).forEach(pid=>{
+     secs.rate.prod[pid]={type:"per",
+       bands:(c.pgrids[pid]||[]).map(b=>({from:b.from,to:b.to,val:b.pay||0}))};
+   });
+ }
+ // rental grids always lived per product
+ const ag=c.amountGrids||{};
+ if(Object.keys(ag).length){
+   secs.rent={combined:false,type:"per",bands:newBands(),prod:{}};
+   Object.keys(ag).forEach(pid=>{
+     secs.rent.prod[pid]={type:"per",
+       bands:(ag[pid]||[]).map(b=>({from:b.from,to:b.to,val:b.pay||0}))};
+   });
+ }
 }
 function restoreScheme(c){
  c=JSON.parse(JSON.stringify(c));
@@ -6012,11 +7007,19 @@ function restoreScheme(c){
    const saved=c.products.find(x=>x.id===p.id);
    if(saved) Object.assign(p,saved); else {p.on=false;}
  });
- amountGrids=c.amountGrids||{}; gridMode=c.gridMode||"per"; slabs=c.slabs||[{from:0,to:null,val:0}];
+ amountGrids=c.amountGrids||{}; slabs=c.slabs||[{from:0,to:null,sid:"s0"}];
  lowRangeConsent=!!c.lowRangeConsent; gridTouched=!!c.gridTouched; caps=c.caps||caps; applied=c.applied||[]; rates=c.rates||{}; pgrids=c.pgrids||{}; pgOwn=c.pgOwn||{};
+ slabs.forEach(sl=>{ if(!sl.sid) sl.sid="s"+(++sidSeq); });
+ secs={rate:newSec("rate"), mult:newSec("mult"), rent:newSec("rent")}; secTab={};
+ if(c.secs) ["rate","mult","rent"].forEach(k=>{ if(c.secs[k]) secs[k]=c.secs[k]; });
+ ["rate","mult","rent"].forEach(k=>{
+   const S=secs[k];
+   if(!S.bands||!S.bands.length) S.bands=newBands();
+   if(!S.prod) S.prod={}; if(!S.type) S.type="per";
+ });
+ if(!c.secs) migrateOldGrid(c);
  decayProducts=c.decayProducts||[]; decayReasons=c.decayReasons||[];
  decayCfg=c.decayCfg||{}; decayFlags=c.decayFlags||{}; decaySameAsProducts=!!c.decaySameAsProducts;
- document.querySelectorAll("#grid-mode button").forEach(x=>x.classList.toggle("active",x.dataset.m===gridMode));
  renderProducts();renderPoints();renderGrid();renderAmountGrids();renderCaps();renderDecay();renderConditions();refresh();
 }
 function publish(){
@@ -6026,9 +7029,19 @@ function publish(){
    return st==="bad" || (st==="idle" && required.indexOf(s.k)>-1);
  });
  if(stop.length){toast("Finish "+stop[0].l+" before publishing");jump(stop[0].k);return;}
- const cfg=snapshotScheme();
+ const existing = window._editingId ? SCHEMES.find(x=>x.id===window._editingId) : null;
  const nameEl=document.getElementById("scheme-name-input");
- const schemeName=(nameEl && nameEl.value.trim()) || "Airtel Friends - D2C";
+ const initial = existing ? existing.name : ((nameEl && nameEl.value.trim()) || "");
+ openNameModal({
+   title:"Publish scheme",
+   sub:"Give this scheme a name to publish it. The name must be unique.",
+   label:"Scheme name", placeholder:"e.g. Airtel Friends - D2C", initial:initial, confirmText:"Publish",
+   validate:(name)=> nameExistsInLive(name, existing?existing.id:null) ? "A live scheme already uses this name. Please pick another." : null,
+   onConfirm:(name)=>{ if(nameEl) nameEl.value=name; publishPointsConfirmed(name); }
+ });
+}
+function publishPointsConfirmed(schemeName){
+ const cfg=snapshotScheme();
  const existing = window._editingId ? SCHEMES.find(x=>x.id===window._editingId) : null;
  if(existing){
    existing.config=cfg;
@@ -6067,15 +7080,50 @@ renderProducts();renderPoints();renderGrid();renderAmountGrids();renderCaps();re
 applyAcc();refresh();
 document.querySelectorAll("[data-tog]").forEach(e=>e.onclick=()=>tog(e.dataset.tog));
 document.querySelectorAll(".chev").forEach(e=>e.innerHTML=I.down);
+/* the progress rail slides in only when it is wanted, so the form keeps the
+   full width of the screen */
+(function railPanel(){
+ const tab=document.createElement("div");
+ tab.id="rail-tab";
+ tab.innerHTML='<span class="dot" id="rail-dot"></span><span>Progress</span>';
+ const scrim=document.createElement("div"); scrim.id="rail-scrim";
+ document.body.appendChild(scrim); document.body.appendChild(tab);
+ const rails=()=>Array.from(document.querySelectorAll(".psx .col-side"));
+ function shut(){ rails().forEach(r=>r.classList.remove("open")); scrim.classList.remove("open"); }
+ function open(){
+   rails().forEach(r=>{ if(r.offsetParent!==null || r.closest("[style*='display: block']")) r.classList.add("open"); });
+   if(!rails().some(r=>r.classList.contains("open"))) rails().forEach(r=>r.classList.add("open"));
+   scrim.classList.add("open");
+ }
+ tab.onclick=()=>{ rails().some(r=>r.classList.contains("open")) ? shut() : open(); };
+ scrim.onclick=shut;
+ document.addEventListener("keydown",e=>{ if(e.key==="Escape") shut(); });
+ rails().forEach(r=>{
+   if(r.querySelector(".rail-close")) return;
+   const c=document.createElement("div"); c.className="rail-close";
+   c.innerHTML='<button title="Close">\u2715</button>';
+   c.querySelector("button").onclick=shut;
+   r.insertBefore(c,r.firstChild);
+ });
+ /* the tab only shows on a scheme screen, and carries a red dot when
+    something in the scheme needs attention */
+ window.railSync=function(){
+   const live=document.querySelector(".psx");
+   const on=!!live && live.offsetParent!==null;
+   tab.style.display=on?"flex":"none";
+   if(!on){ shut(); return; }
+   const bad=!!live.querySelector(".nv-r.bad, .nv-i .bad");
+   const dot=document.getElementById("rail-dot");
+   if(dot) dot.className="dot "+(bad?"bad":"ok");
+ };
+ setInterval(window.railSync,500);
+ window.railSync();
+})();
+document.addEventListener("click",()=>{ if(v2&&pickOpen){ pickOpen=false; applyV2Layout(); } });
 document.querySelectorAll(".i-plus").forEach(e=>e.innerHTML=I.plus);
 document.querySelectorAll(".i-left").forEach(e=>e.innerHTML=I.left);
 document.querySelectorAll(".si").forEach(e=>e.innerHTML=I.search);
 document.querySelectorAll(".si2").forEach(e=>e.innerHTML=I.info);
-document.querySelectorAll("#grid-mode button").forEach(b=>b.onclick=()=>{
- gridMode=b.dataset.m;
- document.querySelectorAll("#grid-mode button").forEach(x=>x.classList.toggle("active",x===b));
- renderGrid();refresh();
-});
 </script>
 <script>
 /* ============================================================================
@@ -6096,6 +7144,25 @@ let tmbStaticValue = null;
 let tmbUploadFileName = null;
 let tmbDefaultTarget = null;
 let tmbBands = [ {from:0,to:100,pay:100} ]; // ascending, 0 to 100 percent achieved, one full-range row by default
+// Per-product stores, used only when "All Line, Combined Target" is OFF and more
+// than one product is picked. Each product then carries its own no-past-data
+// target, its own payout slab, and (in static mode) its own static target.
+let tmbDefaultByProduct = {};   // productId -> value | null
+let tmbBandsByProduct = {};     // productId -> bands array
+let tmbStaticByProduct = {};    // productId -> value | null
+// True when the admin has turned the combined target off with 2+ products, so
+// every product is configured on its own.
+function tmbIsDifferent(){ return tmbSelected.length > 1 && tmbCombineChoice === "different"; }
+// The payout slab currently being edited: the shared one, or the active product's
+// own slab in per-product mode.
+function tmbActiveBands(){
+  if(tmbIsDifferent()){
+    const pid = (tmbActiveTab && tmbSelected.includes(tmbActiveTab)) ? tmbActiveTab : tmbSelected[0];
+    if(!tmbBandsByProduct[pid]) tmbBandsByProduct[pid] = [{from:0,to:100,pay:100}];
+    return tmbBandsByProduct[pid];
+  }
+  return tmbBands;
+}
 
 function tmbToggle(id){ const e=document.getElementById(id); if(e) e.classList.toggle("open"); }
 function tmbHash(str){ let h=0; for(let i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))>>>0; } return h; }
@@ -6187,6 +7254,15 @@ function tmbRenderProducts(){
 function tmbSyncRows(){
   Object.keys(tmbRows).forEach(id=>{ if(!tmbSelected.includes(id)) delete tmbRows[id]; });
   tmbSelected.forEach(id=>{ if(!tmbRows[id]) tmbRows[id]={months:[],override:null,bonus:null}; });
+  // Keep the per-product stores in step with the selection.
+  [tmbDefaultByProduct, tmbBandsByProduct, tmbStaticByProduct].forEach(store=>{
+    Object.keys(store).forEach(id=>{ if(!tmbSelected.includes(id)) delete store[id]; });
+  });
+  tmbSelected.forEach(id=>{
+    if(tmbDefaultByProduct[id]===undefined) tmbDefaultByProduct[id]=null;
+    if(tmbStaticByProduct[id]===undefined) tmbStaticByProduct[id]=null;
+    if(!tmbBandsByProduct[id]) tmbBandsByProduct[id]=[{from:0,to:100,pay:100}];
+  });
   if(tmbSelected.length<=1) tmbCombineChoice=null;
   else if(tmbCombineChoice===null) tmbCombineChoice="combined";
   if(!tmbSelected.includes(tmbActiveTab)) tmbActiveTab=null;
@@ -6273,8 +7349,8 @@ function tmbRenderPerfBody(){
   }
   wrap.innerHTML = html;
   const cToggle=document.getElementById("tmb-combine-toggle");
-  if(cToggle) cToggle.onclick=()=>{ tmbCombineChoice = (tmbCombineChoice==="different") ? "combined" : "different"; tmbRenderPerfBody(); tmbRenderSummary(); tmbRefreshStatus(); };
-  wrap.querySelectorAll("[data-ptab]").forEach(e=>e.onclick=()=>{ tmbActiveTab=e.dataset.ptab; tmbRenderPerfBody(); });
+  if(cToggle) cToggle.onclick=()=>{ tmbCombineChoice = (tmbCombineChoice==="different") ? "combined" : "different"; tmbRenderPerfBody(); tmbRenderBands(); tmbRenderSummary(); tmbRefreshStatus(); };
+  wrap.querySelectorAll("[data-ptab]").forEach(e=>e.onclick=()=>{ tmbActiveTab=e.dataset.ptab; tmbRenderPerfBody(); tmbRenderBands(); });
   wrap.querySelectorAll("[data-trow]").forEach(rowEl=>{
     const id=rowEl.dataset.trow;
     rowEl.querySelectorAll("[data-tm]").forEach(e=>e.onclick=()=>{
@@ -6291,6 +7367,35 @@ function tmbRenderPerfBody(){
   });
   const bo=document.getElementById("tmb-combined-bonus");
   if(bo) bo.oninput=()=>{ tmbCombined.bonus = bo.value===""?null:Number(bo.value); tmbRenderSummary(); tmbRefreshStatus(); };
+  tmbRenderDefaultBox();
+}
+// The "Target for anyone with no past data" box. One shared value in combined or
+// single-product mode; the active product's own value in per-product mode.
+function tmbRenderDefaultBox(){
+  const inner=document.getElementById("tmb-default-inner");
+  if(!inner) return;
+  if(tmbIsDifferent()){
+    const pid=(tmbActiveTab && tmbSelected.includes(tmbActiveTab)) ? tmbActiveTab : tmbSelected[0];
+    const filled=tmbSelected.filter(id=>tmbDefaultByProduct[id]!=null).length;
+    const val=tmbDefaultByProduct[pid];
+    inner.innerHTML='<div style="background:var(--zumthor);border:1px solid #dbeafe;border-radius:10px;padding:12px">'+
+      '<div class="rowbtw" style="align-items:center"><div class="subh" style="margin:0;color:#1e3a8a">Target for anyone with no past data</div>'+
+      '<span class="note">'+filled+' of '+tmbSelected.length+' products set</span></div>'+
+      '<div class="note" style="margin:6px 0 8px">Set this for <b>'+tmbProdName(pid)+'</b>, then switch products with the tabs above. Mandatory for every product.</div>'+
+      '<input class="inp" style="max-width:160px" type="number" min="0" id="tmb-default-target" value="'+(val==null?"":val)+'" placeholder="e.g. 30">'+
+      (val==null?'<div class="alert a-amber" style="margin-top:8px">'+I.warn+'<span>'+tmbProdName(pid)+' still needs a no past data target.</span></div>':'')+
+    '</div>';
+    const el=document.getElementById("tmb-default-target");
+    if(el) el.oninput=()=>{ tmbDefaultByProduct[pid]= el.value===""?null:Number(el.value); tmbRenderDefaultBox(); tmbRenderSummary(); tmbRefreshStatus(); };
+  } else {
+    inner.innerHTML='<div style="background:var(--zumthor);border:1px solid #dbeafe;border-radius:10px;padding:12px">'+
+      '<div class="subh" style="margin-bottom:4px;color:#1e3a8a">Target for anyone with no past data</div>'+
+      '<div class="note" style="margin-bottom:8px">Some XFEs will not have enough sales history for the months you picked, for example someone who just joined. Whenever that happens, this number becomes their target instead, so nobody is left out. Mandatory.</div>'+
+      '<input class="inp" style="max-width:160px" type="number" min="0" id="tmb-default-target" value="'+(tmbDefaultTarget==null?"":tmbDefaultTarget)+'" placeholder="e.g. 30">'+
+    '</div>';
+    const el=document.getElementById("tmb-default-target");
+    if(el) el.oninput=()=>{ tmbDefaultTarget= el.value===""?null:Number(el.value); tmbRenderSummary(); tmbRefreshStatus(); };
+  }
 }
 
 /* ---------------- Static panel ---------------- */
@@ -6310,6 +7415,54 @@ function tmbAudienceRecap(){
 function tmbRenderStatic(){
   const rec=document.getElementById("tmb-static-recap");
   if(rec) rec.textContent = tmbAudienceRecap();
+  tmbRenderStaticBody();
+}
+function tmbStaticSingleHtml(){
+  return '<div class="rowbtw" style="align-items:center;max-width:260px"><label class="mdl-l" style="margin:0">Target for every user</label></div>'+
+    '<input class="inp" style="max-width:160px" type="number" min="0" id="tmb-static-value" value="'+(tmbStaticValue==null?"":tmbStaticValue)+'" placeholder="e.g. 30">';
+}
+function tmbStaticTabsHtml(){
+  if(!tmbActiveTab || !tmbSelected.includes(tmbActiveTab)) tmbActiveTab=tmbSelected[0];
+  const doneCount=tmbSelected.filter(id=>tmbStaticByProduct[id]>0).length;
+  const pid=tmbActiveTab;
+  const val=tmbStaticByProduct[pid];
+  return '<div class="ptab-bar">'+
+      '<div class="ptab-wrap"><div class="ptab-scroll">'+
+        tmbSelected.map(id=>'<button class="ptab2 '+(id===tmbActiveTab?"on":"")+'" data-sptab="'+id+'">'+
+          '<span class="ptab-dot2 '+(tmbStaticByProduct[id]>0?"ok":"bad")+'"></span>'+tmbProdName(id)+'</button>').join("")+
+      '</div><span class="ptab-fade"></span></div>'+
+      '<div class="ptab-right"><span class="note" style="white-space:nowrap">'+doneCount+' of '+tmbSelected.length+' set</span></div>'+
+    '</div>'+
+    '<div class="pgrid"><div class="rowbtw" style="align-items:center;max-width:320px"><label class="mdl-l" style="margin:0">Target for <b>'+tmbProdName(pid)+'</b></label></div>'+
+    '<input class="inp" style="max-width:160px" type="number" min="0" id="tmb-static-value" value="'+(val==null?"":val)+'" placeholder="e.g. 30">'+
+    (val==null || !(val>0) ? '<div class="alert a-amber" style="margin-top:8px">'+I.warn+'<span>'+tmbProdName(pid)+' still needs a target value.</span></div>':'')+
+    '</div>';
+}
+function tmbRenderStaticBody(){
+  const box=document.getElementById("tmb-static-body");
+  if(!box) return;
+  let html="";
+  if(tmbSelected.length>1){
+    const combinedOn = tmbCombineChoice!=="different";
+    html += '<div class="note">More than one product picked. Decide if this is one combined static target, or a separate target for each product.</div>'+
+      '<div style="display:flex;align-items:center;gap:10px;padding:10px 0">'+
+        '<button type="button" class="tog tog-blue '+(combinedOn?"on":"")+'" id="tmb-static-combine-toggle"></button>'+
+        '<div class="subh">All Line, Combined Target</div>'+
+      '</div><div class="hrline"></div>';
+  }
+  html += tmbIsDifferent() ? tmbStaticTabsHtml() : tmbStaticSingleHtml();
+  box.innerHTML=html;
+  const ct=document.getElementById("tmb-static-combine-toggle");
+  if(ct) ct.onclick=()=>{ tmbCombineChoice=(tmbCombineChoice==="different")?"combined":"different"; tmbRenderStaticBody(); tmbRenderSummary(); tmbRefreshStatus(); };
+  box.querySelectorAll("[data-sptab]").forEach(e=>e.onclick=()=>{ tmbActiveTab=e.dataset.sptab; tmbRenderStaticBody(); });
+  const sv=document.getElementById("tmb-static-value");
+  if(sv) sv.oninput=()=>{
+    const v = sv.value===""?null:Number(sv.value);
+    if(tmbIsDifferent()){ const pid=tmbActiveTab||tmbSelected[0]; tmbStaticByProduct[pid]=v; }
+    else tmbStaticValue=v;
+    tmbRenderSummary(); tmbRefreshStatus();
+    if(tmbIsDifferent()) tmbRenderStaticBody();
+  };
 }
 
 /* ---------------- Mode / payout switches ---------------- */
@@ -6326,22 +7479,43 @@ function tmbSetMode(mode){
   if(payoutNav) payoutNav.style.display = mode==="upload" ? "none" : "";
   if(mode==="static") tmbRenderStatic();
   if(mode==="perf") tmbRenderPerfBody();
+  if(mode!=="upload") tmbRenderBands();
   tmbRenderSummary(); tmbRefreshStatus();
 }
-function tmbBandIssues(){
+function tmbBandIssuesFor(bands){
   const errs=[];
-  tmbBands.forEach((b,i)=>{
+  (bands||[]).forEach((b,i)=>{
     if(b.from<0||b.from>100) errs.push("Row "+(i+1)+": achieved from must be between 0 and 100.");
     if(b.to<0||b.to>100) errs.push("Row "+(i+1)+": achieved to must be between 0 and 100.");
     if(b.to<b.from) errs.push("Row "+(i+1)+": achieved to cannot be lower than achieved from.");
     if(b.pay<0||b.pay>100) errs.push("Row "+(i+1)+": bonus paid must be between 0 and 100.");
   });
-  for(let i=1;i<tmbBands.length;i++){
-    if(tmbBands[i].from!==tmbBands[i-1].to+1) errs.push("Row "+i+" and row "+(i+1)+" must run back to back, no gap and no overlap.");
+  for(let i=1;i<bands.length;i++){
+    if(bands[i].from!==bands[i-1].to+1) errs.push("Row "+i+" and row "+(i+1)+" must run back to back, no gap and no overlap.");
   }
-  if(tmbBands.length && tmbBands[0].from!==0) errs.push("The first row should start at 0, so every achievement level from the bottom is covered.");
-  if(tmbBands.length && tmbBands[tmbBands.length-1].to!==100) errs.push("The last row should end at 100, so every achievement level up to full target is covered.");
+  if(bands.length && bands[0].from!==0) errs.push("The first row should start at 0, so every achievement level from the bottom is covered.");
+  if(bands.length && bands[bands.length-1].to!==100) errs.push("The last row should end at 100, so every achievement level up to full target is covered.");
   return errs;
+}
+function tmbBandIssues(){ return tmbBandIssuesFor(tmbActiveBands()); }
+function tmbAnyBandIssues(){
+  if(tmbMode==="upload") return false;
+  if(tmbIsDifferent()) return tmbSelected.some(pid=>tmbBandIssuesFor(tmbBandsByProduct[pid]||[]).length>0);
+  return tmbBandIssuesFor(tmbBands).length>0;
+}
+function tmbRenderPayoutTabs(){
+  const box=document.getElementById("tmb-payout-tabs");
+  if(!box) return;
+  if(!tmbIsDifferent()){ box.innerHTML=""; return; }
+  if(!tmbActiveTab || !tmbSelected.includes(tmbActiveTab)) tmbActiveTab=tmbSelected[0];
+  const doneCount=tmbSelected.filter(id=>tmbBandIssuesFor(tmbBandsByProduct[id]||[]).length===0).length;
+  box.innerHTML='<div class="note" style="margin-bottom:6px">Combined target is off, so each product has its own payout slab. Pick a product, then set its slab below.</div>'+
+    '<div class="ptab-bar"><div class="ptab-wrap"><div class="ptab-scroll">'+
+      tmbSelected.map(id=>'<button class="ptab2 '+(id===tmbActiveTab?"on":"")+'" data-bptab="'+id+'">'+
+        '<span class="ptab-dot2 '+(tmbBandIssuesFor(tmbBandsByProduct[id]||[]).length===0?"ok":"bad")+'"></span>'+tmbProdName(id)+'</button>').join("")+
+    '</div><span class="ptab-fade"></span></div>'+
+    '<div class="ptab-right"><span class="note" style="white-space:nowrap">'+doneCount+' of '+tmbSelected.length+' valid</span></div></div>';
+  box.querySelectorAll("[data-bptab]").forEach(e=>e.onclick=()=>{ tmbActiveTab=e.dataset.bptab; tmbRenderBands(); if(tmbMode==="perf") tmbRenderPerfBody(); });
 }
 function tmbRenderBandAlerts(){
   const box=document.getElementById("tmb-band-alerts");
@@ -6351,31 +7525,38 @@ function tmbRenderBandAlerts(){
     ? '<div class="alert a-red" style="margin-top:8px">'+I.warn+'<div>'+errs.map(e=>'<div>'+e+'</div>').join("")+'</div></div>'
     : '';
   const badge=document.getElementById("tmb-ss-payout");
-  if(badge){ badge.textContent = errs.length ? "Needs fixing" : tmbBands.length+" band"+(tmbBands.length===1?"":"s"); badge.className="sstate "+(errs.length?"bad":"ok"); }
+  if(badge){
+    const anyBad=tmbAnyBandIssues();
+    badge.textContent = anyBad ? "Needs fixing" : (tmbIsDifferent()? tmbSelected.length+" products" : tmbActiveBands().length+" band"+(tmbActiveBands().length===1?"":"s"));
+    badge.className="sstate "+(anyBad?"bad":"ok");
+  }
   if(typeof tmbRenderNav==="function") tmbRenderNav();
 }
 function tmbRenderBands(){
+  tmbRenderPayoutTabs();
   const tb=document.getElementById("tmb-band-rows");
   if(!tb) return;
-  tb.innerHTML = tmbBands.map((b,i)=>
+  const bands=tmbActiveBands();
+  tb.innerHTML = bands.map((b,i)=>
     '<tr><td><input class="inp" type="number" min="0" max="100" value="'+b.from+'" data-bf="'+i+'"></td>'+
     '<td><input class="inp" type="number" min="0" max="100" value="'+b.to+'" data-bt="'+i+'"></td>'+
     '<td><input class="inp" type="number" min="0" max="100" value="'+b.pay+'" data-bp="'+i+'"></td>'+
-    '<td>'+(tmbBands.length>1?'<button class="b-del" data-brm="'+i+'">'+I.trash+'</button>':'')+'</td></tr>'
+    '<td>'+(bands.length>1?'<button class="b-del" data-brm="'+i+'">'+I.trash+'</button>':'')+'</td></tr>'
   ).join("");
-  tb.querySelectorAll("[data-bf]").forEach(e=>e.oninput=()=>{ tmbBands[+e.dataset.bf].from=parseFloat(e.value)||0; tmbRenderBandAlerts(); tmbRenderSummary(); });
-  tb.querySelectorAll("[data-bt]").forEach(e=>e.oninput=()=>{ tmbBands[+e.dataset.bt].to=e.value===""?0:parseFloat(e.value); tmbRenderBandAlerts(); tmbRenderSummary(); });
-  tb.querySelectorAll("[data-bp]").forEach(e=>e.oninput=()=>{ tmbBands[+e.dataset.bp].pay=parseFloat(e.value)||0; tmbRenderBandAlerts(); tmbRenderSummary(); });
-  tb.querySelectorAll("[data-brm]").forEach(e=>e.onclick=()=>{ tmbBands.splice(+e.dataset.brm,1); tmbRenderBands(); tmbRenderBandAlerts(); tmbRenderSummary(); });
+  tb.querySelectorAll("[data-bf]").forEach(e=>e.oninput=()=>{ tmbActiveBands()[+e.dataset.bf].from=parseFloat(e.value)||0; tmbRenderBandAlerts(); tmbRenderSummary(); });
+  tb.querySelectorAll("[data-bt]").forEach(e=>e.oninput=()=>{ tmbActiveBands()[+e.dataset.bt].to=e.value===""?0:parseFloat(e.value); tmbRenderBandAlerts(); tmbRenderSummary(); });
+  tb.querySelectorAll("[data-bp]").forEach(e=>e.oninput=()=>{ tmbActiveBands()[+e.dataset.bp].pay=parseFloat(e.value)||0; tmbRenderBandAlerts(); tmbRenderSummary(); });
+  tb.querySelectorAll("[data-brm]").forEach(e=>e.onclick=()=>{ tmbActiveBands().splice(+e.dataset.brm,1); tmbRenderBands(); tmbRenderBandAlerts(); tmbRenderSummary(); });
   tmbRenderBandAlerts();
 }
 function tmbAddBand(){
-  const last=tmbBands[tmbBands.length-1];
+  const bands=tmbActiveBands();
+  const last=bands[bands.length-1];
   const mid=Math.floor((last.from+last.to)/2);
   if(mid<=last.from || last.to-last.from<2){ toast("Not enough room left to split this row further"); return; }
   const oldTo=last.to;
   last.to=mid;
-  tmbBands.push({from:mid+1,to:oldTo,pay:last.pay});
+  bands.push({from:mid+1,to:oldTo,pay:last.pay});
   tmbRenderBands(); tmbRenderSummary();
 }
 
@@ -6597,53 +7778,67 @@ const TMB_SECTIONS=[
   {k:"payout",l:"3. Payout Rule",j:"sec-tmb-payout"},
   {k:"conditions",l:"4. Conditions &amp; Eligibility",j:"sec-tmb-conditions"},
 ];
+// Single source of truth for whether the Target section is complete, handling
+// combined vs per-product for both performance and static modes.
+function tmbTargetStatus(){
+  if(tmbMode==="upload") return tmbUploadFileName ? {ok:true,why:""} : {ok:false,why:"Upload a target file"};
+  if(tmbMode==="static"){
+    if(tmbIsDifferent()){
+      const miss=tmbSelected.filter(id=>!(tmbStaticByProduct[id]>0));
+      return miss.length ? {ok:false,why:"Add a static target for "+tmbProdName(miss[0])} : {ok:true,why:""};
+    }
+    return (tmbStaticValue!==null && tmbStaticValue>0) ? {ok:true,why:""} : {ok:false,why:"Add a target value"};
+  }
+  // performance
+  if(!tmbSelected.length) return {ok:false,why:"Pick a product first"};
+  if(tmbSelected.length===1){
+    const id=tmbSelected[0];
+    if(!tmbRowReady(id)) return {ok:false,why:"Add months and a bonus amount"};
+    if(tmbDefaultTarget===null) return {ok:false,why:"Default target for missing data still needed"};
+    return {ok:true,why:""};
+  }
+  if(tmbIsDifferent()){
+    if(!tmbSelected.every(pid=>tmbRowReady(pid))) return {ok:false,why:"Finish the target for every product"};
+    const md=tmbSelected.filter(id=>tmbDefaultByProduct[id]==null);
+    if(md.length) return {ok:false,why:"No past data target needed for "+tmbProdName(md[0])};
+    return {ok:true,why:""};
+  }
+  if(!tmbCombined.bonus || tmbCombinedTarget()===null) return {ok:false,why:"Pick months and a bonus amount"};
+  if(tmbDefaultTarget===null) return {ok:false,why:"Default target for missing data still needed"};
+  return {ok:true,why:""};
+}
+// What still blocks publishing, target and payout together. Null when ready.
+function tmbUnfilledMessage(){
+  const st=tmbTargetStatus();
+  if(!st.ok) return st.why;
+  if(tmbMode!=="upload" && tmbAnyBandIssues()) return "Fix the Payout Rule table before publishing";
+  return null;
+}
 function tmbSectionState(k){
   if(k==="products"){
     return tmbSelected.length ? {s:"ok",m:tmbSelected.length+" selected"} : {s:"idle",m:"No product picked yet"};
   }
   if(k==="target"){
-    let ok=false, why="";
-    if(tmbMode==="perf"){
-      if(!tmbSelected.length){ why="Pick a product first"; }
-      else if(tmbSelected.length===1){
-        const id=tmbSelected[0];
-        if(!tmbRowReady(id)) why="Add months and a bonus amount";
-        else if(tmbDefaultTarget===null) why="Default target for missing data still needed";
-        else ok=true;
-      } else if(tmbCombineChoice==="different"){
-        if(!tmbSelected.every(pid=>tmbRowReady(pid))) why="Finish the target for every product";
-        else if(tmbDefaultTarget===null) why="Default target for missing data still needed";
-        else ok=true;
-      } else {
-        if(!tmbCombined.bonus || tmbCombinedTarget()===null) why="Pick months and a bonus amount";
-        else if(tmbDefaultTarget===null) why="Default target for missing data still needed";
-        else ok=true;
-      }
-    } else if(tmbMode==="static"){
-      if(tmbStaticValue!==null && tmbStaticValue>0) ok=true; else why="Add a target value";
-    } else if(tmbMode==="upload"){
-      if(tmbUploadFileName) ok=true; else why="Upload a target file";
-    }
-    if(!ok) return {s:"bad",m:why};
+    const st=tmbTargetStatus();
+    if(!st.ok) return {s:"bad",m:st.why};
     let m="Target configured";
-    if(tmbMode==="static") m="Static target "+tmbStaticValue;
+    if(tmbMode==="static") m = tmbIsDifferent() ? tmbSelected.length+" products, own target each" : "Static target "+tmbStaticValue;
     else if(tmbMode==="upload") m="From the uploaded file";
     else if(tmbSelected.length===1){
       const id=tmbSelected[0], r=tmbRows[id], t=tmbRowTarget(id);
       if(t!==null && r.bonus) m="Target "+t+", bonus Rs "+r.bonus;
-    } else if(tmbCombineChoice==="combined"){
+    } else if(tmbIsDifferent()){
+      m=tmbSelected.length+" products, own target each";
+    } else {
       const t=tmbCombinedTarget();
       if(t!==null && tmbCombined.bonus) m="Combined target "+t+", bonus Rs "+tmbCombined.bonus;
-    } else if(tmbCombineChoice==="different"){
-      m=tmbSelected.length+" products, own target each";
     }
     return {s:"ok",m:m};
   }
   if(k==="payout"){
     if(tmbMode==="upload") return {s:"idle",m:"Not needed, the target file sets the payout"};
-    const errs=tmbBandIssues();
-    if(errs.length) return {s:"bad",m:errs[0]};
-    return {s:"ok",m:tmbBands.length+" band"+(tmbBands.length===1?"":"s")};
+    if(tmbAnyBandIssues()) return {s:"bad",m:"A payout slab needs fixing"};
+    return {s:"ok",m: tmbIsDifferent() ? tmbSelected.length+" products, own slab" : tmbBands.length+" band"+(tmbBands.length===1?"":"s")};
   }
   if(k==="conditions"){
     const on=tmbApplied.filter(a=>a.on).length;
@@ -6679,29 +7874,8 @@ function tmbRefreshStatusProducts(){
 }
 function tmbRefreshStatus(){
   tmbRefreshStatusProducts();
-  let ok=false, why="";
-  if(tmbMode==="perf"){
-    if(!tmbSelected.length){
-      why="Pick a product first";
-    } else if(tmbSelected.length===1){
-      const id=tmbSelected[0];
-      if(!tmbRowReady(id)) why="Add months and a bonus amount";
-      else if(tmbDefaultTarget===null) why="Default target for missing data still needed";
-      else ok=true;
-    } else if(tmbCombineChoice==="different"){
-      if(!tmbSelected.every(pid=>tmbRowReady(pid))) why="Finish the target for every product";
-      else if(tmbDefaultTarget===null) why="Default target for missing data still needed";
-      else ok=true;
-    } else {
-      if(!tmbCombined.bonus || tmbCombinedTarget()===null) why="Pick months and a bonus amount";
-      else if(tmbDefaultTarget===null) why="Default target for missing data still needed";
-      else ok=true;
-    }
-  } else if(tmbMode==="static"){
-    if(tmbStaticValue!==null && tmbStaticValue>0) ok=true; else why="Add a target value";
-  } else if(tmbMode==="upload"){
-    if(tmbUploadFileName) ok=true; else why="Upload a target file";
-  }
+  const st=tmbTargetStatus();
+  const ok=st.ok, why=st.why;
   const badge=document.getElementById("tmb-ss-target");
   if(badge){ badge.textContent = ok ? "Configured" : "Not set"; badge.className = "sstate "+(ok?"ok":"bad"); }
   const lab=document.getElementById("tmb-st-target");
@@ -6758,17 +7932,30 @@ function tmbPublish(){
   tmbRefreshStatus();
   const badge=document.getElementById("tmb-ss-target");
   if(badge && badge.textContent==="Not set"){ toast("Finish the Target section before publishing"); return; }
-  if(tmbMode==="perf" && (tmbDefaultTarget===null || tmbDefaultTarget==="")){ toast("Default target for missing data is mandatory"); return; }
-  if(tmbMode!=="upload" && tmbBandIssues().length){ toast("Fix the Payout Rule table before publishing"); return; }
+  const gap = tmbUnfilledMessage();
+  if(gap){ toast(gap); return; }
+  if(tmbMode!=="upload" && tmbAnyBandIssues()){ toast("Fix the Payout Rule table before publishing"); return; }
+  const nameEl=document.getElementById("tmb-scheme-name-input");
+  const initial=(nameEl && nameEl.value.trim()) || "";
+  openNameModal({
+    title:"Publish scheme",
+    sub:"Give this Target Milestone Bonus a name to publish it. The name must be unique.",
+    label:"Scheme name", placeholder:"e.g. All Line Jackpot for SOHO", initial:initial, confirmText:"Publish",
+    validate:(name)=> nameExistsInLive(name) ? "A live scheme already uses this name. Please pick another." : null,
+    onConfirm:(name)=>{ if(nameEl) nameEl.value=name; tmbPublishConfirmed(name); }
+  });
+}
+function tmbPublishConfirmed(tmbSchemeName){
   const cfg = {
     mode:tmbMode, selected:tmbSelected.slice(), rows:JSON.parse(JSON.stringify(tmbRows)),
     combineChoice:tmbCombineChoice, combined:Object.assign({},tmbCombined), staticValue:tmbStaticValue,
+    staticByProduct:JSON.parse(JSON.stringify(tmbStaticByProduct)),
     uploadFileName:tmbUploadFileName, defaultTarget:tmbDefaultTarget,
+    defaultByProduct:JSON.parse(JSON.stringify(tmbDefaultByProduct)),
     bands: tmbMode==="upload" ? null : JSON.parse(JSON.stringify(tmbBands)),
+    bandsByProduct: tmbMode==="upload" ? null : JSON.parse(JSON.stringify(tmbBandsByProduct)),
     conditions:JSON.parse(JSON.stringify(tmbApplied))
   };
-  const tmbNameEl=document.getElementById("tmb-scheme-name-input");
-  const tmbSchemeName=(tmbNameEl && tmbNameEl.value.trim()) || "Target Milestone Bonus";
   SCHEMES.unshift({
     name:tmbSchemeName,
     id:"SCH-"+new Date().getFullYear()+"-"+String(SCHEMES.length+1).padStart(3,"0"),
@@ -6788,12 +7975,11 @@ function tmbClearAll(){
   tmbCombineChoice=null; tmbActiveTab=null;
   tmbCombined={months:[],override:null,bonus:null}; tmbStaticValue=null; tmbUploadFileName=null;
   tmbDefaultTarget=null;
+  tmbDefaultByProduct={}; tmbBandsByProduct={}; tmbStaticByProduct={};
   tmbBands=[{from:0,to:100,pay:100}];
   tmbApplied=[]; tmbCondMode="find"; tmbNewTab="builder";
   tmbPg={a:null,b:null,aggA:"Count",aggB:"Unique count",op:"div",cmp:"at least",val:30,unit:"%",name:"",desc:""};
-  document.getElementById("tmb-static-value").value="";
   document.getElementById("tmb-upload-filename").textContent="";
-  document.getElementById("tmb-default-target").value="";
   document.getElementById("tmb-cpanel-find").style.display="";
   document.getElementById("tmb-cpanel-new").style.display="none";
   document.getElementById("tmb-tab-builder").style.display="";
@@ -6817,8 +8003,6 @@ function loadTmbAllLineJackpot(){
   tmbBands = [{from:0,to:100,pay:100}];
   const aw=LIBRARY.find(c=>c.id==="aw_only");
   tmbApplied = aw?[{id:aw.id,name:aw.name,desc:aw.desc||"From the standard library",on:true,src:"library",num:aw.num,unit:aw.unit}]:[];
-  const dt=document.getElementById("tmb-default-target");
-  if(dt) dt.value = tmbDefaultTarget;
   tmbSetMode("perf");
   tmbRenderProducts(); tmbRenderPerfBody(); tmbRenderBands(); tmbRenderSummary(); tmbRefreshStatus(); tmbRenderConditions();
   toast("All Line Jackpot for SOHO loaded");
@@ -6832,8 +8016,6 @@ function tmbInit(){
   document.getElementById("tmb-back-icon").innerHTML = I.left;
   document.querySelectorAll("#sec-tmb-target .chev, #sec-tmb-payout .chev, #sec-tmb-products .chev, #sec-tmb-conditions .chev").forEach(e=>e.innerHTML=I.down);
   document.querySelectorAll("#tmb-mode-tabs [data-tmode]").forEach(b=>b.onclick=()=>tmbSetMode(b.dataset.tmode));
-  document.getElementById("tmb-static-value").oninput=(e)=>{ tmbStaticValue = e.target.value===""?null:Number(e.target.value); tmbRenderSummary(); tmbRefreshStatus(); };
-  document.getElementById("tmb-default-target").oninput=(e)=>{ tmbDefaultTarget = e.target.value===""?null:Number(e.target.value); tmbRenderSummary(); tmbRefreshStatus(); };
   document.getElementById("tmb-upload-btn").onclick=()=>{
     tmbUploadFileName = "target_mapping.xlsx";
     document.getElementById("tmb-upload-filename").textContent = "Selected: "+tmbUploadFileName+" (prototype, no real parsing yet)";
@@ -7531,7 +8713,16 @@ function walletRenderChangeLog(){
 function walletSubmitForApproval(){
   if(!walletState.selectedParams.length){ toast("Pick at least one parameter in Products & Parameters"); return; }
   const nameEl = document.getElementById("wallet-scheme-name-input");
-  const schemeName = (nameEl && nameEl.value.trim()) || "Wallet Based Scheme";
+  const initial = (nameEl && nameEl.value.trim() && nameEl.dataset.touched) ? nameEl.value.trim() : "";
+  openNameModal({
+    title:"Submit for approval",
+    sub:"Give this Wallet Based Scheme a name to submit it. The name must be unique.",
+    label:"Scheme name", placeholder:"e.g. WIFI Quality Wallet", initial:initial, confirmText:"Submit for Approval",
+    validate:(name)=> nameExistsInLive(name) ? "A live scheme already uses this name. Please pick another." : null,
+    onConfirm:(name)=>{ if(nameEl) nameEl.value=name; walletSubmitConfirmed(name); }
+  });
+}
+function walletSubmitConfirmed(schemeName){
   const cfg = JSON.parse(JSON.stringify(walletState));
   const base = typeof baseSummary === "function" ? baseSummary(null) : null;
   SCHEMES.unshift({
